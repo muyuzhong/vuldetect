@@ -1,0 +1,3058 @@
+{
+  "detector_checkpoint": "/content/checkpoints/best_detector",
+  "detector_run_id": "B2_unixcoder_custom_headtail",
+  "backbone": "microsoft/unixcoder-base",
+  "strategy": "head_tail",
+  "threshold": 0.5,
+  "juliet": {
+    "raw_func": {
+      "n_samples": 480,
+      "pos_ratio": 0.5,
+      "threshold": 0.5,
+      "accuracy": 0.470833,
+      "precision": 0.483796,
+      "recall": 0.870833,
+      "f1": 0.622024,
+      "roc_auc": 0.63849,
+      "pr_auc": 0.692696,
+      "tp": 209,
+      "fp": 223,
+      "tn": 17,
+      "fn": 31
+    },
+    "anonymized_func_clean": {
+      "n_samples": 480,
+      "pos_ratio": 0.5,
+      "threshold": 0.5,
+      "accuracy": 0.464583,
+      "precision": 0.479518,
+      "recall": 0.829167,
+      "f1": 0.607634,
+      "roc_auc": 0.507292,
+      "pr_auc": 0.539164,
+      "tp": 199,
+      "fp": 216,
+      "tn": 24,
+      "fn": 41
+    },
+    "per_cwe": [
+      {
+        "cwe": "CWE-121",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.483333,
+        "raw_precision": 0.490909,
+        "raw_recall": 0.9,
+        "raw_f1": 0.635294,
+        "raw_roc_auc": 0.801111,
+        "clean_accuracy": 0.416667,
+        "clean_precision": 0.44898,
+        "clean_recall": 0.733333,
+        "clean_f1": 0.556962,
+        "clean_roc_auc": 0.411111
+      },
+      {
+        "cwe": "CWE-122",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.5,
+        "raw_precision": 0.5,
+        "raw_recall": 1.0,
+        "raw_f1": 0.666667,
+        "raw_roc_auc": 0.651111,
+        "clean_accuracy": 0.5,
+        "clean_precision": 0.5,
+        "clean_recall": 1.0,
+        "clean_f1": 0.666667,
+        "clean_roc_auc": 0.414444
+      },
+      {
+        "cwe": "CWE-134",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.483333,
+        "raw_precision": 0.489362,
+        "raw_recall": 0.766667,
+        "raw_f1": 0.597403,
+        "raw_roc_auc": 0.604444,
+        "clean_accuracy": 0.466667,
+        "clean_precision": 0.48,
+        "clean_recall": 0.8,
+        "clean_f1": 0.6,
+        "clean_roc_auc": 0.475556
+      },
+      {
+        "cwe": "CWE-190",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.55,
+        "raw_precision": 0.526316,
+        "raw_recall": 1.0,
+        "raw_f1": 0.689655,
+        "raw_roc_auc": 0.653889,
+        "clean_accuracy": 0.533333,
+        "clean_precision": 0.521739,
+        "clean_recall": 0.8,
+        "clean_f1": 0.631579,
+        "clean_roc_auc": 0.646667
+      },
+      {
+        "cwe": "CWE-415",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.5,
+        "raw_precision": 0.5,
+        "raw_recall": 1.0,
+        "raw_f1": 0.666667,
+        "raw_roc_auc": 0.711111,
+        "clean_accuracy": 0.5,
+        "clean_precision": 0.5,
+        "clean_recall": 1.0,
+        "clean_f1": 0.666667,
+        "clean_roc_auc": 0.672222
+      },
+      {
+        "cwe": "CWE-416",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.5,
+        "raw_precision": 0.5,
+        "raw_recall": 1.0,
+        "raw_f1": 0.666667,
+        "raw_roc_auc": 0.793333,
+        "clean_accuracy": 0.483333,
+        "clean_precision": 0.491525,
+        "clean_recall": 0.966667,
+        "clean_f1": 0.651685,
+        "clean_roc_auc": 0.467222
+      },
+      {
+        "cwe": "CWE-476",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.566667,
+        "raw_precision": 0.535714,
+        "raw_recall": 1.0,
+        "raw_f1": 0.697674,
+        "raw_roc_auc": 0.91,
+        "clean_accuracy": 0.5,
+        "clean_precision": 0.5,
+        "clean_recall": 0.9,
+        "clean_f1": 0.642857,
+        "clean_roc_auc": 0.657222
+      },
+      {
+        "cwe": "CWE-78",
+        "n_samples": 60,
+        "n_pos": 30,
+        "n_neg": 30,
+        "raw_accuracy": 0.183333,
+        "raw_precision": 0.243243,
+        "raw_recall": 0.3,
+        "raw_f1": 0.268657,
+        "raw_roc_auc": 0.148889,
+        "clean_accuracy": 0.316667,
+        "clean_precision": 0.351351,
+        "clean_recall": 0.433333,
+        "clean_f1": 0.38806,
+        "clean_roc_auc": 0.264444
+      }
+    ]
+  },
+  "primevul_paired": {
+    "n_samples": 870,
+    "pos_ratio": 0.5,
+    "threshold": 0.5,
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.570115,
+    "f1": 0.53276,
+    "roc_auc": 0.498164,
+    "pr_auc": 0.503395,
+    "tp": 248,
+    "fp": 248,
+    "tn": 187,
+    "fn": 187,
+    "vd_s": 0.995402,
+    "vd_s_threshold": 0.999892,
+    "pairwise": {
+      "n_pairs": 435,
+      "P-C": 0.022989,
+      "P-V": 0.547126,
+      "P-B": 0.406897,
+      "P-R": 0.022989,
+      "P-C_count": 10,
+      "P-V_count": 238,
+      "P-B_count": 177,
+      "P-R_count": 10,
+      "mean_prob_vul_before": 0.529062,
+      "mean_prob_vul_after": 0.530876,
+      "mean_prob_drop": -0.001814,
+      "prob_decreased_ratio": 0.328736
+    }
+  },
+  "bigvul_imbalanced": {
+    "n_samples": 4000,
+    "pos_ratio": 0.031,
+    "threshold": 0.5,
+    "accuracy": 0.5645,
+    "precision": 0.037185,
+    "recall": 0.524194,
+    "f1": 0.069444,
+    "roc_auc": 0.556579,
+    "pr_auc": 0.03776,
+    "tp": 65,
+    "fp": 1683,
+    "tn": 2193,
+    "fn": 59,
+    "vd_s": 0.991935,
+    "vd_s_threshold": 0.99954,
+    "threshold_sensitivity": {
+      "thr_0.30": {
+        "n_samples": 4000,
+        "pos_ratio": 0.031,
+        "threshold": 0.3,
+        "accuracy": 0.3865,
+        "precision": 0.035116,
+        "recall": 0.709677,
+        "f1": 0.06692,
+        "roc_auc": 0.556579,
+        "pr_auc": 0.03776,
+        "tp": 88,
+        "fp": 2418,
+        "tn": 1458,
+        "fn": 36
+      },
+      "thr_0.50": {
+        "n_samples": 4000,
+        "pos_ratio": 0.031,
+        "threshold": 0.5,
+        "accuracy": 0.5645,
+        "precision": 0.037185,
+        "recall": 0.524194,
+        "f1": 0.069444,
+        "roc_auc": 0.556579,
+        "pr_auc": 0.03776,
+        "tp": 65,
+        "fp": 1683,
+        "tn": 2193,
+        "fn": 59
+      },
+      "thr_0.70": {
+        "n_samples": 4000,
+        "pos_ratio": 0.031,
+        "threshold": 0.7,
+        "accuracy": 0.7265,
+        "precision": 0.033654,
+        "recall": 0.282258,
+        "f1": 0.060137,
+        "roc_auc": 0.556579,
+        "pr_auc": 0.03776,
+        "tp": 35,
+        "fp": 1005,
+        "tn": 2871,
+        "fn": 89
+      },
+      "thr_0.80": {
+        "n_samples": 4000,
+        "pos_ratio": 0.031,
+        "threshold": 0.8,
+        "accuracy": 0.79925,
+        "precision": 0.033012,
+        "recall": 0.193548,
+        "f1": 0.056404,
+        "roc_auc": 0.556579,
+        "pr_auc": 0.03776,
+        "tp": 24,
+        "fp": 703,
+        "tn": 3173,
+        "fn": 100
+      }
+    }
+  },
+  "bigvul_paired_cases": {
+    "n_pairs": 150,
+    "detected_before_rate": 0.473333,
+    "benign_after_rate": 0.493333,
+    "P-C": 0.04,
+    "P-V": 0.433333,
+    "P-B": 0.453333,
+    "P-R": 0.073333,
+    "mean_prob_before": 0.449404,
+    "mean_prob_after": 0.492231,
+    "mean_prob_drop": -0.042827,
+    "median_prob_drop": 0.0,
+    "prob_decreased_rate": 0.38,
+    "top_patch_sensitive_cases": [
+      {
+        "case_idx": 49,
+        "cve_id": "CVE-2016-1621",
+        "cwe_id": "CWE-119",
+        "commit_message": "libwebm: Pull from upstream\n\nRolling mkvparser from upstream. Primarily for fixing a bug on parsing\nfailures with certain Opus WebM files.\n\nUpstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae\n\nThe diff is so huge because there were some style clean ups upstream.\nBut it was en",
+        "prob_before": 0.633429,
+        "prob_after": 0.253767,
+        "prob_drop": 0.379662,
+        "pred_before": 1,
+        "pred_after": 0,
+        "num_lines_before": 11,
+        "num_lines_after": 8,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "const Cluster* Segment::GetLast() const",
+            "score": 0.277821,
+            "raw_score": 0.073605
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "        return &m_eos;",
+            "score": 0.188422,
+            "raw_score": 0.04992
+          },
+          {
+            "rank": 3,
+            "line_no": 3,
+            "code": "    if ((m_clusters == NULL) || (m_clusterCount <= 0))",
+            "score": 0.158241,
+            "raw_score": 0.041924
+          },
+          {
+            "rank": 4,
+            "line_no": 8,
+            "code": "    Cluster* const pCluster = m_clusters[idx];",
+            "score": 0.143525,
+            "raw_score": 0.038025
+          },
+          {
+            "rank": 5,
+            "line_no": 6,
+            "code": "    const long idx = m_clusterCount - 1;",
+            "score": 0.120746,
+            "raw_score": 0.03199
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "const Cluster* Segment::GetLast() const",
+            "score": 0.354445,
+            "raw_score": 0.096833
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "  Cluster* const pCluster = m_clusters[idx];",
+            "score": 0.223532,
+            "raw_score": 0.061068
+          },
+          {
+            "rank": 3,
+            "line_no": 2,
+            "code": "  const long idx = m_clusterCount - 1;",
+            "score": 0.217994,
+            "raw_score": 0.059555
+          },
+          {
+            "rank": 4,
+            "line_no": 5,
+            "code": "  assert(pCluster);",
+            "score": 0.105975,
+            "raw_score": 0.028952
+          },
+          {
+            "rank": 5,
+            "line_no": 7,
+            "code": "  return pCluster;",
+            "score": 0.095543,
+            "raw_score": 0.026102
+          }
+        ]
+      },
+      {
+        "case_idx": 25,
+        "cve_id": "CVE-2016-2495",
+        "cwe_id": "CWE-20",
+        "commit_message": "SampleTable.cpp: Fixed a regression caused by a fix for bug\n28076789.\n\nDetail: Before the original fix\n(Id207f369ab7b27787d83f5d8fc48dc53ed9fcdc9) for 28076789, the\ncode allowed a time-to-sample table size to be 0. The change\nmade in that fix disallowed such situation, which in fact should\nbe allowe",
+        "prob_before": 0.670712,
+        "prob_after": 0.400284,
+        "prob_drop": 0.270428,
+        "pred_before": 1,
+        "pred_after": 0,
+        "num_lines_before": 36,
+        "num_lines_after": 38,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " status_t SampleTable::setTimeToSampleParams(",
+            "score": 0.171434,
+            "raw_score": 0.038427
+          },
+          {
+            "rank": 2,
+            "line_no": 25,
+            "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+            "score": 0.077975,
+            "raw_score": 0.017478
+          },
+          {
+            "rank": 3,
+            "line_no": 33,
+            "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+            "score": 0.072157,
+            "raw_score": 0.016174
+          },
+          {
+            "rank": 4,
+            "line_no": 27,
+            "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+            "score": 0.066839,
+            "raw_score": 0.014982
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": "    if (!mTimeToSample.empty() || data_size < 8) {",
+            "score": 0.062298,
+            "raw_score": 0.013964
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " status_t SampleTable::setTimeToSampleParams(",
+            "score": 0.164925,
+            "raw_score": 0.037993
+          },
+          {
+            "rank": 2,
+            "line_no": 25,
+            "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+            "score": 0.074256,
+            "raw_score": 0.017106
+          },
+          {
+            "rank": 3,
+            "line_no": 33,
+            "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+            "score": 0.063625,
+            "raw_score": 0.014657
+          },
+          {
+            "rank": 4,
+            "line_no": 27,
+            "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+            "score": 0.058672,
+            "raw_score": 0.013516
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": "    if (mHasTimeToSample || data_size < 8) {",
+            "score": 0.056623,
+            "raw_score": 0.013044
+          }
+        ]
+      },
+      {
+        "case_idx": 144,
+        "cve_id": "CVE-2015-6520",
+        "cwe_id": "CWE-264",
+        "commit_message": "SECURITY FIX: Actually restrict the access to the printer to localhost\n\nBefore, any machine in any network connected by any of the interfaces (as\nlisted by \"ifconfig\") could access to an IPP-over-USB printer on the assigned\nport, allowing users on remote machines to print and to access the web\nconfi",
+        "prob_before": 0.777727,
+        "prob_after": 0.580336,
+        "prob_drop": 0.197391,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 46,
+        "num_lines_after": 97,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "struct tcp_sock_t *tcp_open(uint16_t port)",
+            "score": 0.101823,
+            "raw_score": 0.024267
+          },
+          {
+            "rank": 2,
+            "line_no": 31,
+            "code": " \tif (listen(this->sd, HTTP_MAX_PENDING_CONNS) < 0) {",
+            "score": 0.080877,
+            "raw_score": 0.019275
+          },
+          {
+            "rank": 3,
+            "line_no": 10,
+            "code": " \tthis->sd = socket(AF_INET6, SOCK_STREAM, 0);",
+            "score": 0.07113,
+            "raw_score": 0.016952
+          },
+          {
+            "rank": 4,
+            "line_no": 20,
+            "code": "\taddr.sin6_addr = in6addr_any;",
+            "score": 0.070303,
+            "raw_score": 0.016755
+          },
+          {
+            "rank": 5,
+            "line_no": 25,
+            "code": " \t\tif (g_options.only_desired_port == 1)",
+            "score": 0.063585,
+            "raw_score": 0.015154
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "struct tcp_sock_t *tcp_open(uint16_t port)",
+            "score": 0.101791,
+            "raw_score": 0.023939
+          },
+          {
+            "rank": 2,
+            "line_no": 71,
+            "code": "\taddr.sin6_addr = in6addr_loopback;",
+            "score": 0.065036,
+            "raw_score": 0.015295
+          },
+          {
+            "rank": 3,
+            "line_no": 3,
+            "code": " \tstruct tcp_sock_t *this = calloc(1, sizeof *this);",
+            "score": 0.063467,
+            "raw_score": 0.014926
+          },
+          {
+            "rank": 4,
+            "line_no": 82,
+            "code": " \tif (listen(this->sd, HTTP_MAX_PENDING_CONNS) < 0) {",
+            "score": 0.063386,
+            "raw_score": 0.014907
+          },
+          {
+            "rank": 5,
+            "line_no": 76,
+            "code": " \t\tif (g_options.only_desired_port == 1)",
+            "score": 0.049609,
+            "raw_score": 0.011667
+          }
+        ]
+      },
+      {
+        "case_idx": 56,
+        "cve_id": "CVE-2013-0281",
+        "cwe_id": "CWE-399",
+        "commit_message": "High: core: Internal tls api improvements for reuse with future LRMD tls backend.",
+        "prob_before": 0.563799,
+        "prob_after": 0.374383,
+        "prob_drop": 0.189416,
+        "pred_before": 1,
+        "pred_after": 0,
+        "num_lines_before": 48,
+        "num_lines_after": 96,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "cib_recv_plaintext(int sock)",
+            "score": 0.193994,
+            "raw_score": 0.049396
+          },
+          {
+            "rank": 2,
+            "line_no": 34,
+            "code": "            crm_trace(\"Last char is %d '%c'\", buf[len + rc - 1], buf[len + rc - 1]);",
+            "score": 0.0452,
+            "raw_score": 0.011509
+          },
+          {
+            "rank": 3,
+            "line_no": 35,
+            "code": "            crm_trace(\"Retry with %d more bytes\", (int)chunk_size);",
+            "score": 0.042879,
+            "raw_score": 0.010918
+          },
+          {
+            "rank": 4,
+            "line_no": 12,
+            "code": "        rc = read(sock, buf + len, chunk_size);",
+            "score": 0.041865,
+            "raw_score": 0.01066
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": "     char *buf = NULL;",
+            "score": 0.0417,
+            "raw_score": 0.010618
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "cib_recv_plaintext(int sock)",
+            "score": 0.210433,
+            "raw_score": 0.042
+          },
+          {
+            "rank": 2,
+            "line_no": 16,
+            "code": "crm_recv_plaintext(int sock, size_t max_size, size_t *recv_len, int *disconnected)",
+            "score": 0.093382,
+            "raw_score": 0.018638
+          },
+          {
+            "rank": 3,
+            "line_no": 74,
+            "code": "            crm_trace(\"EINTER encoutered, retry socket read.\");",
+            "score": 0.047413,
+            "raw_score": 0.009463
+          },
+          {
+            "rank": 4,
+            "line_no": 82,
+            "code": "            crm_debug(\"Error receiving message: %d\", (int)rc);",
+            "score": 0.044983,
+            "raw_score": 0.008978
+          },
+          {
+            "rank": 5,
+            "line_no": 76,
+            "code": "            crm_trace(\"non-blocking, exiting read on rc = %d\", rc);",
+            "score": 0.042498,
+            "raw_score": 0.008482
+          }
+        ]
+      },
+      {
+        "case_idx": 96,
+        "cve_id": "CVE-2014-1703",
+        "cwe_id": "CWE-399",
+        "commit_message": "Remove fallback when requesting a single USB interface.\n\nThis reverts commit 2d475d0ed37bf8f19385537ad31e361f1b21624b. The\npermission broker now supports opening devices that are partially\nclaimed through the OpenPath method and RequestPathAccess will always\nfail for these devices so the fallback pa",
+        "prob_before": 0.74511,
+        "prob_after": 0.577228,
+        "prob_drop": 0.167882,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 9,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 4,
+            "code": "      chromeos::DBusThreadManager::Get()->GetPermissionBrokerClient();",
+            "score": 0.185751,
+            "raw_score": 0.046052
+          },
+          {
+            "rank": 2,
+            "line_no": 1,
+            "code": "void UsbDeviceImpl::OpenInterface(int interface_id,",
+            "score": 0.161054,
+            "raw_score": 0.039929
+          },
+          {
+            "rank": 3,
+            "line_no": 8,
+            "code": "      base::Bind(&UsbDeviceImpl::OnPathAccessRequestComplete, this, callback));",
+            "score": 0.156549,
+            "raw_score": 0.038812
+          },
+          {
+            "rank": 4,
+            "line_no": 6,
+            "code": "  client->RequestPathAccess(",
+            "score": 0.146142,
+            "raw_score": 0.036232
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": "  chromeos::PermissionBrokerClient* client =",
+            "score": 0.131287,
+            "raw_score": 0.032549
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void UsbDeviceImpl::OpenInterface(int interface_id,",
+            "score": 1.0,
+            "raw_score": 0.235304
+          }
+        ]
+      },
+      {
+        "case_idx": 73,
+        "cve_id": "CVE-2017-11450",
+        "cwe_id": "CWE-20",
+        "commit_message": "...",
+        "prob_before": 0.464682,
+        "prob_after": 0.346462,
+        "prob_drop": 0.11822,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 94,
+        "num_lines_after": 99,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "ModuleExport size_t RegisterJPEGImage(void)",
+            "score": 0.106253,
+            "raw_score": 0.028225
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "    description[] = \"Joint Photographic Experts Group JFIF format\";",
+            "score": 0.060541,
+            "raw_score": 0.016082
+          },
+          {
+            "rank": 3,
+            "line_no": 93,
+            "code": "  return(MagickImageCoderSignature);",
+            "score": 0.057021,
+            "raw_score": 0.015147
+          },
+          {
+            "rank": 4,
+            "line_no": 6,
+            "code": "  MagickInfo",
+            "score": 0.052315,
+            "raw_score": 0.013897
+          },
+          {
+            "rank": 5,
+            "line_no": 24,
+            "code": "   entry->magick=(IsImageFormatHandler *) IsJPEG;",
+            "score": 0.051178,
+            "raw_score": 0.013595
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "ModuleExport size_t RegisterJPEGImage(void)",
+            "score": 0.103133,
+            "raw_score": 0.027319
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "    description[] = \"Joint Photographic Experts Group JFIF format\";",
+            "score": 0.060927,
+            "raw_score": 0.016139
+          },
+          {
+            "rank": 3,
+            "line_no": 24,
+            "code": "   entry->magick=(IsImageFormatHandler *) IsJPEG;",
+            "score": 0.056472,
+            "raw_score": 0.014959
+          },
+          {
+            "rank": 4,
+            "line_no": 98,
+            "code": "  return(MagickImageCoderSignature);",
+            "score": 0.055343,
+            "raw_score": 0.01466
+          },
+          {
+            "rank": 5,
+            "line_no": 6,
+            "code": "  MagickInfo",
+            "score": 0.051493,
+            "raw_score": 0.01364
+          }
+        ]
+      },
+      {
+        "case_idx": 127,
+        "cve_id": "CVE-2016-5356",
+        "cwe_id": "CWE-119",
+        "commit_message": "Fix packet length handling.\n\nTreat the packet length as unsigned - it shouldn't be negative in the\nfile.  If it is, that'll probably cause the sscanf to fail, so we'll\nreport the file as bad.\n\nCheck it against WTAP_MAX_PACKET_SIZE to make sure we don't try to\nallocate a huge amount of memory, just a",
+        "prob_before": 0.501574,
+        "prob_after": 0.397117,
+        "prob_drop": 0.104457,
+        "pred_before": 1,
+        "pred_after": 0,
+        "num_lines_before": 35,
+        "num_lines_after": 30,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+            "score": 0.198767,
+            "raw_score": 0.033779
+          },
+          {
+            "rank": 2,
+            "line_no": 5,
+            "code": "\tgchar\tline[COSINE_LINE_LENGTH];",
+            "score": 0.074042,
+            "raw_score": 0.012583
+          },
+          {
+            "rank": 3,
+            "line_no": 11,
+            "code": " \t/* Calculate the number of hex dump lines, each",
+            "score": 0.069788,
+            "raw_score": 0.01186
+          },
+          {
+            "rank": 4,
+            "line_no": 26,
+            "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+            "score": 0.067776,
+            "raw_score": 0.011518
+          },
+          {
+            "rank": 5,
+            "line_no": 8,
+            "code": "\tws_buffer_assure_space(buf, COSINE_MAX_PACKET_LEN);",
+            "score": 0.058767,
+            "raw_score": 0.009987
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+            "score": 0.25306,
+            "raw_score": 0.038687
+          },
+          {
+            "rank": 2,
+            "line_no": 21,
+            "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+            "score": 0.087829,
+            "raw_score": 0.013427
+          },
+          {
+            "rank": 3,
+            "line_no": 28,
+            "code": "\tphdr->caplen = caplen;",
+            "score": 0.085526,
+            "raw_score": 0.013075
+          },
+          {
+            "rank": 4,
+            "line_no": 11,
+            "code": "\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {",
+            "score": 0.07474,
+            "raw_score": 0.011426
+          },
+          {
+            "rank": 5,
+            "line_no": 6,
+            "code": " \t/* Calculate the number of hex dump lines, each",
+            "score": 0.069834,
+            "raw_score": 0.010676
+          }
+        ]
+      },
+      {
+        "case_idx": 50,
+        "cve_id": "CVE-2016-0839",
+        "cwe_id": "CWE-119",
+        "commit_message": "post proc : volume listener : fix effect release crash\n\nFix access to deleted effect context in vol_prc_lib_release()\n\nBug: 25753245.\nChange-Id: I64ca99e4d5d09667be4c8c605f66700b9ae67949\n(cherry picked from commit 93ab6fdda7b7557ccb34372670c30fa6178f8426)",
+        "prob_before": 0.28986,
+        "prob_after": 0.19978,
+        "prob_drop": 0.09008,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 50,
+        "num_lines_after": 63,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static int vol_prc_lib_release(effect_handle_t handle)",
+            "score": 0.098288,
+            "raw_score": 0.02283
+          },
+          {
+            "rank": 2,
+            "line_no": 13,
+            "code": "     list_for_each_safe(node, temp_node_next, &vol_effect_list) {",
+            "score": 0.089738,
+            "raw_score": 0.020844
+          },
+          {
+            "rank": 3,
+            "line_no": 21,
+            "code": "             if (context->dev_id && AUDIO_DEVICE_OUT_SPEAKER) {",
+            "score": 0.082277,
+            "raw_score": 0.019111
+          },
+          {
+            "rank": 4,
+            "line_no": 46,
+            "code": "        dump_list_l();",
+            "score": 0.048769,
+            "raw_score": 0.011328
+          },
+          {
+            "rank": 5,
+            "line_no": 14,
+            "code": "         context = node_to_item(node, struct vol_listener_context_s, effect_list_node);",
+            "score": 0.047064,
+            "raw_score": 0.010932
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static int vol_prc_lib_release(effect_handle_t handle)",
+            "score": 0.098554,
+            "raw_score": 0.025538
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "     struct listnode *node, *temp_node_next;",
+            "score": 0.075785,
+            "raw_score": 0.019638
+          },
+          {
+            "rank": 3,
+            "line_no": 32,
+            "code": "             if (context->dev_id && AUDIO_DEVICE_OUT_SPEAKER) {",
+            "score": 0.074508,
+            "raw_score": 0.019307
+          },
+          {
+            "rank": 4,
+            "line_no": 24,
+            "code": "     list_for_each_safe(node, temp_node_next, &vol_effect_list) {",
+            "score": 0.067646,
+            "raw_score": 0.017529
+          },
+          {
+            "rank": 5,
+            "line_no": 59,
+            "code": "        dump_list_l();",
+            "score": 0.051878,
+            "raw_score": 0.013443
+          }
+        ]
+      },
+      {
+        "case_idx": 87,
+        "cve_id": "CVE-2013-4387",
+        "cwe_id": "CWE-119",
+        "commit_message": "ipv6: udp packets following an UFO enqueued packet need also be handled by UFO\n\nIn the following scenario the socket is corked:\nIf the first UDP packet is larger then the mtu we try to append it to the\nwrite queue via ip6_ufo_append_data. A following packet, which is smaller\nthan the mtu would be ap",
+        "prob_before": 0.285314,
+        "prob_after": 0.199219,
+        "prob_drop": 0.086095,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 61,
+        "num_lines_after": 54,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static inline int ip6_ufo_append_data(struct sock *sk,",
+            "score": 0.121717,
+            "raw_score": 0.027067
+          },
+          {
+            "rank": 2,
+            "line_no": 49,
+            "code": "\t\tskb_shinfo(skb)->gso_type = SKB_GSO_UDP;",
+            "score": 0.078934,
+            "raw_score": 0.017553
+          },
+          {
+            "rank": 3,
+            "line_no": 39,
+            "code": "\terr = skb_append_datato_frags(sk,skb, getfrag, from,",
+            "score": 0.063838,
+            "raw_score": 0.014196
+          },
+          {
+            "rank": 4,
+            "line_no": 17,
+            "code": " \t\tskb = sock_alloc_send_skb(sk,",
+            "score": 0.053405,
+            "raw_score": 0.011876
+          },
+          {
+            "rank": 5,
+            "line_no": 50,
+            "code": " \t\tipv6_select_ident(&fhdr, rt);",
+            "score": 0.052847,
+            "raw_score": 0.011752
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static inline int ip6_ufo_append_data(struct sock *sk,",
+            "score": 0.123585,
+            "raw_score": 0.026797
+          },
+          {
+            "rank": 2,
+            "line_no": 46,
+            "code": "\t\tskb_shinfo(skb)->gso_type = SKB_GSO_UDP;",
+            "score": 0.073477,
+            "raw_score": 0.015932
+          },
+          {
+            "rank": 3,
+            "line_no": 48,
+            "code": " \t\tskb_shinfo(skb)->ip6_frag_id = fhdr.identification;",
+            "score": 0.053964,
+            "raw_score": 0.011701
+          },
+          {
+            "rank": 4,
+            "line_no": 52,
+            "code": "\treturn skb_append_datato_frags(sk, skb, getfrag, from,",
+            "score": 0.053544,
+            "raw_score": 0.01161
+          },
+          {
+            "rank": 5,
+            "line_no": 19,
+            "code": " \t\tskb = sock_alloc_send_skb(sk,",
+            "score": 0.053078,
+            "raw_score": 0.011509
+          }
+        ]
+      },
+      {
+        "case_idx": 130,
+        "cve_id": "CVE-2017-15398",
+        "cwe_id": "CWE-119",
+        "commit_message": "Fix Stack Buffer Overflow in QuicClientPromisedInfo::OnPromiseHeaders\n\nBUG=777728\n\nCq-Include-Trybots: master.tryserver.chromium.android:android_cronet_tester;master.tryserver.chromium.mac:ios-simulator-cronet\nChange-Id: I6a80db88aafdf20c7abd3847404b818565681310\nReviewed-on: https://chromium-review.",
+        "prob_before": 0.844252,
+        "prob_after": 0.775066,
+        "prob_drop": 0.069186,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 21,
+        "num_lines_after": 25,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void QuicClientPromisedInfo::OnPromiseHeaders(const SpdyHeaderBlock& headers) {",
+            "score": 0.214453,
+            "raw_score": 0.045515
+          },
+          {
+            "rank": 2,
+            "line_no": 17,
+            "code": "    Reset(QUIC_UNAUTHORIZED_PROMISE_URL);",
+            "score": 0.097772,
+            "raw_score": 0.020751
+          },
+          {
+            "rank": 3,
+            "line_no": 20,
+            "code": "  request_headers_.reset(new SpdyHeaderBlock(headers.Clone()));",
+            "score": 0.088387,
+            "raw_score": 0.018759
+          },
+          {
+            "rank": 4,
+            "line_no": 2,
+            "code": "   SpdyHeaderBlock::const_iterator it = headers.find(kHttp2MethodHeader);",
+            "score": 0.083666,
+            "raw_score": 0.017757
+          },
+          {
+            "rank": 5,
+            "line_no": 16,
+            "code": "  if (!session_->IsAuthorized(SpdyUtils::GetHostNameFromHeaderBlock(headers))) {",
+            "score": 0.078784,
+            "raw_score": 0.016721
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void QuicClientPromisedInfo::OnPromiseHeaders(const SpdyHeaderBlock& headers) {",
+            "score": 0.206747,
+            "raw_score": 0.043844
+          },
+          {
+            "rank": 2,
+            "line_no": 21,
+            "code": "    Reset(QUIC_UNAUTHORIZED_PROMISE_URL);",
+            "score": 0.092613,
+            "raw_score": 0.01964
+          },
+          {
+            "rank": 3,
+            "line_no": 20,
+            "code": "  if (!session_->IsAuthorized(SpdyUtils::GetHostNameFromHeaderBlock(headers))) {",
+            "score": 0.084375,
+            "raw_score": 0.017893
+          },
+          {
+            "rank": 4,
+            "line_no": 24,
+            "code": "  request_headers_.reset(new SpdyHeaderBlock(headers.Clone()));",
+            "score": 0.078985,
+            "raw_score": 0.01675
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": "   SpdyHeaderBlock::const_iterator it = headers.find(kHttp2MethodHeader);",
+            "score": 0.072718,
+            "raw_score": 0.015421
+          }
+        ]
+      },
+      {
+        "case_idx": 35,
+        "cve_id": "CVE-2014-1713",
+        "cwe_id": "CWE-399",
+        "commit_message": "document.location bindings fix\n\nBUG=352374\nR=jochen@chromium.org\n\nReview URL: https://codereview.chromium.org/196343011\n\ngit-svn-id: svn://svn.chromium.org/blink/trunk@169176 bbb929c8-8fbe-4397-9dbb-9b2b20218538",
+        "prob_before": 0.862479,
+        "prob_after": 0.795789,
+        "prob_drop": 0.06669,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 9,
+        "num_lines_after": 9,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " static void locationWithPerWorldBindingsAttributeSetterForMainWorld(v8::Local<v8::Value> jsValue, const v8::PropertyCallbackInfo<void>& info)",
+            "score": 0.205826,
+            "raw_score": 0.038682
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "    TestNode* imp = WTF::getPtr(proxyImp->locationWithPerWorldBindings());",
+            "score": 0.199878,
+            "raw_score": 0.037564
+          },
+          {
+            "rank": 3,
+            "line_no": 7,
+            "code": "     V8TRYCATCH_FOR_V8STRINGRESOURCE_VOID(V8StringResource<>, cppValue, jsValue);",
+            "score": 0.197286,
+            "raw_score": 0.037077
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "     TestObjectPython* proxyImp = V8TestObjectPython::toNative(info.Holder());",
+            "score": 0.171017,
+            "raw_score": 0.03214
+          },
+          {
+            "rank": 5,
+            "line_no": 8,
+            "code": "    imp->setHref(cppValue);",
+            "score": 0.141474,
+            "raw_score": 0.026588
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 4,
+            "code": "    RefPtr<TestNode> imp = WTF::getPtr(proxyImp->locationWithPerWorldBindings());",
+            "score": 0.215627,
+            "raw_score": 0.040008
+          },
+          {
+            "rank": 2,
+            "line_no": 1,
+            "code": " static void locationWithPerWorldBindingsAttributeSetterForMainWorld(v8::Local<v8::Value> jsValue, const v8::PropertyCallbackInfo<void>& info)",
+            "score": 0.195723,
+            "raw_score": 0.036315
+          },
+          {
+            "rank": 3,
+            "line_no": 7,
+            "code": "     V8TRYCATCH_FOR_V8STRINGRESOURCE_VOID(V8StringResource<>, cppValue, jsValue);",
+            "score": 0.190613,
+            "raw_score": 0.035367
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "     TestObjectPython* proxyImp = V8TestObjectPython::toNative(info.Holder());",
+            "score": 0.177037,
+            "raw_score": 0.032848
+          },
+          {
+            "rank": 5,
+            "line_no": 8,
+            "code": "    imp->setHref(cppValue);",
+            "score": 0.139456,
+            "raw_score": 0.025875
+          }
+        ]
+      },
+      {
+        "case_idx": 63,
+        "cve_id": "CVE-2018-6066",
+        "cwe_id": "CWE-200",
+        "commit_message": "Check CORS using PassesAccessControlCheck() with supplied SecurityOrigin\n\nPartial revert of https://chromium-review.googlesource.com/535694.\n\nBug: 799477\nChange-Id: I878bb9bcb83afaafe8601293db9aa644fc5929b3\nReviewed-on: https://chromium-review.googlesource.com/898427\nCommit-Queue: Hiroshige Hayashiz",
+        "prob_before": 0.537467,
+        "prob_after": 0.479484,
+        "prob_drop": 0.057983,
+        "pred_before": 1,
+        "pred_after": 0,
+        "num_lines_before": 23,
+        "num_lines_after": 25,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "ClassicScript* ClassicPendingScript::GetSource(const KURL& document_url,",
+            "score": 0.16935,
+            "raw_score": 0.041451
+          },
+          {
+            "rank": 2,
+            "line_no": 16,
+            "code": "  ScriptResource* resource = ToScriptResource(GetResource());",
+            "score": 0.069928,
+            "raw_score": 0.017116
+          },
+          {
+            "rank": 3,
+            "line_no": 21,
+            "code": "  return ClassicScript::Create(source_code, base_url, options_,",
+            "score": 0.067828,
+            "raw_score": 0.016602
+          },
+          {
+            "rank": 4,
+            "line_no": 11,
+            "code": "    return ClassicScript::Create(source_code, base_url_for_inline_script_,",
+            "score": 0.067334,
+            "raw_score": 0.016481
+          },
+          {
+            "rank": 5,
+            "line_no": 22,
+            "code": "                               resource->CalculateAccessControlStatus());",
+            "score": 0.067297,
+            "raw_score": 0.016472
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "ClassicScript* ClassicPendingScript::GetSource(const KURL& document_url,",
+            "score": 0.166279,
+            "raw_score": 0.041659
+          },
+          {
+            "rank": 2,
+            "line_no": 11,
+            "code": "    return ClassicScript::Create(source_code, base_url_for_inline_script_,",
+            "score": 0.066505,
+            "raw_score": 0.016662
+          },
+          {
+            "rank": 3,
+            "line_no": 16,
+            "code": "  ScriptResource* resource = ToScriptResource(GetResource());",
+            "score": 0.06599,
+            "raw_score": 0.016533
+          },
+          {
+            "rank": 4,
+            "line_no": 12,
+            "code": "                                 options_, kSharableCrossOrigin);",
+            "score": 0.065603,
+            "raw_score": 0.016436
+          },
+          {
+            "rank": 5,
+            "line_no": 23,
+            "code": "      resource->CalculateAccessControlStatus(",
+            "score": 0.064422,
+            "raw_score": 0.01614
+          }
+        ]
+      },
+      {
+        "case_idx": 6,
+        "cve_id": "CVE-2015-1342",
+        "cwe_id": "CWE-264",
+        "commit_message": "Fix checking of parent directories\n\nTaken from the justification in the launchpad bug:\n\nTo a task in freezer cgroup /a/b/c/d, it should appear that there are no\ncgroups other than its descendents. Since this is a filesystem, we must have\nthe parent directories, but each parent cgroup should only con",
+        "prob_before": 0.118979,
+        "prob_after": 0.061198,
+        "prob_drop": 0.057781,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 46,
+        "num_lines_after": 53,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 36,
+            "code": "\tif (!cgfs_remove(controller, cgroup)) {",
+            "score": 0.13165,
+            "raw_score": 0.030212
+          },
+          {
+            "rank": 2,
+            "line_no": 31,
+            "code": "\tif (!caller_is_in_ancestor(fc->pid, controller, cgroup, NULL)) {",
+            "score": 0.078257,
+            "raw_score": 0.017959
+          },
+          {
+            "rank": 3,
+            "line_no": 27,
+            "code": " \tif (!fc_may_access(fc, controller, cgdir, NULL, O_WRONLY)) {",
+            "score": 0.074976,
+            "raw_score": 0.017206
+          },
+          {
+            "rank": 4,
+            "line_no": 1,
+            "code": " static int cg_rmdir(const char *path)",
+            "score": 0.06922,
+            "raw_score": 0.015885
+          },
+          {
+            "rank": 5,
+            "line_no": 19,
+            "code": "\tget_cgdir_and_path(cgroup, &cgdir, &fpath);",
+            "score": 0.057698,
+            "raw_score": 0.013241
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 42,
+            "code": "\tif (!cgfs_remove(controller, cgroup)) {",
+            "score": 0.146661,
+            "raw_score": 0.035121
+          },
+          {
+            "rank": 2,
+            "line_no": 1,
+            "code": " static int cg_rmdir(const char *path)",
+            "score": 0.079196,
+            "raw_score": 0.018965
+          },
+          {
+            "rank": 3,
+            "line_no": 33,
+            "code": " \tif (!fc_may_access(fc, controller, cgdir, NULL, O_WRONLY)) {",
+            "score": 0.073913,
+            "raw_score": 0.0177
+          },
+          {
+            "rank": 4,
+            "line_no": 19,
+            "code": "\tget_cgdir_and_path(cgroup, &cgdir, &fpath);",
+            "score": 0.057297,
+            "raw_score": 0.013721
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": " \tstruct fuse_context *fc = fuse_get_context();",
+            "score": 0.054153,
+            "raw_score": 0.012968
+          }
+        ]
+      },
+      {
+        "case_idx": 114,
+        "cve_id": "CVE-2014-9710",
+        "cwe_id": "CWE-362",
+        "commit_message": "Btrfs: make xattr replace operations atomic\n\nReplacing a xattr consists of doing a lookup for its existing value, delete\nthe current value from the respective leaf, release the search path and then\nfinally insert the new value. This leaves a time window where readers (getxattr,\nlistxattrs) won't see",
+        "prob_before": 0.813366,
+        "prob_after": 0.758843,
+        "prob_drop": 0.054523,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 99,
+        "num_lines_after": 134,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 5,
+            "code": "\tstruct btrfs_dir_item *di;",
+            "score": 0.10332,
+            "raw_score": 0.023944
+          },
+          {
+            "rank": 2,
+            "line_no": 1,
+            "code": "static int do_setxattr(struct btrfs_trans_handle *trans,",
+            "score": 0.067061,
+            "raw_score": 0.015541
+          },
+          {
+            "rank": 3,
+            "line_no": 19,
+            "code": "\t\tdi = btrfs_lookup_xattr(trans, root, path, btrfs_ino(inode), name,",
+            "score": 0.059108,
+            "raw_score": 0.013698
+          },
+          {
+            "rank": 4,
+            "line_no": 7,
+            "code": " \tstruct btrfs_path *path;",
+            "score": 0.058211,
+            "raw_score": 0.01349
+          },
+          {
+            "rank": 5,
+            "line_no": 73,
+            "code": "\t\tdi = btrfs_lookup_xattr(trans, root, path, btrfs_ino(inode),",
+            "score": 0.054573,
+            "raw_score": 0.012647
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static int do_setxattr(struct btrfs_trans_handle *trans,",
+            "score": 0.060653,
+            "raw_score": 0.013839
+          },
+          {
+            "rank": 2,
+            "line_no": 20,
+            "code": "\t\tdi = btrfs_lookup_xattr(trans, root, path, btrfs_ino(inode),",
+            "score": 0.060237,
+            "raw_score": 0.013744
+          },
+          {
+            "rank": 3,
+            "line_no": 119,
+            "code": "\t\tdi = (struct btrfs_dir_item *)ptr;",
+            "score": 0.057633,
+            "raw_score": 0.01315
+          },
+          {
+            "rank": 4,
+            "line_no": 7,
+            "code": " \tstruct btrfs_path *path;",
+            "score": 0.054211,
+            "raw_score": 0.012369
+          },
+          {
+            "rank": 5,
+            "line_no": 120,
+            "code": "\t\tbtrfs_set_dir_data_len(leaf, di, size);",
+            "score": 0.052633,
+            "raw_score": 0.012009
+          }
+        ]
+      },
+      {
+        "case_idx": 46,
+        "cve_id": "CVE-2014-4502",
+        "cwe_id": "CWE-119",
+        "commit_message": "Do some random sanity checking for stratum message parsing",
+        "prob_before": 0.174986,
+        "prob_after": 0.122369,
+        "prob_drop": 0.052617,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 49,
+        "num_lines_after": 49,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "bool extract_sockaddr(char *url, char **sockaddr_url, char **sockaddr_port)",
+            "score": 0.168832,
+            "raw_score": 0.03028
+          },
+          {
+            "rank": 2,
+            "line_no": 33,
+            "code": "\tsprintf(url_address, \"%.*s\", url_len, url_begin);",
+            "score": 0.080017,
+            "raw_score": 0.014351
+          },
+          {
+            "rank": 3,
+            "line_no": 4,
+            "code": "\tchar url_address[256], port[6];",
+            "score": 0.071809,
+            "raw_score": 0.012879
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "\tchar *url_begin, *url_end, *ipv6_begin, *ipv6_end, *port_start = NULL;",
+            "score": 0.069969,
+            "raw_score": 0.012549
+          },
+          {
+            "rank": 5,
+            "line_no": 22,
+            "code": "\t\turl_len = url_end - url_begin;",
+            "score": 0.030125,
+            "raw_score": 0.005403
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "bool extract_sockaddr(char *url, char **sockaddr_url, char **sockaddr_port)",
+            "score": 0.169152,
+            "raw_score": 0.030302
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "\tchar url_address[256], port[6];",
+            "score": 0.073568,
+            "raw_score": 0.013179
+          },
+          {
+            "rank": 3,
+            "line_no": 33,
+            "code": "\tsnprintf(url_address, 254, \"%.*s\", url_len, url_begin);",
+            "score": 0.072585,
+            "raw_score": 0.013003
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "\tchar *url_begin, *url_end, *ipv6_begin, *ipv6_end, *port_start = NULL;",
+            "score": 0.070006,
+            "raw_score": 0.012541
+          },
+          {
+            "rank": 5,
+            "line_no": 22,
+            "code": "\t\turl_len = url_end - url_begin;",
+            "score": 0.031137,
+            "raw_score": 0.005578
+          }
+        ]
+      },
+      {
+        "case_idx": 79,
+        "cve_id": "CVE-2017-5009",
+        "cwe_id": "CWE-119",
+        "commit_message": "DevTools: send proper resource type in Network.RequestWillBeSent\n\nThis patch plumbs resoure type into the DispatchWillSendRequest\ninstrumenation. This allows us to report accurate type in\nNetwork.RequestWillBeSent event, instead of \"Other\", that we report\ntoday.\n\nBUG=765501\nR=dgozman\n\nChange-Id: I01",
+        "prob_before": 0.396652,
+        "prob_after": 0.345942,
+        "prob_drop": 0.05071,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 4,
+        "num_lines_after": 4,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " String InspectorPageAgent::CachedResourceTypeJson(",
+            "score": 0.429568,
+            "raw_score": 0.115622
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "  return ResourceTypeJson(CachedResourceType(cached_resource));",
+            "score": 0.397308,
+            "raw_score": 0.106939
+          },
+          {
+            "rank": 3,
+            "line_no": 2,
+            "code": "     const Resource& cached_resource) {",
+            "score": 0.170992,
+            "raw_score": 0.046024
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " String InspectorPageAgent::CachedResourceTypeJson(",
+            "score": 0.470553,
+            "raw_score": 0.123474
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "  return ResourceTypeJson(ToResourceType(cached_resource.GetType()));",
+            "score": 0.338454,
+            "raw_score": 0.088811
+          },
+          {
+            "rank": 3,
+            "line_no": 2,
+            "code": "     const Resource& cached_resource) {",
+            "score": 0.188848,
+            "raw_score": 0.049554
+          }
+        ]
+      },
+      {
+        "case_idx": 34,
+        "cve_id": "CVE-2011-2864",
+        "cwe_id": "CWE-119",
+        "commit_message": "Fix compile warning.\n\n\nBUG=none\nTEST=none\n\n\nReview URL: http://codereview.chromium.org/7572039\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@95563 0039d316-1c4b-4281-b951-d872f2087c98",
+        "prob_before": 0.677553,
+        "prob_after": 0.633639,
+        "prob_drop": 0.043914,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 59,
+        "num_lines_after": 61,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "bool SubsetterImpl::ResolveCompositeGlyphs(const unsigned int* glyph_ids,",
+            "score": 0.126501,
+            "raw_score": 0.026987
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "  LocaTablePtr loca_table = down_cast<LocaTable*>(font_->GetTable(Tag::loca));",
+            "score": 0.066187,
+            "raw_score": 0.01412
+          },
+          {
+            "rank": 3,
+            "line_no": 9,
+            "code": "      down_cast<GlyphTable*>(font_->GetTable(Tag::glyf));",
+            "score": 0.062334,
+            "raw_score": 0.013298
+          },
+          {
+            "rank": 4,
+            "line_no": 41,
+            "code": "      if (glyph->GlyphType() == GlyphType::kComposite) {",
+            "score": 0.050578,
+            "raw_score": 0.01079
+          },
+          {
+            "rank": 5,
+            "line_no": 42,
+            "code": "        Ptr<GlyphTable::CompositeGlyph> comp_glyph =",
+            "score": 0.049776,
+            "raw_score": 0.010619
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "bool SubsetterImpl::ResolveCompositeGlyphs(const unsigned int* glyph_ids,",
+            "score": 0.131174,
+            "raw_score": 0.028094
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "  LocaTablePtr loca_table = down_cast<LocaTable*>(font_->GetTable(Tag::loca));",
+            "score": 0.068982,
+            "raw_score": 0.014774
+          },
+          {
+            "rank": 3,
+            "line_no": 9,
+            "code": "      down_cast<GlyphTable*>(font_->GetTable(Tag::glyf));",
+            "score": 0.064513,
+            "raw_score": 0.013817
+          },
+          {
+            "rank": 4,
+            "line_no": 41,
+            "code": "      if (glyph->GlyphType() == GlyphType::kComposite) {",
+            "score": 0.054974,
+            "raw_score": 0.011774
+          },
+          {
+            "rank": 5,
+            "line_no": 57,
+            "code": "     glyph_id_remaining = comp_glyph_id;",
+            "score": 0.049539,
+            "raw_score": 0.01061
+          }
+        ]
+      },
+      {
+        "case_idx": 131,
+        "cve_id": "CVE-2013-2914",
+        "cwe_id": "CWE-399",
+        "commit_message": "ColorChooserWin::End should act like the dialog has closed\n\nThis is only a problem on Windows.\n\nWhen the page closes itself while the color chooser dialog is open,\nColorChooserDialog::DidCloseDialog was called after the listener has been destroyed.\n\nColorChooserWin::End() will not actually close the",
+        "prob_before": 0.166603,
+        "prob_after": 0.122778,
+        "prob_drop": 0.043825,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 11,
+        "num_lines_after": 11,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 6,
+            "code": "   EndRun(run_state);",
+            "score": 0.190067,
+            "raw_score": 0.056794
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "  listener_->OnColorChooserDialogClosed();",
+            "score": 0.180114,
+            "raw_score": 0.05382
+          },
+          {
+            "rank": 3,
+            "line_no": 1,
+            "code": " void ColorChooserDialog::DidCloseDialog(bool chose_color,",
+            "score": 0.163863,
+            "raw_score": 0.048964
+          },
+          {
+            "rank": 4,
+            "line_no": 7,
+            "code": "   CopyCustomColors(custom_colors_, g_custom_colors);",
+            "score": 0.129594,
+            "raw_score": 0.038724
+          },
+          {
+            "rank": 5,
+            "line_no": 4,
+            "code": "  if (!listener_)",
+            "score": 0.101118,
+            "raw_score": 0.030215
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 9,
+            "code": "    listener_->OnColorChooserDialogClosed();",
+            "score": 0.186195,
+            "raw_score": 0.054425
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "   EndRun(run_state);",
+            "score": 0.185891,
+            "raw_score": 0.054336
+          },
+          {
+            "rank": 3,
+            "line_no": 1,
+            "code": " void ColorChooserDialog::DidCloseDialog(bool chose_color,",
+            "score": 0.168751,
+            "raw_score": 0.049326
+          },
+          {
+            "rank": 4,
+            "line_no": 5,
+            "code": "   CopyCustomColors(custom_colors_, g_custom_colors);",
+            "score": 0.147854,
+            "raw_score": 0.043218
+          },
+          {
+            "rank": 5,
+            "line_no": 8,
+            "code": "      listener_->OnColorChosen(color);",
+            "score": 0.093428,
+            "raw_score": 0.027309
+          }
+        ]
+      },
+      {
+        "case_idx": 91,
+        "cve_id": "CVE-2019-5837",
+        "cwe_id": "CWE-200",
+        "commit_message": "Reland \"AppCache: Add padding to cross-origin responses.\"\n\nThis is a reland of 85b389caa7d725cdd31f59e9a2b79ff54804b7b7\n\nInitialized CacheRecord::padding_size to 0.\n\nOriginal change's description:\n> AppCache: Add padding to cross-origin responses.\n>\n> Bug: 918293\n> Change-Id: I4f16640f06feac009d6bbb",
+        "prob_before": 0.763992,
+        "prob_after": 0.722201,
+        "prob_drop": 0.041791,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 10,
+        "num_lines_after": 10,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " int64_t AppCacheDatabase::GetOriginUsage(const url::Origin& origin) {",
+            "score": 0.206437,
+            "raw_score": 0.053529
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "  std::vector<CacheRecord> records;",
+            "score": 0.15383,
+            "raw_score": 0.039888
+          },
+          {
+            "rank": 3,
+            "line_no": 3,
+            "code": "  if (!FindCachesForOrigin(origin, &records))",
+            "score": 0.136919,
+            "raw_score": 0.035503
+          },
+          {
+            "rank": 4,
+            "line_no": 7,
+            "code": "  for (const auto& record : records)",
+            "score": 0.114169,
+            "raw_score": 0.029604
+          },
+          {
+            "rank": 5,
+            "line_no": 4,
+            "code": "     return 0;",
+            "score": 0.112048,
+            "raw_score": 0.029054
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " int64_t AppCacheDatabase::GetOriginUsage(const url::Origin& origin) {",
+            "score": 0.210499,
+            "raw_score": 0.053473
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "  std::vector<CacheRecord> caches;",
+            "score": 0.183002,
+            "raw_score": 0.046488
+          },
+          {
+            "rank": 3,
+            "line_no": 7,
+            "code": "  for (const auto& cache : caches)",
+            "score": 0.116856,
+            "raw_score": 0.029685
+          },
+          {
+            "rank": 4,
+            "line_no": 4,
+            "code": "     return 0;",
+            "score": 0.108164,
+            "raw_score": 0.027477
+          },
+          {
+            "rank": 5,
+            "line_no": 3,
+            "code": "  if (!FindCachesForOrigin(origin, &caches))",
+            "score": 0.101382,
+            "raw_score": 0.025754
+          }
+        ]
+      },
+      {
+        "case_idx": 135,
+        "cve_id": "CVE-2011-2918",
+        "cwe_id": "CWE-399",
+        "commit_message": "perf: Remove the nmi parameter from the swevent and overflow interface\n\nThe nmi parameter indicated if we could do wakeups from the current\ncontext, if not, we would set some state and self-IPI and let the\nresulting interrupt do the wakeup.\n\nFor the various event classes:\n\n  - hardware: nmi=0; PMI i",
+        "prob_before": 0.318817,
+        "prob_after": 0.280207,
+        "prob_drop": 0.03861,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 10,
+        "num_lines_after": 11,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static void kgdb_hw_overflow_handler(struct perf_event *event, int nmi,",
+            "score": 0.246326,
+            "raw_score": 0.056619
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": " \tstruct task_struct *tsk = current;",
+            "score": 0.242915,
+            "raw_score": 0.055835
+          },
+          {
+            "rank": 3,
+            "line_no": 9,
+            "code": "\t\t\ttsk->thread.debugreg6 |= (DR_TRAP0 << i);",
+            "score": 0.177708,
+            "raw_score": 0.040847
+          },
+          {
+            "rank": 4,
+            "line_no": 8,
+            "code": "\t\tif (breakinfo[i].enabled)",
+            "score": 0.149404,
+            "raw_score": 0.034341
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": " \t\tstruct perf_sample_data *data, struct pt_regs *regs)",
+            "score": 0.129869,
+            "raw_score": 0.029851
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 5,
+            "code": " \tstruct task_struct *tsk = current;",
+            "score": 0.21145,
+            "raw_score": 0.048502
+          },
+          {
+            "rank": 2,
+            "line_no": 10,
+            "code": "\t\t\ttsk->thread.debugreg6 |= (DR_TRAP0 << i);",
+            "score": 0.174219,
+            "raw_score": 0.039962
+          },
+          {
+            "rank": 3,
+            "line_no": 1,
+            "code": "static void kgdb_hw_overflow_handler(struct perf_event *event, int nmi,",
+            "score": 0.159348,
+            "raw_score": 0.036551
+          },
+          {
+            "rank": 4,
+            "line_no": 9,
+            "code": "\t\tif (breakinfo[i].enabled)",
+            "score": 0.145886,
+            "raw_score": 0.033463
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": "static void kgdb_hw_overflow_handler(struct perf_event *event,",
+            "score": 0.132755,
+            "raw_score": 0.030451
+          }
+        ]
+      },
+      {
+        "case_idx": 44,
+        "cve_id": "CVE-2017-15397",
+        "cwe_id": "CWE-311",
+        "commit_message": "Replace base::MakeUnique with std::make_unique in net/.\n\nbase/memory/ptr_util.h includes will be cleaned up later.\n\nBug: 755727\nChange-Id: Ibaf46f05c9b02b76f9a91e819984b087a8c0d434\nReviewed-on: https://chromium-review.googlesource.com/627300\nCommit-Queue: Jeremy Roman <jbroman@chromium.org>\nReviewed",
+        "prob_before": 0.73338,
+        "prob_after": 0.694933,
+        "prob_drop": 0.038447,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 19,
+        "num_lines_after": 19,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 10,
+            "code": "  std::unique_ptr<UploadDataStream> stream(",
+            "score": 0.130446,
+            "raw_score": 0.029902
+          },
+          {
+            "rank": 2,
+            "line_no": 5,
+            "code": "   std::vector<std::unique_ptr<UploadElementReader>> element_readers;",
+            "score": 0.113882,
+            "raw_score": 0.026105
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "  element_readers.push_back(base::MakeUnique<UploadFileElementReader>(",
+            "score": 0.104568,
+            "raw_score": 0.02397
+          },
+          {
+            "rank": 4,
+            "line_no": 1,
+            "code": "void ElementsUploadDataStreamTest::FileChangedHelper(",
+            "score": 0.091598,
+            "raw_score": 0.020997
+          },
+          {
+            "rank": 5,
+            "line_no": 11,
+            "code": "      new ElementsUploadDataStream(std::move(element_readers), 0));",
+            "score": 0.075641,
+            "raw_score": 0.017339
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 10,
+            "code": "  std::unique_ptr<UploadDataStream> stream(",
+            "score": 0.129592,
+            "raw_score": 0.029546
+          },
+          {
+            "rank": 2,
+            "line_no": 5,
+            "code": "   std::vector<std::unique_ptr<UploadElementReader>> element_readers;",
+            "score": 0.114789,
+            "raw_score": 0.026171
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "  element_readers.push_back(std::make_unique<UploadFileElementReader>(",
+            "score": 0.10789,
+            "raw_score": 0.024598
+          },
+          {
+            "rank": 4,
+            "line_no": 1,
+            "code": "void ElementsUploadDataStreamTest::FileChangedHelper(",
+            "score": 0.088345,
+            "raw_score": 0.020142
+          },
+          {
+            "rank": 5,
+            "line_no": 11,
+            "code": "      new ElementsUploadDataStream(std::move(element_readers), 0));",
+            "score": 0.075178,
+            "raw_score": 0.01714
+          }
+        ]
+      },
+      {
+        "case_idx": 18,
+        "cve_id": "CVE-2011-2793",
+        "cwe_id": "CWE-399",
+        "commit_message": "Use URLFetcher::Create instead of new in http_bridge.cc.\n\n This change modified http_bridge so that it uses a factory to construct\nthe URLFetcher. Moreover, it modified sync_backend_host_unittest.cc to\nuse an URLFetcher factory which will prevent access to www.example.com during\nthe test.\n\nBUG=none\n",
+        "prob_before": 0.210605,
+        "prob_after": 0.174238,
+        "prob_drop": 0.036367,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 15,
+        "num_lines_after": 15,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 13,
+            "code": "  fetch_state_.url_poster->set_load_flags(net::LOAD_DO_NOT_SEND_COOKIES);",
+            "score": 0.14392,
+            "raw_score": 0.033412
+          },
+          {
+            "rank": 2,
+            "line_no": 1,
+            "code": "void HttpBridge::MakeAsynchronousPost() {",
+            "score": 0.141124,
+            "raw_score": 0.032763
+          },
+          {
+            "rank": 3,
+            "line_no": 8,
+            "code": "  fetch_state_.url_poster = new URLFetcher(url_for_request_,",
+            "score": 0.113716,
+            "raw_score": 0.0264
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "  base::AutoLock lock(fetch_state_lock_);",
+            "score": 0.108405,
+            "raw_score": 0.025167
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": "  DCHECK(BrowserThread::CurrentlyOn(BrowserThread::IO));",
+            "score": 0.092157,
+            "raw_score": 0.021395
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void HttpBridge::MakeAsynchronousPost() {",
+            "score": 0.140192,
+            "raw_score": 0.032349
+          },
+          {
+            "rank": 2,
+            "line_no": 13,
+            "code": "  fetch_state_.url_poster->set_load_flags(net::LOAD_DO_NOT_SEND_COOKIES);",
+            "score": 0.136625,
+            "raw_score": 0.031526
+          },
+          {
+            "rank": 3,
+            "line_no": 8,
+            "code": "  fetch_state_.url_poster = URLFetcher::Create(0, url_for_request_,",
+            "score": 0.113496,
+            "raw_score": 0.026189
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "  base::AutoLock lock(fetch_state_lock_);",
+            "score": 0.109422,
+            "raw_score": 0.025249
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": "  DCHECK(BrowserThread::CurrentlyOn(BrowserThread::IO));",
+            "score": 0.092625,
+            "raw_score": 0.021373
+          }
+        ]
+      },
+      {
+        "case_idx": 16,
+        "cve_id": "CVE-2016-1683",
+        "cwe_id": "CWE-119",
+        "commit_message": "Roll libxslt to 891681e3e948f31732229f53cb6db7215f740fc7\n\nBUG=583156,583171\n\nReview URL: https://codereview.chromium.org/1853083002\n\nCr-Commit-Position: refs/heads/master@{#385338}",
+        "prob_before": 0.424354,
+        "prob_after": 0.391344,
+        "prob_drop": 0.03301,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 113,
+        "num_lines_after": 109,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "xsltNumberFormat(xsltTransformContextPtr ctxt,",
+            "score": 0.080841,
+            "raw_score": 0.021101
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "\t\t xsltNumberDataPtr data,",
+            "score": 0.06624,
+            "raw_score": 0.01729
+          },
+          {
+            "rank": 3,
+            "line_no": 23,
+            "code": " \tgoto XSLT_NUMBER_FORMAT_END;",
+            "score": 0.063336,
+            "raw_score": 0.016532
+          },
+          {
+            "rank": 4,
+            "line_no": 87,
+            "code": " \t\txsltNumberFormatInsertNumbers(data,",
+            "score": 0.058911,
+            "raw_score": 0.015377
+          },
+          {
+            "rank": 5,
+            "line_no": 7,
+            "code": "     double number;",
+            "score": 0.054076,
+            "raw_score": 0.014115
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "xsltNumberFormat(xsltTransformContextPtr ctxt,",
+            "score": 0.070801,
+            "raw_score": 0.01926
+          },
+          {
+            "rank": 2,
+            "line_no": 81,
+            "code": "\t    amount = xsltNumberFormatGetAnyLevel(ctxt,",
+            "score": 0.070779,
+            "raw_score": 0.019254
+          },
+          {
+            "rank": 3,
+            "line_no": 100,
+            "code": "XSLT_NUMBER_FORMAT_END:",
+            "score": 0.061938,
+            "raw_score": 0.016849
+          },
+          {
+            "rank": 4,
+            "line_no": 2,
+            "code": "\t\t xsltNumberDataPtr data,",
+            "score": 0.061739,
+            "raw_score": 0.016795
+          },
+          {
+            "rank": 5,
+            "line_no": 87,
+            "code": " \t\txsltNumberFormatInsertNumbers(data,",
+            "score": 0.058394,
+            "raw_score": 0.015885
+          }
+        ]
+      },
+      {
+        "case_idx": 108,
+        "cve_id": "CVE-2016-0824",
+        "cwe_id": "CWE-254",
+        "commit_message": "Fixed bit stream access to make sure that it is not read beyond the allocated size.\n\nBug: 25765591\n\nChange-Id: I98c23a3c3f84f6710f29bffe5ed73adcf51d47f6",
+        "prob_before": 0.429611,
+        "prob_after": 0.397678,
+        "prob_drop": 0.031933,
+        "pred_before": 0,
+        "pred_after": 0,
+        "num_lines_before": 57,
+        "num_lines_after": 58,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "IMPEG2D_ERROR_CODES_T impeg2d_dec_pic_hdr(dec_state_t *ps_dec)",
+            "score": 0.189914,
+            "raw_score": 0.030926
+          },
+          {
+            "rank": 2,
+            "line_no": 56,
+            "code": " return (IMPEG2D_ERROR_CODES_T)IVD_ERROR_NONE;",
+            "score": 0.080415,
+            "raw_score": 0.013095
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "    impeg2d_bit_stream_flush(ps_stream,START_CODE_LEN);",
+            "score": 0.064357,
+            "raw_score": 0.01048
+          },
+          {
+            "rank": 4,
+            "line_no": 14,
+            "code": "        impeg2d_next_code(ps_dec, PICTURE_START_CODE);",
+            "score": 0.061379,
+            "raw_score": 0.009995
+          },
+          {
+            "rank": 5,
+            "line_no": 54,
+            "code": "    impeg2d_next_start_code(ps_dec);",
+            "score": 0.06117,
+            "raw_score": 0.009961
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "IMPEG2D_ERROR_CODES_T impeg2d_dec_pic_hdr(dec_state_t *ps_dec)",
+            "score": 0.184613,
+            "raw_score": 0.03112
+          },
+          {
+            "rank": 2,
+            "line_no": 57,
+            "code": " return (IMPEG2D_ERROR_CODES_T)IVD_ERROR_NONE;",
+            "score": 0.075862,
+            "raw_score": 0.012788
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "    impeg2d_bit_stream_flush(ps_stream,START_CODE_LEN);",
+            "score": 0.063541,
+            "raw_score": 0.010711
+          },
+          {
+            "rank": 4,
+            "line_no": 4,
+            "code": "    ps_stream = &ps_dec->s_bit_stream;",
+            "score": 0.061559,
+            "raw_score": 0.010377
+          },
+          {
+            "rank": 5,
+            "line_no": 14,
+            "code": "        impeg2d_next_code(ps_dec, PICTURE_START_CODE);",
+            "score": 0.059181,
+            "raw_score": 0.009976
+          }
+        ]
+      },
+      {
+        "case_idx": 137,
+        "cve_id": "CVE-2016-7525",
+        "cwe_id": "CWE-125",
+        "commit_message": "Fixed head buffer overflow reported in: https://github.com/ImageMagick/ImageMagick/issues/98",
+        "prob_before": 0.964477,
+        "prob_after": 0.933961,
+        "prob_drop": 0.030516,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 7,
+        "num_lines_after": 7,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " static inline size_t GetPSDRowSize(Image *image)",
+            "score": 0.425384,
+            "raw_score": 0.100061
+          },
+          {
+            "rank": 2,
+            "line_no": 6,
+            "code": "     return(image->columns*GetPSDPacketSize(image));",
+            "score": 0.249693,
+            "raw_score": 0.058734
+          },
+          {
+            "rank": 3,
+            "line_no": 3,
+            "code": "   if (image->depth == 1)",
+            "score": 0.167631,
+            "raw_score": 0.039431
+          },
+          {
+            "rank": 4,
+            "line_no": 4,
+            "code": "    return((image->columns+7)/8);",
+            "score": 0.117998,
+            "raw_score": 0.027756
+          },
+          {
+            "rank": 5,
+            "line_no": 5,
+            "code": "   else",
+            "score": 0.035749,
+            "raw_score": 0.008409
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": " static inline size_t GetPSDRowSize(Image *image)",
+            "score": 0.392991,
+            "raw_score": 0.089387
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": "    return(((image->columns+7)/8)*GetPSDPacketSize(image));",
+            "score": 0.222855,
+            "raw_score": 0.050689
+          },
+          {
+            "rank": 3,
+            "line_no": 3,
+            "code": "   if (image->depth == 1)",
+            "score": 0.179606,
+            "raw_score": 0.040852
+          },
+          {
+            "rank": 4,
+            "line_no": 6,
+            "code": "     return(image->columns*GetPSDPacketSize(image));",
+            "score": 0.16818,
+            "raw_score": 0.038253
+          },
+          {
+            "rank": 5,
+            "line_no": 5,
+            "code": "   else",
+            "score": 0.033062,
+            "raw_score": 0.00752
+          }
+        ]
+      }
+    ],
+    "top_patch_insensitive_cases": [
+      {
+        "case_idx": 41,
+        "cve_id": "CVE-2016-1621",
+        "cwe_id": "CWE-119",
+        "commit_message": "libwebm: Pull from upstream\n\nRolling mkvparser from upstream. Primarily for fixing a bug on parsing\nfailures with certain Opus WebM files.\n\nUpstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae\n\nThe diff is so huge because there were some style clean ups upstream.\nBut it was en",
+        "prob_before": 0.634587,
+        "prob_after": 0.999146,
+        "prob_drop": -0.364559,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 7,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "long Block::Frame::Read(IMkvReader* pReader, unsigned char* buf) const",
+            "score": 0.431118,
+            "raw_score": 0.09601
+          },
+          {
+            "rank": 2,
+            "line_no": 5,
+            "code": "    const long status = pReader->Read(pos, len, buf);",
+            "score": 0.264041,
+            "raw_score": 0.058802
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "    return status;",
+            "score": 0.113714,
+            "raw_score": 0.025324
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "    assert(pReader);",
+            "score": 0.096974,
+            "raw_score": 0.021596
+          },
+          {
+            "rank": 5,
+            "line_no": 4,
+            "code": "    assert(buf);",
+            "score": 0.0904,
+            "raw_score": 0.020132
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "long Block::Frame::Read(IMkvReader* pReader, unsigned char* buf) const",
+            "score": 1.0,
+            "raw_score": 0.180317
+          }
+        ]
+      },
+      {
+        "case_idx": 92,
+        "cve_id": "CVE-2017-12146",
+        "cwe_id": "CWE-362",
+        "commit_message": "driver core: platform: fix race condition with driver_override\n\nThe driver_override implementation is susceptible to race condition when\ndifferent threads are reading vs storing a different driver override.\nAdd locking to avoid race condition.\n\nFixes: 3d713e0e382e (\"driver core: platform: add device",
+        "prob_before": 0.136006,
+        "prob_after": 0.513217,
+        "prob_drop": -0.377211,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 7,
+        "num_lines_after": 11,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static ssize_t driver_override_show(struct device *dev,",
+            "score": 0.404712,
+            "raw_score": 0.089436
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": " \tstruct platform_device *pdev = to_platform_device(dev);",
+            "score": 0.255875,
+            "raw_score": 0.056545
+          },
+          {
+            "rank": 3,
+            "line_no": 6,
+            "code": "\treturn sprintf(buf, \"%s\\n\", pdev->driver_override);",
+            "score": 0.199365,
+            "raw_score": 0.044057
+          },
+          {
+            "rank": 4,
+            "line_no": 2,
+            "code": " \t\t\t\t    struct device_attribute *attr, char *buf)",
+            "score": 0.13704,
+            "raw_score": 0.030284
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "static ssize_t driver_override_show(struct device *dev,",
+            "score": 0.295037,
+            "raw_score": 0.069793
+          },
+          {
+            "rank": 2,
+            "line_no": 4,
+            "code": " \tstruct platform_device *pdev = to_platform_device(dev);",
+            "score": 0.185139,
+            "raw_score": 0.043796
+          },
+          {
+            "rank": 3,
+            "line_no": 8,
+            "code": "\tlen = sprintf(buf, \"%s\\n\", pdev->driver_override);",
+            "score": 0.144861,
+            "raw_score": 0.034268
+          },
+          {
+            "rank": 4,
+            "line_no": 2,
+            "code": " \t\t\t\t    struct device_attribute *attr, char *buf)",
+            "score": 0.107052,
+            "raw_score": 0.025324
+          },
+          {
+            "rank": 5,
+            "line_no": 5,
+            "code": "\tssize_t len;",
+            "score": 0.085971,
+            "raw_score": 0.020337
+          }
+        ]
+      },
+      {
+        "case_idx": 7,
+        "cve_id": "CVE-2016-1621",
+        "cwe_id": "CWE-119",
+        "commit_message": "libwebm: Pull from upstream\n\nRolling mkvparser from upstream. Primarily for fixing a bug on parsing\nfailures with certain Opus WebM files.\n\nUpstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae\n\nThe diff is so huge because there were some style clean ups upstream.\nBut it was en",
+        "prob_before": 0.568441,
+        "prob_after": 0.99986,
+        "prob_drop": -0.431419,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 36,
+        "num_lines_after": 15,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "long mkvparser::UnserializeInt(",
+            "score": 0.219219,
+            "raw_score": 0.061814
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "    IMkvReader* pReader,",
+            "score": 0.120947,
+            "raw_score": 0.034104
+          },
+          {
+            "rank": 3,
+            "line_no": 35,
+            "code": "    return 0;  //success",
+            "score": 0.069109,
+            "raw_score": 0.019487
+          },
+          {
+            "rank": 4,
+            "line_no": 15,
+            "code": "        const long status = pReader->Read(pos, 1, (unsigned char*)&b);",
+            "score": 0.062538,
+            "raw_score": 0.017634
+          },
+          {
+            "rank": 5,
+            "line_no": 13,
+            "code": "        signed char b;",
+            "score": 0.057154,
+            "raw_score": 0.016116
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "long mkvparser::UnserializeInt(",
+            "score": 0.347538,
+            "raw_score": 0.080342
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "    return E_FILE_FORMAT_INVALID;",
+            "score": 0.151452,
+            "raw_score": 0.035012
+          },
+          {
+            "rank": 3,
+            "line_no": 14,
+            "code": "  const long status = pReader->Read(pos, size, buf);",
+            "score": 0.112914,
+            "raw_score": 0.026103
+          },
+          {
+            "rank": 4,
+            "line_no": 7,
+            "code": "  str = new (std::nothrow) char[size + 1];",
+            "score": 0.093713,
+            "raw_score": 0.021664
+          },
+          {
+            "rank": 5,
+            "line_no": 2,
+            "code": "  if (size_ >= LONG_MAX)  // we need (size+1) chars",
+            "score": 0.074143,
+            "raw_score": 0.01714
+          }
+        ]
+      },
+      {
+        "case_idx": 112,
+        "cve_id": "CVE-2012-5152",
+        "cwe_id": "CWE-119",
+        "commit_message": "Protect AudioRendererAlgorithm from invalid step sizes.\n\nBUG=165430\nTEST=unittests and asan pass.\n\nReview URL: https://codereview.chromium.org/11573023\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@173249 0039d316-1c4b-4281-b951-d872f2087c98",
+        "prob_before": 0.553994,
+        "prob_after": 0.99783,
+        "prob_drop": -0.443836,
+        "pred_before": 1,
+        "pred_after": 1,
+        "num_lines_before": 6,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "  void WriteFakeData(uint8* audio_data, size_t length) {",
+            "score": 0.394707,
+            "raw_score": 0.082609
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "    Type* output = reinterpret_cast<Type*>(audio_data);",
+            "score": 0.288363,
+            "raw_score": 0.060352
+          },
+          {
+            "rank": 3,
+            "line_no": 4,
+            "code": "      output[i] = i % 5 + 10;",
+            "score": 0.179558,
+            "raw_score": 0.03758
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "    for (size_t i = 0; i < length; i++) {",
+            "score": 0.133827,
+            "raw_score": 0.028009
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "  void WriteFakeData(uint8* audio_data, size_t length) {",
+            "score": 1.0,
+            "raw_score": 0.201977
+          }
+        ]
+      },
+      {
+        "case_idx": 57,
+        "cve_id": "CVE-2016-5199",
+        "cwe_id": "CWE-119",
+        "commit_message": "Move IsDataSaverEnabledByUser to be a static method and use it\n\nThis method now officially becomes the source of truth that\neverything in the code base eventually calls into to determine whether\nor not DataSaver is enabled.\n\nBug: 934399\nChange-Id: Iae837b710ace8cc3101188f79d02cbc2d4f0fd93\nReviewed-o",
+        "prob_before": 0.495059,
+        "prob_after": 0.999345,
+        "prob_drop": -0.504286,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 3,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "DataReductionProxySettings::~DataReductionProxySettings() {",
+            "score": 0.50569,
+            "raw_score": 0.130695
+          },
+          {
+            "rank": 2,
+            "line_no": 2,
+            "code": "  spdy_proxy_auth_enabled_.Destroy();",
+            "score": 0.491633,
+            "raw_score": 0.127062
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "DataReductionProxySettings::~DataReductionProxySettings() {",
+            "score": 1.0,
+            "raw_score": 0.234101
+          }
+        ]
+      },
+      {
+        "case_idx": 120,
+        "cve_id": "CVE-2012-2880",
+        "cwe_id": "CWE-362",
+        "commit_message": "[Sync] Cleanup all tab sync enabling logic now that its on by default.\n\nBUG=none\nTEST=\n\n\nReview URL: https://chromiumcodereview.appspot.com/10443046\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@139462 0039d316-1c4b-4281-b951-d872f2087c98",
+        "prob_before": 0.411276,
+        "prob_after": 0.999078,
+        "prob_drop": -0.587802,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 4,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void SyncTest::AddOptionalTypesToCommandLine(CommandLine* cl) {",
+            "score": 0.44066,
+            "raw_score": 0.100853
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "    cl->AppendSwitch(switches::kEnableSyncTabs);",
+            "score": 0.280799,
+            "raw_score": 0.064266
+          },
+          {
+            "rank": 3,
+            "line_no": 2,
+            "code": "  if (!cl->HasSwitch(switches::kEnableSyncTabs))",
+            "score": 0.276544,
+            "raw_score": 0.063292
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void SyncTest::AddOptionalTypesToCommandLine(CommandLine* cl) {",
+            "score": 1.0,
+            "raw_score": 0.216828
+          }
+        ]
+      },
+      {
+        "case_idx": 118,
+        "cve_id": "CVE-2016-4303",
+        "cwe_id": "CWE-119",
+        "commit_message": "Fix a buffer overflow / heap corruption issue that could occur if a\nmalformed JSON string was passed on the control channel.  This issue,\npresent in the cJSON library, was already fixed upstream, so was\naddressed here in iperf3 by importing a newer version of cJSON (plus\nlocal ESnet modifications).\n",
+        "prob_before": 0.346674,
+        "prob_after": 0.999218,
+        "prob_drop": -0.652544,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 13,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void cJSON_AddItemToArray( cJSON *array, cJSON *item )",
+            "score": 0.243691,
+            "raw_score": 0.060316
+          },
+          {
+            "rank": 2,
+            "line_no": 7,
+            "code": "\t\tarray->child = item;",
+            "score": 0.214347,
+            "raw_score": 0.053053
+          },
+          {
+            "rank": 3,
+            "line_no": 11,
+            "code": "\t\tsuffix_object( c, item );",
+            "score": 0.166939,
+            "raw_score": 0.041319
+          },
+          {
+            "rank": 4,
+            "line_no": 3,
+            "code": "\tcJSON *c = array->child;",
+            "score": 0.166292,
+            "raw_score": 0.041159
+          },
+          {
+            "rank": 5,
+            "line_no": 6,
+            "code": "\tif ( ! c ) {",
+            "score": 0.050248,
+            "raw_score": 0.012437
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "void cJSON_AddItemToArray( cJSON *array, cJSON *item )",
+            "score": 1.0,
+            "raw_score": 0.205407
+          }
+        ]
+      },
+      {
+        "case_idx": 119,
+        "cve_id": "CVE-2016-1621",
+        "cwe_id": "CWE-119",
+        "commit_message": "libwebm: Pull from upstream\n\nRolling mkvparser from upstream. Primarily for fixing a bug on parsing\nfailures with certain Opus WebM files.\n\nUpstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae\n\nThe diff is so huge because there were some style clean ups upstream.\nBut it was en",
+        "prob_before": 0.289669,
+        "prob_after": 0.991963,
+        "prob_drop": -0.702294,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 4,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "double VideoTrack::GetFrameRate() const",
+            "score": 0.67454,
+            "raw_score": 0.209015
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "    return m_rate;",
+            "score": 0.31937,
+            "raw_score": 0.098961
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "double VideoTrack::GetFrameRate() const",
+            "score": 1.0,
+            "raw_score": 0.29677
+          }
+        ]
+      },
+      {
+        "case_idx": 133,
+        "cve_id": "CVE-2016-4303",
+        "cwe_id": "CWE-119",
+        "commit_message": "Fix a buffer overflow / heap corruption issue that could occur if a\nmalformed JSON string was passed on the control channel.  This issue,\npresent in the cJSON library, was already fixed upstream, so was\naddressed here in iperf3 by importing a newer version of cJSON (plus\nlocal ESnet modifications).\n",
+        "prob_before": 0.20001,
+        "prob_after": 0.966031,
+        "prob_drop": -0.766021,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 10,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "cJSON *cJSON_CreateFloat( double num )",
+            "score": 0.287844,
+            "raw_score": 0.071495
+          },
+          {
+            "rank": 2,
+            "line_no": 3,
+            "code": "\tcJSON *item = cJSON_New_Item();",
+            "score": 0.208808,
+            "raw_score": 0.051864
+          },
+          {
+            "rank": 3,
+            "line_no": 5,
+            "code": "\t\titem->type = cJSON_Number;",
+            "score": 0.188062,
+            "raw_score": 0.046711
+          },
+          {
+            "rank": 4,
+            "line_no": 6,
+            "code": "\t\titem->valuefloat = num;",
+            "score": 0.12197,
+            "raw_score": 0.030295
+          },
+          {
+            "rank": 5,
+            "line_no": 7,
+            "code": "\t\titem->valueint = num;",
+            "score": 0.102331,
+            "raw_score": 0.025417
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "cJSON *cJSON_CreateFloat( double num )",
+            "score": 1.0,
+            "raw_score": 0.245194
+          }
+        ]
+      },
+      {
+        "case_idx": 58,
+        "cve_id": "CVE-2016-1621",
+        "cwe_id": "CWE-119",
+        "commit_message": "libwebm: Pull from upstream\n\nRolling mkvparser from upstream. Primarily for fixing a bug on parsing\nfailures with certain Opus WebM files.\n\nUpstream commit hash of this pull: 574045edd4ecbeb802ee3f1d214b5510269852ae\n\nThe diff is so huge because there were some style clean ups upstream.\nBut it was en",
+        "prob_before": 0.21405,
+        "prob_after": 0.986965,
+        "prob_drop": -0.772915,
+        "pred_before": 0,
+        "pred_after": 1,
+        "num_lines_before": 8,
+        "num_lines_after": 1,
+        "top_suspicious_lines_before": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "const SeekHead::Entry* SeekHead::GetEntry(int idx) const",
+            "score": 0.354961,
+            "raw_score": 0.094573
+          },
+          {
+            "rank": 2,
+            "line_no": 7,
+            "code": "    return m_entries + idx;",
+            "score": 0.29984,
+            "raw_score": 0.079887
+          },
+          {
+            "rank": 3,
+            "line_no": 5,
+            "code": "    if (idx >= m_entry_count)",
+            "score": 0.168441,
+            "raw_score": 0.044878
+          },
+          {
+            "rank": 4,
+            "line_no": 4,
+            "code": "        return 0;",
+            "score": 0.065566,
+            "raw_score": 0.017469
+          },
+          {
+            "rank": 5,
+            "line_no": 6,
+            "code": "        return 0;",
+            "score": 0.056423,
+            "raw_score": 0.015033
+          }
+        ],
+        "top_suspicious_lines_after": [
+          {
+            "rank": 1,
+            "line_no": 1,
+            "code": "const SeekHead::Entry* SeekHead::GetEntry(int idx) const",
+            "score": 1.0,
+            "raw_score": 0.211637
+          }
+        ]
+      }
+    ]
+  },
+  "formatting_artifact_ablation": {
+    "note": "Raw unadapted single-newline cross-dataset evaluation demonstrating Devign double-newline scraping shortcut (100% of benign Devign samples have \\n\\n vs 94.4% of vulnerable samples).",
+    "juliet_raw_unadapted": {
+      "n_samples": 480,
+      "pos_ratio": 0.5,
+      "threshold": 0.5,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.666667,
+      "roc_auc": 0.486519,
+      "pr_auc": 0.481576,
+      "tp": 240,
+      "fp": 240,
+      "tn": 0,
+      "fn": 0
+    },
+    "juliet_clean_unadapted": {
+      "n_samples": 480,
+      "pos_ratio": 0.5,
+      "threshold": 0.5,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.666667,
+      "roc_auc": 0.331589,
+      "pr_auc": 0.388836,
+      "tp": 240,
+      "fp": 240,
+      "tn": 0,
+      "fn": 0
+    },
+    "primevul_paired_unadapted": {
+      "n_samples": 870,
+      "pos_ratio": 0.5,
+      "threshold": 0.5,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.666667,
+      "roc_auc": 0.498121,
+      "pr_auc": 0.501569,
+      "tp": 435,
+      "fp": 435,
+      "tn": 0,
+      "fn": 0,
+      "vd_s": 0.997701,
+      "vd_s_threshold": 0.999956,
+      "pairwise": {
+        "n_pairs": 435,
+        "P-C": 0.0,
+        "P-V": 1.0,
+        "P-B": 0.0,
+        "P-R": 0.0,
+        "P-C_count": 0,
+        "P-V_count": 435,
+        "P-B_count": 0,
+        "P-R_count": 0,
+        "mean_prob_vul_before": 0.998287,
+        "mean_prob_vul_after": 0.997292,
+        "mean_prob_drop": 0.000995,
+        "prob_decreased_ratio": 0.328736
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+run_id,backbone,strategy,strategy_label,subset,n_samples,pos_ratio,accuracy,precision,recall,f1,roc_auc,pr_auc,tp,fp,tn,fn
+A3_unixcoder_custom_head512,microsoft/unixcoder-base,head,Head-512,overall,2715,0.455617,0.662983,0.628185,0.637833,0.632972,0.752176,0.741872,789,467,1011,448
+A3_unixcoder_custom_head512,microsoft/unixcoder-base,head,Head-512,<=512_tokens,1694,0.433294,0.716647,0.676389,0.663488,0.669876,0.807277,0.793151,487,233,727,247
+A3_unixcoder_custom_head512,microsoft/unixcoder-base,head,Head-512,>512_tokens,1021,0.492654,0.573947,0.563433,0.600398,0.581328,0.629804,0.64729,302,234,284,201
+B2_unixcoder_custom_headtail,microsoft/unixcoder-base,head_tail,Head+Tail (256+256),overall,2715,0.455617,0.694659,0.664251,0.666936,0.665591,0.7726,0.771089,825,417,1061,412
+B2_unixcoder_custom_headtail,microsoft/unixcoder-base,head_tail,Head+Tail (256+256),<=512_tokens,1694,0.433294,0.733766,0.689933,0.700272,0.695064,0.810571,0.794302,514,231,729,220
+B2_unixcoder_custom_headtail,microsoft/unixcoder-base,head_tail,Head+Tail (256+256),>512_tokens,1021,0.492654,0.629775,0.625755,0.61829,0.622,0.689308,0.732164,311,186,332,192
+B3_unixcoder_custom_sliding3x512,microsoft/unixcoder-base,sliding_window,"Sliding-Window (3x512, stride=256)",overall,2715,0.455617,0.68582,0.663543,0.629749,0.646205,0.763779,0.758643,779,395,1083,458
+B3_unixcoder_custom_sliding3x512,microsoft/unixcoder-base,sliding_window,"Sliding-Window (3x512, stride=256)",<=512_tokens,1694,0.433294,0.739079,0.710983,0.6703,0.690042,0.810785,0.795559,492,200,760,242
+B3_unixcoder_custom_sliding3x512,microsoft/unixcoder-base,sliding_window,"Sliding-Window (3x512, stride=256)",>512_tokens,1021,0.492654,0.597453,0.595436,0.570577,0.582741,0.65718,0.687972,287,195,323,216

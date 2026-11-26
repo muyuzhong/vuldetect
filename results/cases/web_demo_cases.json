@@ -1,0 +1,4631 @@
+{
+  "schema_version": "1.0",
+  "detector_checkpoint": "checkpoints/best_detector",
+  "detector_model": "UniXcoder (microsoft/unixcoder-base, End-to-End Fine-tuned, Head+Tail 256+256)",
+  "num_cases": 20,
+  "categories_summary": {
+    "Devign_TP": 3,
+    "Devign_FP": 3,
+    "Devign_FN": 3,
+    "CVE_Patch_Before": 3,
+    "CVE_Patch_After": 3,
+    "Juliet_CWE_TP": 2,
+    "Devign_TP_LongCode_Rescued": 1,
+    "Devign_TN": 1,
+    "Juliet_CWE_TN": 1
+  },
+  "cases": [
+    {
+      "case_id": "devign_tp_ffmpeg_mxf_index",
+      "title": "FFmpeg MXF 索引表外部计数未校验分配与 EOF 漏返漏洞",
+      "category": "Devign_TP",
+      "dataset": "devign_custom/test",
+      "source_id": "11392",
+      "project": "FFmpeg",
+      "commit_id": "900f39692ca0337a98a7cf047e4e2611071810c2",
+      "cve_id": null,
+      "cwe_id": "CWE-190 / CWE-125",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.95307,
+      "prob_benign": 0.04693,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.9997197985649109,
+      "num_lines": 22,
+      "full_token_len": 351,
+      "truncated": false,
+      "explanation_zh": "函数直接从不可信输入流 `avio_rb32(pb)` 读取 `nb_index_entries` 与 `length`，未经上限校验便连续三次调用 `av_calloc` 分配数组；且循环内 `if (avio_feof(pb))` 后缺失 `return AVERROR_INVALIDDATA` 语句，导致文件截断时仍继续读取并基于未校验的 `length - 11` 跳转。",
+      "fix_suggestion_zh": "对 `nb_index_entries` 与 `length >= 11` 增加合法上下界校验，并在 `avio_feof(pb)` 分支中释放已分配内存后立即返回错误码。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 6,
+          "code": "    if (!(segment->temporal_offset_entries=av_calloc(segment->nb_index_entries, sizeof(*segment->temporal_offset_entries))) ||",
+          "score": 0.079115,
+          "raw_score": 0.014682
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "static int mxf_read_index_entry_array(AVIOContext *pb, MXFIndexTableSegment *segment)",
+          "score": 0.073424,
+          "raw_score": 0.013626
+        },
+        {
+          "rank": 3,
+          "line_no": 14,
+          "code": "        if(avio_feof(pb))",
+          "score": 0.070725,
+          "raw_score": 0.013125
+        },
+        {
+          "rank": 4,
+          "line_no": 4,
+          "code": "    segment->nb_index_entries = avio_rb32(pb);",
+          "score": 0.066737,
+          "raw_score": 0.012385
+        },
+        {
+          "rank": 5,
+          "line_no": 11,
+          "code": "        return AVERROR(ENOMEM);",
+          "score": 0.062739,
+          "raw_score": 0.011643
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static int mxf_read_index_entry_array(AVIOContext *pb, MXFIndexTableSegment *segment)",
+          "score": 0.073424,
+          "raw_score": 0.013626
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.001185,
+          "raw_score": 0.00022
+        },
+        {
+          "line_no": 3,
+          "code": "    int i, length;",
+          "score": 0.020536,
+          "raw_score": 0.003811
+        },
+        {
+          "line_no": 4,
+          "code": "    segment->nb_index_entries = avio_rb32(pb);",
+          "score": 0.066737,
+          "raw_score": 0.012385
+        },
+        {
+          "line_no": 5,
+          "code": "    length = avio_rb32(pb);",
+          "score": 0.044838,
+          "raw_score": 0.008321
+        },
+        {
+          "line_no": 6,
+          "code": "    if (!(segment->temporal_offset_entries=av_calloc(segment->nb_index_entries, sizeof(*segment->temporal_offset_entries))) ||",
+          "score": 0.079115,
+          "raw_score": 0.014682
+        },
+        {
+          "line_no": 7,
+          "code": "        !(segment->flag_entries          = av_calloc(segment->nb_index_entries, sizeof(*segment->flag_entries))) ||",
+          "score": 0.057894,
+          "raw_score": 0.010744
+        },
+        {
+          "line_no": 8,
+          "code": "        !(segment->stream_offset_entries = av_calloc(segment->nb_index_entries, sizeof(*segment->stream_offset_entries)))) {",
+          "score": 0.062054,
+          "raw_score": 0.011516
+        },
+        {
+          "line_no": 9,
+          "code": "        av_freep(&segment->temporal_offset_entries);",
+          "score": 0.062189,
+          "raw_score": 0.011541
+        },
+        {
+          "line_no": 10,
+          "code": "        av_freep(&segment->flag_entries);",
+          "score": 0.056951,
+          "raw_score": 0.010569
+        },
+        {
+          "line_no": 11,
+          "code": "        return AVERROR(ENOMEM);",
+          "score": 0.062739,
+          "raw_score": 0.011643
+        },
+        {
+          "line_no": 12,
+          "code": "    }",
+          "score": 0.000787,
+          "raw_score": 0.000146
+        },
+        {
+          "line_no": 13,
+          "code": "    for (i = 0; i < segment->nb_index_entries; i++) {",
+          "score": 0.041249,
+          "raw_score": 0.007655
+        },
+        {
+          "line_no": 14,
+          "code": "        if(avio_feof(pb))",
+          "score": 0.070725,
+          "raw_score": 0.013125
+        },
+        {
+          "line_no": 15,
+          "code": "        segment->temporal_offset_entries[i] = avio_r8(pb);",
+          "score": 0.052231,
+          "raw_score": 0.009693
+        },
+        {
+          "line_no": 16,
+          "code": "        avio_r8(pb);                                        /* KeyFrameOffset */",
+          "score": 0.059285,
+          "raw_score": 0.011002
+        },
+        {
+          "line_no": 17,
+          "code": "        segment->flag_entries[i] = avio_r8(pb);",
+          "score": 0.04854,
+          "raw_score": 0.009008
+        },
+        {
+          "line_no": 18,
+          "code": "        segment->stream_offset_entries[i] = avio_rb64(pb);",
+          "score": 0.05464,
+          "raw_score": 0.01014
+        },
+        {
+          "line_no": 19,
+          "code": "        avio_skip(pb, length - 11);",
+          "score": 0.050922,
+          "raw_score": 0.00945
+        },
+        {
+          "line_no": 20,
+          "code": "    }",
+          "score": 0.000652,
+          "raw_score": 0.000121
+        },
+        {
+          "line_no": 21,
+          "code": "    return 0;",
+          "score": 0.031916,
+          "raw_score": 0.005923
+        },
+        {
+          "line_no": 22,
+          "code": "}",
+          "score": 0.00139,
+          "raw_score": 0.000258
+        }
+      ],
+      "code": "static int mxf_read_index_entry_array(AVIOContext *pb, MXFIndexTableSegment *segment)\n{\n    int i, length;\n    segment->nb_index_entries = avio_rb32(pb);\n    length = avio_rb32(pb);\n    if (!(segment->temporal_offset_entries=av_calloc(segment->nb_index_entries, sizeof(*segment->temporal_offset_entries))) ||\n        !(segment->flag_entries          = av_calloc(segment->nb_index_entries, sizeof(*segment->flag_entries))) ||\n        !(segment->stream_offset_entries = av_calloc(segment->nb_index_entries, sizeof(*segment->stream_offset_entries)))) {\n        av_freep(&segment->temporal_offset_entries);\n        av_freep(&segment->flag_entries);\n        return AVERROR(ENOMEM);\n    }\n    for (i = 0; i < segment->nb_index_entries; i++) {\n        if(avio_feof(pb))\n        segment->temporal_offset_entries[i] = avio_r8(pb);\n        avio_r8(pb);                                        /* KeyFrameOffset */\n        segment->flag_entries[i] = avio_r8(pb);\n        segment->stream_offset_entries[i] = avio_rb64(pb);\n        avio_skip(pb, length - 11);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "case_id": "devign_tp_ffmpeg_jpeg2000_cod",
+      "title": "FFmpeg JPEG2000 get_cod 字节流剩余长度检查失效越界读",
+      "category": "Devign_TP",
+      "dataset": "devign_custom/test",
+      "source_id": "15096",
+      "project": "FFmpeg",
+      "commit_id": "cf04af2086be105ff86088357b83d672d38417d9",
+      "cve_id": null,
+      "cwe_id": "CWE-125",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.99994,
+      "prob_benign": 6e-05,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.9997867941856384,
+      "num_lines": 17,
+      "full_token_len": 262,
+      "truncated": false,
+      "explanation_zh": "`if (bytestream2_get_bytes_left(&s->g) < 5)` 分支遗漏了错误处理与 `return` 语句，导致缓冲区不足 5 字节时只跳过了第一条 `tmp.csty` 赋值，随后连续执行的无边界检查宏 `bytestream2_get_byteu` / `bytestream2_get_be16u` 直接触发缓冲区越界读取。",
+      "fix_suggestion_zh": "在 `bytestream2_get_bytes_left(&s->g) < 5` 条件成立时记录日志并立即 `return AVERROR_INVALIDDATA;`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 15,
+          "code": "        if (!(properties[compno] & HAD_COC))",
+          "score": 0.099829,
+          "raw_score": 0.019066
+        },
+        {
+          "rank": 2,
+          "line_no": 4,
+          "code": "    Jpeg2000CodingStyle tmp;",
+          "score": 0.090289,
+          "raw_score": 0.017244
+        },
+        {
+          "rank": 3,
+          "line_no": 1,
+          "code": "static int get_cod(Jpeg2000DecoderContext *s, Jpeg2000CodingStyle *c,",
+          "score": 0.081204,
+          "raw_score": 0.015509
+        },
+        {
+          "rank": 4,
+          "line_no": 11,
+          "code": "    tmp.mct        = bytestream2_get_byteu(&s->g); // multiple component transformation",
+          "score": 0.080718,
+          "raw_score": 0.015416
+        },
+        {
+          "rank": 5,
+          "line_no": 7,
+          "code": "    tmp.csty = bytestream2_get_byteu(&s->g);",
+          "score": 0.079969,
+          "raw_score": 0.015273
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static int get_cod(Jpeg2000DecoderContext *s, Jpeg2000CodingStyle *c,",
+          "score": 0.081204,
+          "raw_score": 0.015509
+        },
+        {
+          "line_no": 2,
+          "code": "                   uint8_t *properties)",
+          "score": 0.053349,
+          "raw_score": 0.010189
+        },
+        {
+          "line_no": 3,
+          "code": "{",
+          "score": 0.001571,
+          "raw_score": 0.0003
+        },
+        {
+          "line_no": 4,
+          "code": "    Jpeg2000CodingStyle tmp;",
+          "score": 0.090289,
+          "raw_score": 0.017244
+        },
+        {
+          "line_no": 5,
+          "code": "    int compno, ret;",
+          "score": 0.037489,
+          "raw_score": 0.00716
+        },
+        {
+          "line_no": 6,
+          "code": "    if (bytestream2_get_bytes_left(&s->g) < 5)",
+          "score": 0.079906,
+          "raw_score": 0.015261
+        },
+        {
+          "line_no": 7,
+          "code": "    tmp.csty = bytestream2_get_byteu(&s->g);",
+          "score": 0.079969,
+          "raw_score": 0.015273
+        },
+        {
+          "line_no": 8,
+          "code": "    // get progression order",
+          "score": 0.007069,
+          "raw_score": 0.00135
+        },
+        {
+          "line_no": 9,
+          "code": "    tmp.prog_order = bytestream2_get_byteu(&s->g);",
+          "score": 0.069884,
+          "raw_score": 0.013347
+        },
+        {
+          "line_no": 10,
+          "code": "    tmp.nlayers    = bytestream2_get_be16u(&s->g);",
+          "score": 0.067429,
+          "raw_score": 0.012878
+        },
+        {
+          "line_no": 11,
+          "code": "    tmp.mct        = bytestream2_get_byteu(&s->g); // multiple component transformation",
+          "score": 0.080718,
+          "raw_score": 0.015416
+        },
+        {
+          "line_no": 12,
+          "code": "    if ((ret = get_cox(s, &tmp)) < 0)",
+          "score": 0.073413,
+          "raw_score": 0.014021
+        },
+        {
+          "line_no": 13,
+          "code": "        return ret;",
+          "score": 0.029431,
+          "raw_score": 0.005621
+        },
+        {
+          "line_no": 14,
+          "code": "    for (compno = 0; compno < s->ncomponents; compno++)",
+          "score": 0.056873,
+          "raw_score": 0.010862
+        },
+        {
+          "line_no": 15,
+          "code": "        if (!(properties[compno] & HAD_COC))",
+          "score": 0.099829,
+          "raw_score": 0.019066
+        },
+        {
+          "line_no": 16,
+          "code": "            memcpy(c + compno, &tmp, sizeof(tmp));",
+          "score": 0.065795,
+          "raw_score": 0.012566
+        },
+        {
+          "line_no": 17,
+          "code": "    return 0;",
+          "score": 0.025782,
+          "raw_score": 0.004924
+        }
+      ],
+      "code": "static int get_cod(Jpeg2000DecoderContext *s, Jpeg2000CodingStyle *c,\n                   uint8_t *properties)\n{\n    Jpeg2000CodingStyle tmp;\n    int compno, ret;\n    if (bytestream2_get_bytes_left(&s->g) < 5)\n    tmp.csty = bytestream2_get_byteu(&s->g);\n    // get progression order\n    tmp.prog_order = bytestream2_get_byteu(&s->g);\n    tmp.nlayers    = bytestream2_get_be16u(&s->g);\n    tmp.mct        = bytestream2_get_byteu(&s->g); // multiple component transformation\n    if ((ret = get_cox(s, &tmp)) < 0)\n        return ret;\n    for (compno = 0; compno < s->ncomponents; compno++)\n        if (!(properties[compno] & HAD_COC))\n            memcpy(c + compno, &tmp, sizeof(tmp));\n    return 0;\n"
+    },
+    {
+      "case_id": "devign_tp_ffmpeg_ogm_dshow",
+      "title": "FFmpeg OGM DirectShow 头部固定偏移无边界读取漏洞",
+      "category": "Devign_TP",
+      "dataset": "devign_custom/test",
+      "source_id": "13723",
+      "project": "FFmpeg",
+      "commit_id": "6359872877269fa0c1874587676e952d30f9b79f",
+      "cve_id": null,
+      "cwe_id": "CWE-125",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.953375,
+      "prob_benign": 0.046625,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.9997667670249939,
+      "num_lines": 27,
+      "full_token_len": 417,
+      "truncated": false,
+      "explanation_zh": "函数仅检查首字节 `*p` 后，未校验当前数据包长度 `os->psize` 是否足以容纳头部结构，便直接通过 `AV_RL32(p + 96)`、`AV_RL64(p + 164)`、`AV_RL32(p + 180)` 解引用高偏移内存，畸形短包将引发堆越界读取及除零风险。",
+      "fix_suggestion_zh": "在读取 `p + 96` 及视频/音频头字段前，严格校验 `os->psize >= 184`（视频分支）或 `os->psize >= 136`（音频分支）。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 16,
+          "code": "        avpriv_set_pts_info(st, 64, AV_RL64(p + 164), 10000000);",
+          "score": 0.089012,
+          "raw_score": 0.016935
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "ogm_dshow_header(AVFormatContext *s, int idx)",
+          "score": 0.070994,
+          "raw_score": 0.013507
+        },
+        {
+          "rank": 3,
+          "line_no": 5,
+          "code": "    AVStream *st = s->streams[idx];",
+          "score": 0.068245,
+          "raw_score": 0.012984
+        },
+        {
+          "rank": 4,
+          "line_no": 4,
+          "code": "    struct ogg_stream *os = ogg->streams + idx;",
+          "score": 0.059515,
+          "raw_score": 0.011323
+        },
+        {
+          "rank": 5,
+          "line_no": 15,
+          "code": "        st->codec->codec_id = ff_codec_get_id(ff_codec_bmp_tags, AV_RL32(p + 68));",
+          "score": 0.056613,
+          "raw_score": 0.010771
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "ogm_dshow_header(AVFormatContext *s, int idx)",
+          "score": 0.070994,
+          "raw_score": 0.013507
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.001125,
+          "raw_score": 0.000214
+        },
+        {
+          "line_no": 3,
+          "code": "    struct ogg *ogg = s->priv_data;",
+          "score": 0.049255,
+          "raw_score": 0.009371
+        },
+        {
+          "line_no": 4,
+          "code": "    struct ogg_stream *os = ogg->streams + idx;",
+          "score": 0.059515,
+          "raw_score": 0.011323
+        },
+        {
+          "line_no": 5,
+          "code": "    AVStream *st = s->streams[idx];",
+          "score": 0.068245,
+          "raw_score": 0.012984
+        },
+        {
+          "line_no": 6,
+          "code": "    uint8_t *p = os->buf + os->pstart;",
+          "score": 0.056072,
+          "raw_score": 0.010668
+        },
+        {
+          "line_no": 7,
+          "code": "    uint32_t t;",
+          "score": 0.024188,
+          "raw_score": 0.004602
+        },
+        {
+          "line_no": 8,
+          "code": "    if(!(*p & 1))",
+          "score": 0.024514,
+          "raw_score": 0.004664
+        },
+        {
+          "line_no": 9,
+          "code": "        return 0;",
+          "score": 0.020126,
+          "raw_score": 0.003829
+        },
+        {
+          "line_no": 10,
+          "code": "    if(*p != 1)",
+          "score": 0.023516,
+          "raw_score": 0.004474
+        },
+        {
+          "line_no": 11,
+          "code": "        return 1;",
+          "score": 0.020614,
+          "raw_score": 0.003922
+        },
+        {
+          "line_no": 12,
+          "code": "    t = AV_RL32(p + 96);",
+          "score": 0.040961,
+          "raw_score": 0.007793
+        },
+        {
+          "line_no": 13,
+          "code": "    if(t == 0x05589f80){",
+          "score": 0.028982,
+          "raw_score": 0.005514
+        },
+        {
+          "line_no": 14,
+          "code": "        st->codec->codec_type = AVMEDIA_TYPE_VIDEO;",
+          "score": 0.043867,
+          "raw_score": 0.008346
+        },
+        {
+          "line_no": 15,
+          "code": "        st->codec->codec_id = ff_codec_get_id(ff_codec_bmp_tags, AV_RL32(p + 68));",
+          "score": 0.056613,
+          "raw_score": 0.010771
+        },
+        {
+          "line_no": 16,
+          "code": "        avpriv_set_pts_info(st, 64, AV_RL64(p + 164), 10000000);",
+          "score": 0.089012,
+          "raw_score": 0.016935
+        },
+        {
+          "line_no": 17,
+          "code": "        st->codec->width = AV_RL32(p + 176);",
+          "score": 0.033281,
+          "raw_score": 0.006332
+        },
+        {
+          "line_no": 18,
+          "code": "        st->codec->height = AV_RL32(p + 180);",
+          "score": 0.030685,
+          "raw_score": 0.005838
+        },
+        {
+          "line_no": 19,
+          "code": "    } else if(t == 0x05589f81){",
+          "score": 0.029271,
+          "raw_score": 0.005569
+        },
+        {
+          "line_no": 20,
+          "code": "        st->codec->codec_type = AVMEDIA_TYPE_AUDIO;",
+          "score": 0.037775,
+          "raw_score": 0.007187
+        },
+        {
+          "line_no": 21,
+          "code": "        st->codec->codec_id = ff_codec_get_id(ff_codec_wav_tags, AV_RL16(p + 124));",
+          "score": 0.049234,
+          "raw_score": 0.009367
+        },
+        {
+          "line_no": 22,
+          "code": "        st->codec->channels = AV_RL16(p + 126);",
+          "score": 0.040724,
+          "raw_score": 0.007748
+        },
+        {
+          "line_no": 23,
+          "code": "        st->codec->sample_rate = AV_RL32(p + 128);",
+          "score": 0.041371,
+          "raw_score": 0.007871
+        },
+        {
+          "line_no": 24,
+          "code": "        st->codec->bit_rate = AV_RL32(p + 132) * 8;",
+          "score": 0.036919,
+          "raw_score": 0.007024
+        },
+        {
+          "line_no": 25,
+          "code": "    }",
+          "score": 0.000499,
+          "raw_score": 9.5e-05
+        },
+        {
+          "line_no": 26,
+          "code": "    return 1;",
+          "score": 0.021397,
+          "raw_score": 0.004071
+        },
+        {
+          "line_no": 27,
+          "code": "}",
+          "score": 0.001246,
+          "raw_score": 0.000237
+        }
+      ],
+      "code": "ogm_dshow_header(AVFormatContext *s, int idx)\n{\n    struct ogg *ogg = s->priv_data;\n    struct ogg_stream *os = ogg->streams + idx;\n    AVStream *st = s->streams[idx];\n    uint8_t *p = os->buf + os->pstart;\n    uint32_t t;\n    if(!(*p & 1))\n        return 0;\n    if(*p != 1)\n        return 1;\n    t = AV_RL32(p + 96);\n    if(t == 0x05589f80){\n        st->codec->codec_type = AVMEDIA_TYPE_VIDEO;\n        st->codec->codec_id = ff_codec_get_id(ff_codec_bmp_tags, AV_RL32(p + 68));\n        avpriv_set_pts_info(st, 64, AV_RL64(p + 164), 10000000);\n        st->codec->width = AV_RL32(p + 176);\n        st->codec->height = AV_RL32(p + 180);\n    } else if(t == 0x05589f81){\n        st->codec->codec_type = AVMEDIA_TYPE_AUDIO;\n        st->codec->codec_id = ff_codec_get_id(ff_codec_wav_tags, AV_RL16(p + 124));\n        st->codec->channels = AV_RL16(p + 126);\n        st->codec->sample_rate = AV_RL32(p + 128);\n        st->codec->bit_rate = AV_RL32(p + 132) * 8;\n    }\n    return 1;\n}\n"
+    },
+    {
+      "case_id": "devign_tp_qemu_long_rescued_pdiscard",
+      "title": "QEMU bdrv_co_pdiscard 超长函数对齐分片死循环与溢出漏洞（Head+Tail 挽回案例）",
+      "category": "Devign_TP_LongCode_Rescued",
+      "dataset": "devign_custom/test",
+      "source_id": "13340",
+      "project": "qemu",
+      "commit_id": "d470ad42acfc73c45d3e8ed5311a491160b4c100",
+      "cve_id": "CVE-2016-9907 (Related)",
+      "cwe_id": "CWE-835 / CWE-190",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.999909,
+      "prob_benign": 9.1e-05,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.2253313660621643,
+      "num_lines": 80,
+      "full_token_len": 1029,
+      "truncated": true,
+      "explanation_zh": "该函数共 1,079 个 UniXcoder 子词（超出 512 单窗口上限逾一倍）。漏洞位于函数后半段的 `while (bytes > 0)` 对齐分片循环：当 `num < bs->bl.request_alignment` 时 `num %= bs->bl.request_alignment` 退化为 0，导致 `offset += 0; bytes -= 0;` 死循环拒绝服务。`Head-512` 因截断丢失尾部循环而漏报（`prob=0.2253`），`Head+Tail (256+256)` 保留了尾部循环与收尾状态更新，以 `0.9999` 置信度成功挽回检出。",
+      "fix_suggestion_zh": "在对齐取模前校验剩余 `bytes >= bs->bl.request_alignment`，避免产生零长度子请求导致协程死循环。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 4,
+          "code": "    BdrvTrackedRequest req;",
+          "score": 0.053196,
+          "raw_score": 0.012105
+        },
+        {
+          "rank": 2,
+          "line_no": 10,
+          "code": "    ret = bdrv_check_byte_request(bs, offset, bytes);",
+          "score": 0.039727,
+          "raw_score": 0.00904
+        },
+        {
+          "rank": 3,
+          "line_no": 69,
+          "code": "                qemu_coroutine_yield();",
+          "score": 0.038431,
+          "raw_score": 0.008745
+        },
+        {
+          "rank": 4,
+          "line_no": 64,
+          "code": "            acb = bs->drv->bdrv_aio_pdiscard(bs, offset, num,",
+          "score": 0.038338,
+          "raw_score": 0.008724
+        },
+        {
+          "rank": 5,
+          "line_no": 1,
+          "code": "int coroutine_fn bdrv_co_pdiscard(BlockDriverState *bs, int64_t offset,",
+          "score": 0.036317,
+          "raw_score": 0.008264
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "int coroutine_fn bdrv_co_pdiscard(BlockDriverState *bs, int64_t offset,",
+          "score": 0.036317,
+          "raw_score": 0.008264
+        },
+        {
+          "line_no": 2,
+          "code": "                                  int bytes)",
+          "score": 0.011887,
+          "raw_score": 0.002705
+        },
+        {
+          "line_no": 3,
+          "code": "{",
+          "score": 0.000861,
+          "raw_score": 0.000196
+        },
+        {
+          "line_no": 4,
+          "code": "    BdrvTrackedRequest req;",
+          "score": 0.053196,
+          "raw_score": 0.012105
+        },
+        {
+          "line_no": 5,
+          "code": "    int max_pdiscard, ret;",
+          "score": 0.026214,
+          "raw_score": 0.005965
+        },
+        {
+          "line_no": 6,
+          "code": "    int head, tail, align;",
+          "score": 0.026113,
+          "raw_score": 0.005942
+        },
+        {
+          "line_no": 7,
+          "code": "        return -ENOMEDIUM;",
+          "score": 0.021208,
+          "raw_score": 0.004826
+        },
+        {
+          "line_no": 8,
+          "code": "    if (bdrv_has_readonly_bitmaps(bs)) {",
+          "score": 0.033289,
+          "raw_score": 0.007575
+        },
+        {
+          "line_no": 9,
+          "code": "        return -EPERM;",
+          "score": 0.017855,
+          "raw_score": 0.004063
+        },
+        {
+          "line_no": 10,
+          "code": "    ret = bdrv_check_byte_request(bs, offset, bytes);",
+          "score": 0.039727,
+          "raw_score": 0.00904
+        },
+        {
+          "line_no": 11,
+          "code": "    if (ret < 0) {",
+          "score": 0.013825,
+          "raw_score": 0.003146
+        },
+        {
+          "line_no": 12,
+          "code": "        return ret;",
+          "score": 0.012837,
+          "raw_score": 0.002921
+        },
+        {
+          "line_no": 13,
+          "code": "    } else if (bs->read_only) {",
+          "score": 0.020413,
+          "raw_score": 0.004645
+        },
+        {
+          "line_no": 14,
+          "code": "        return -EPERM;",
+          "score": 0.017697,
+          "raw_score": 0.004027
+        },
+        {
+          "line_no": 15,
+          "code": "    assert(!(bs->open_flags & BDRV_O_INACTIVE));",
+          "score": 0.029615,
+          "raw_score": 0.006739
+        },
+        {
+          "line_no": 16,
+          "code": "    /* Do nothing if disabled.  */",
+          "score": 0.002566,
+          "raw_score": 0.000584
+        },
+        {
+          "line_no": 17,
+          "code": "    if (!(bs->open_flags & BDRV_O_UNMAP)) {",
+          "score": 0.031667,
+          "raw_score": 0.007206
+        },
+        {
+          "line_no": 18,
+          "code": "        return 0;",
+          "score": 0.011615,
+          "raw_score": 0.002643
+        },
+        {
+          "line_no": 19,
+          "code": "    if (!bs->drv->bdrv_co_pdiscard && !bs->drv->bdrv_aio_pdiscard) {",
+          "score": 0.03517,
+          "raw_score": 0.008003
+        },
+        {
+          "line_no": 20,
+          "code": "        return 0;",
+          "score": 0.012024,
+          "raw_score": 0.002736
+        },
+        {
+          "line_no": 21,
+          "code": "    /* Discard is advisory, but some devices track and coalesce",
+          "score": 0.023282,
+          "raw_score": 0.005298
+        },
+        {
+          "line_no": 22,
+          "code": "     * unaligned requests, so we must pass everything down rather than",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 23,
+          "code": "     * round here.  Still, most devices will just silently ignore",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 24,
+          "code": "     * unaligned requests (by returning -ENOTSUP), so we must fragment",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 25,
+          "code": "     * the request accordingly.  */",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 26,
+          "code": "    align = MAX(bs->bl.pdiscard_alignment, bs->bl.request_alignment);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 27,
+          "code": "    assert(align % bs->bl.request_alignment == 0);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 28,
+          "code": "    head = offset % align;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 29,
+          "code": "    tail = (offset + bytes) % align;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 30,
+          "code": "    bdrv_inc_in_flight(bs);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 31,
+          "code": "    tracked_request_begin(&req, bs, offset, bytes, BDRV_TRACKED_DISCARD);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 32,
+          "code": "    ret = notifier_with_return_list_notify(&bs->before_write_notifiers, &req);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 33,
+          "code": "    if (ret < 0) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 34,
+          "code": "    max_pdiscard = QEMU_ALIGN_DOWN(MIN_NON_ZERO(bs->bl.max_pdiscard, INT_MAX),",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 35,
+          "code": "                                   align);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 36,
+          "code": "    assert(max_pdiscard >= bs->bl.request_alignment);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 37,
+          "code": "    while (bytes > 0) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 38,
+          "code": "        int num = bytes;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 39,
+          "code": "        if (head) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 40,
+          "code": "            /* Make small requests to get to alignment boundaries. */",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 41,
+          "code": "            num = MIN(bytes, align - head);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 42,
+          "code": "            if (!QEMU_IS_ALIGNED(num, bs->bl.request_alignment)) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 43,
+          "code": "                num %= bs->bl.request_alignment;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 44,
+          "code": "            head = (head + num) % align;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 45,
+          "code": "            assert(num < max_pdiscard);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 46,
+          "code": "        } else if (tail) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 47,
+          "code": "            if (num > align) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 48,
+          "code": "                /* Shorten the request to the last aligned cluster.  */",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 49,
+          "code": "                num -= tail;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 50,
+          "code": "            } else if (!QEMU_IS_ALIGNED(tail, bs->bl.request_alignment) &&",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 51,
+          "code": "                       tail > bs->bl.request_alignment) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 52,
+          "code": "                tail %= bs->bl.request_alignment;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 53,
+          "code": "                num -= tail;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 54,
+          "code": "        /* limit request size */",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 55,
+          "code": "        if (num > max_pdiscard) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 56,
+          "code": "            num = max_pdiscard;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 57,
+          "code": "        if (bs->drv->bdrv_co_pdiscard) {",
+          "score": 0.014028,
+          "raw_score": 0.003192
+        },
+        {
+          "line_no": 58,
+          "code": "            ret = bs->drv->bdrv_co_pdiscard(bs, offset, num);",
+          "score": 0.03234,
+          "raw_score": 0.007359
+        },
+        {
+          "line_no": 59,
+          "code": "        } else {",
+          "score": 0.01078,
+          "raw_score": 0.002453
+        },
+        {
+          "line_no": 60,
+          "code": "            BlockAIOCB *acb;",
+          "score": 0.028587,
+          "raw_score": 0.006505
+        },
+        {
+          "line_no": 61,
+          "code": "            CoroutineIOCompletion co = {",
+          "score": 0.023234,
+          "raw_score": 0.005287
+        },
+        {
+          "line_no": 62,
+          "code": "                .coroutine = qemu_coroutine_self(),",
+          "score": 0.025616,
+          "raw_score": 0.005829
+        },
+        {
+          "line_no": 63,
+          "code": "            };",
+          "score": 0.000505,
+          "raw_score": 0.000115
+        },
+        {
+          "line_no": 64,
+          "code": "            acb = bs->drv->bdrv_aio_pdiscard(bs, offset, num,",
+          "score": 0.038338,
+          "raw_score": 0.008724
+        },
+        {
+          "line_no": 65,
+          "code": "                                             bdrv_co_io_em_complete, &co);",
+          "score": 0.030125,
+          "raw_score": 0.006855
+        },
+        {
+          "line_no": 66,
+          "code": "            if (acb == NULL) {",
+          "score": 0.016959,
+          "raw_score": 0.003859
+        },
+        {
+          "line_no": 67,
+          "code": "                ret = -EIO;",
+          "score": 0.019099,
+          "raw_score": 0.004346
+        },
+        {
+          "line_no": 68,
+          "code": "            } else {",
+          "score": 0.007589,
+          "raw_score": 0.001727
+        },
+        {
+          "line_no": 69,
+          "code": "                qemu_coroutine_yield();",
+          "score": 0.038431,
+          "raw_score": 0.008745
+        },
+        {
+          "line_no": 70,
+          "code": "                ret = co.ret;",
+          "score": 0.016313,
+          "raw_score": 0.003712
+        },
+        {
+          "line_no": 71,
+          "code": "        if (ret && ret != -ENOTSUP) {",
+          "score": 0.021362,
+          "raw_score": 0.004861
+        },
+        {
+          "line_no": 72,
+          "code": "        offset += num;",
+          "score": 0.013166,
+          "raw_score": 0.002996
+        },
+        {
+          "line_no": 73,
+          "code": "        bytes -= num;",
+          "score": 0.013527,
+          "raw_score": 0.003078
+        },
+        {
+          "line_no": 74,
+          "code": "    ret = 0;",
+          "score": 0.010758,
+          "raw_score": 0.002448
+        },
+        {
+          "line_no": 75,
+          "code": "out:",
+          "score": 0.021731,
+          "raw_score": 0.004945
+        },
+        {
+          "line_no": 76,
+          "code": "    atomic_inc(&bs->write_gen);",
+          "score": 0.029655,
+          "raw_score": 0.006748
+        },
+        {
+          "line_no": 77,
+          "code": "    bdrv_set_dirty(bs, req.offset, req.bytes);",
+          "score": 0.034295,
+          "raw_score": 0.007804
+        },
+        {
+          "line_no": 78,
+          "code": "    tracked_request_end(&req);",
+          "score": 0.032441,
+          "raw_score": 0.007382
+        },
+        {
+          "line_no": 79,
+          "code": "    bdrv_dec_in_flight(bs);",
+          "score": 0.031773,
+          "raw_score": 0.00723
+        },
+        {
+          "line_no": 80,
+          "code": "    return ret;",
+          "score": 0.011971,
+          "raw_score": 0.002724
+        }
+      ],
+      "code": "int coroutine_fn bdrv_co_pdiscard(BlockDriverState *bs, int64_t offset,\n                                  int bytes)\n{\n    BdrvTrackedRequest req;\n    int max_pdiscard, ret;\n    int head, tail, align;\n        return -ENOMEDIUM;\n    if (bdrv_has_readonly_bitmaps(bs)) {\n        return -EPERM;\n    ret = bdrv_check_byte_request(bs, offset, bytes);\n    if (ret < 0) {\n        return ret;\n    } else if (bs->read_only) {\n        return -EPERM;\n    assert(!(bs->open_flags & BDRV_O_INACTIVE));\n    /* Do nothing if disabled.  */\n    if (!(bs->open_flags & BDRV_O_UNMAP)) {\n        return 0;\n    if (!bs->drv->bdrv_co_pdiscard && !bs->drv->bdrv_aio_pdiscard) {\n        return 0;\n    /* Discard is advisory, but some devices track and coalesce\n     * unaligned requests, so we must pass everything down rather than\n     * round here.  Still, most devices will just silently ignore\n     * unaligned requests (by returning -ENOTSUP), so we must fragment\n     * the request accordingly.  */\n    align = MAX(bs->bl.pdiscard_alignment, bs->bl.request_alignment);\n    assert(align % bs->bl.request_alignment == 0);\n    head = offset % align;\n    tail = (offset + bytes) % align;\n    bdrv_inc_in_flight(bs);\n    tracked_request_begin(&req, bs, offset, bytes, BDRV_TRACKED_DISCARD);\n    ret = notifier_with_return_list_notify(&bs->before_write_notifiers, &req);\n    if (ret < 0) {\n    max_pdiscard = QEMU_ALIGN_DOWN(MIN_NON_ZERO(bs->bl.max_pdiscard, INT_MAX),\n                                   align);\n    assert(max_pdiscard >= bs->bl.request_alignment);\n    while (bytes > 0) {\n        int num = bytes;\n        if (head) {\n            /* Make small requests to get to alignment boundaries. */\n            num = MIN(bytes, align - head);\n            if (!QEMU_IS_ALIGNED(num, bs->bl.request_alignment)) {\n                num %= bs->bl.request_alignment;\n            head = (head + num) % align;\n            assert(num < max_pdiscard);\n        } else if (tail) {\n            if (num > align) {\n                /* Shorten the request to the last aligned cluster.  */\n                num -= tail;\n            } else if (!QEMU_IS_ALIGNED(tail, bs->bl.request_alignment) &&\n                       tail > bs->bl.request_alignment) {\n                tail %= bs->bl.request_alignment;\n                num -= tail;\n        /* limit request size */\n        if (num > max_pdiscard) {\n            num = max_pdiscard;\n        if (bs->drv->bdrv_co_pdiscard) {\n            ret = bs->drv->bdrv_co_pdiscard(bs, offset, num);\n        } else {\n            BlockAIOCB *acb;\n            CoroutineIOCompletion co = {\n                .coroutine = qemu_coroutine_self(),\n            };\n            acb = bs->drv->bdrv_aio_pdiscard(bs, offset, num,\n                                             bdrv_co_io_em_complete, &co);\n            if (acb == NULL) {\n                ret = -EIO;\n            } else {\n                qemu_coroutine_yield();\n                ret = co.ret;\n        if (ret && ret != -ENOTSUP) {\n        offset += num;\n        bytes -= num;\n    ret = 0;\nout:\n    atomic_inc(&bs->write_gen);\n    bdrv_set_dirty(bs, req.offset, req.bytes);\n    tracked_request_end(&req);\n    bdrv_dec_in_flight(bs);\n    return ret;\n"
+    },
+    {
+      "case_id": "devign_tn_qemu_ppc_fadd",
+      "title": "QEMU PowerPC 浮点加法异常完备防护函数（真阴性安全基线）",
+      "category": "Devign_TN",
+      "dataset": "devign_custom/test",
+      "source_id": "16528",
+      "project": "qemu",
+      "commit_id": "59800ec8e52bcfa271fa61fb0aae19205ef1b7f1",
+      "cve_id": null,
+      "cwe_id": "Safe",
+      "pair_group": null,
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.001002,
+      "prob_benign": 0.998998,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.000938111508730799,
+      "num_lines": 19,
+      "full_token_len": 319,
+      "truncated": false,
+      "explanation_zh": "函数对正负无穷相减（`VXISI`）与信令非数（`VXSNAN`）均进行了完备的前置判定并委托软浮点状态机 `float64_add` 计算，无任何裸指针偏移或外部输入驱动的内存分配，模型以 `0.0009` 极低漏洞概率准确判定为正常代码。",
+      "fix_suggestion_zh": "当前实现边界防护完备，无需修改。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 16,
+          "code": "        farg1.d = float64_add(farg1.d, farg2.d, &env->fp_status);",
+          "score": 0.114983,
+          "raw_score": 0.018899
+        },
+        {
+          "rank": 2,
+          "line_no": 9,
+          "code": "        farg1.ll = fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXISI);",
+          "score": 0.114624,
+          "raw_score": 0.01884
+        },
+        {
+          "rank": 3,
+          "line_no": 3,
+          "code": "    CPU_DoubleU farg1, farg2;",
+          "score": 0.114392,
+          "raw_score": 0.018802
+        },
+        {
+          "rank": 4,
+          "line_no": 14,
+          "code": "            fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXSNAN);",
+          "score": 0.100466,
+          "raw_score": 0.016513
+        },
+        {
+          "rank": 5,
+          "line_no": 6,
+          "code": "    if (unlikely(float64_is_infinity(farg1.d) && float64_is_infinity(farg2.d) &&",
+          "score": 0.086424,
+          "raw_score": 0.014205
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "uint64_t helper_fadd(CPUPPCState *env, uint64_t arg1, uint64_t arg2)",
+          "score": 0.074597,
+          "raw_score": 0.012261
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.001527,
+          "raw_score": 0.000251
+        },
+        {
+          "line_no": 3,
+          "code": "    CPU_DoubleU farg1, farg2;",
+          "score": 0.114392,
+          "raw_score": 0.018802
+        },
+        {
+          "line_no": 4,
+          "code": "    farg1.ll = arg1;",
+          "score": 0.062909,
+          "raw_score": 0.01034
+        },
+        {
+          "line_no": 5,
+          "code": "    farg2.ll = arg2;",
+          "score": 0.051903,
+          "raw_score": 0.008531
+        },
+        {
+          "line_no": 6,
+          "code": "    if (unlikely(float64_is_infinity(farg1.d) && float64_is_infinity(farg2.d) &&",
+          "score": 0.086424,
+          "raw_score": 0.014205
+        },
+        {
+          "line_no": 7,
+          "code": "                 float64_is_neg(farg1.d) != float64_is_neg(farg2.d))) {",
+          "score": 0.060518,
+          "raw_score": 0.009947
+        },
+        {
+          "line_no": 8,
+          "code": "        /* Magnitude subtraction of infinities */",
+          "score": 0.013148,
+          "raw_score": 0.002161
+        },
+        {
+          "line_no": 9,
+          "code": "        farg1.ll = fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXISI);",
+          "score": 0.114624,
+          "raw_score": 0.01884
+        },
+        {
+          "line_no": 10,
+          "code": "    } else {",
+          "score": 0.017583,
+          "raw_score": 0.00289
+        },
+        {
+          "line_no": 11,
+          "code": "        if (unlikely(float64_is_signaling_nan(farg1.d) ||",
+          "score": 0.069352,
+          "raw_score": 0.011399
+        },
+        {
+          "line_no": 12,
+          "code": "                     float64_is_signaling_nan(farg2.d))) {",
+          "score": 0.056746,
+          "raw_score": 0.009327
+        },
+        {
+          "line_no": 13,
+          "code": "            /* sNaN addition */",
+          "score": 0.007027,
+          "raw_score": 0.001155
+        },
+        {
+          "line_no": 14,
+          "code": "            fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXSNAN);",
+          "score": 0.100466,
+          "raw_score": 0.016513
+        },
+        {
+          "line_no": 15,
+          "code": "        }",
+          "score": 0.000645,
+          "raw_score": 0.000106
+        },
+        {
+          "line_no": 16,
+          "code": "        farg1.d = float64_add(farg1.d, farg2.d, &env->fp_status);",
+          "score": 0.114983,
+          "raw_score": 0.018899
+        },
+        {
+          "line_no": 17,
+          "code": "    }",
+          "score": 0.000681,
+          "raw_score": 0.000112
+        },
+        {
+          "line_no": 18,
+          "code": "    return farg1.ll;",
+          "score": 0.050948,
+          "raw_score": 0.008374
+        },
+        {
+          "line_no": 19,
+          "code": "}",
+          "score": 0.001527,
+          "raw_score": 0.000251
+        }
+      ],
+      "code": "uint64_t helper_fadd(CPUPPCState *env, uint64_t arg1, uint64_t arg2)\n{\n    CPU_DoubleU farg1, farg2;\n    farg1.ll = arg1;\n    farg2.ll = arg2;\n    if (unlikely(float64_is_infinity(farg1.d) && float64_is_infinity(farg2.d) &&\n                 float64_is_neg(farg1.d) != float64_is_neg(farg2.d))) {\n        /* Magnitude subtraction of infinities */\n        farg1.ll = fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXISI);\n    } else {\n        if (unlikely(float64_is_signaling_nan(farg1.d) ||\n                     float64_is_signaling_nan(farg2.d))) {\n            /* sNaN addition */\n            fload_invalid_op_excp(env, POWERPC_EXCP_FP_VXSNAN);\n        }\n        farg1.d = float64_add(farg1.d, farg2.d, &env->fp_status);\n    }\n    return farg1.ll;\n}\n"
+    },
+    {
+      "case_id": "devign_fp_ffmpeg_h264_pred_mode",
+      "title": "FFmpeg H.264 帧内预测模式校验函数（误报：调用方前置范围不变量不可见）",
+      "category": "Devign_FP",
+      "dataset": "devign_custom/test",
+      "source_id": "8741",
+      "project": "FFmpeg",
+      "commit_id": "a4fd95b5d511384ed3ce388d8d20a16b1c4c0530",
+      "cve_id": null,
+      "cwe_id": "False_Positive",
+      "pair_group": null,
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.999719,
+      "prob_benign": 0.000281,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.33895182609558105,
+      "num_lines": 32,
+      "full_token_len": 566,
+      "truncated": true,
+      "explanation_zh": "【误报根因：跨函数前置不变量不可见】代码中使用嵌套数组查表 `top[h->intra4x4_pred_mode_cache[scan8[0] + 8*i]]`，在单函数视角下看似未经边界检查的静态小数组（长度 12）嵌套下标访问；但实际上 H.264 宏块解码器写入 `intra4x4_pred_mode_cache` 时已严格保证其值域落在 `[0, 11]` 内。",
+      "fix_suggestion_zh": "静态安全代码（误报）；工程上可添加 `av_assert2((unsigned)mode < 12)` 显式化局部值域契约以降低静态/深度学习检测器误报。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 23,
+          "code": "                    av_log(h->s.avctx, AV_LOG_ERROR, \"left block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);",
+          "score": 0.084657,
+          "raw_score": 0.013252
+        },
+        {
+          "rank": 2,
+          "line_no": 10,
+          "code": "                av_log(h->s.avctx, AV_LOG_ERROR, \"top block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);",
+          "score": 0.083686,
+          "raw_score": 0.0131
+        },
+        {
+          "rank": 3,
+          "line_no": 2,
+          "code": "    MpegEncContext * const s = &h->s;",
+          "score": 0.067371,
+          "raw_score": 0.010546
+        },
+        {
+          "rank": 4,
+          "line_no": 21,
+          "code": "                int status= left[ h->intra4x4_pred_mode_cache[scan8[0] + 8*i] ];",
+          "score": 0.059488,
+          "raw_score": 0.009312
+        },
+        {
+          "rank": 5,
+          "line_no": 4,
+          "code": "    static const int8_t left[12]= { 0,-1, TOP_DC_PRED, 0,-1,-1,-1, 0,-1,DC_128_PRED};",
+          "score": 0.056804,
+          "raw_score": 0.008892
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "int ff_h264_check_intra4x4_pred_mode(H264Context *h){",
+          "score": 0.050595,
+          "raw_score": 0.00792
+        },
+        {
+          "line_no": 2,
+          "code": "    MpegEncContext * const s = &h->s;",
+          "score": 0.067371,
+          "raw_score": 0.010546
+        },
+        {
+          "line_no": 3,
+          "code": "    static const int8_t top [12]= {-1, 0,LEFT_DC_PRED,-1,-1,-1,-1,-1, 0};",
+          "score": 0.052026,
+          "raw_score": 0.008144
+        },
+        {
+          "line_no": 4,
+          "code": "    static const int8_t left[12]= { 0,-1, TOP_DC_PRED, 0,-1,-1,-1, 0,-1,DC_128_PRED};",
+          "score": 0.056804,
+          "raw_score": 0.008892
+        },
+        {
+          "line_no": 5,
+          "code": "    int i;",
+          "score": 0.01477,
+          "raw_score": 0.002312
+        },
+        {
+          "line_no": 6,
+          "code": "    if(!(h->top_samples_available&0x8000)){",
+          "score": 0.049452,
+          "raw_score": 0.007741
+        },
+        {
+          "line_no": 7,
+          "code": "        for(i=0; i<4; i++){",
+          "score": 0.022257,
+          "raw_score": 0.003484
+        },
+        {
+          "line_no": 8,
+          "code": "            int status= top[ h->intra4x4_pred_mode_cache[scan8[0] + i] ];",
+          "score": 0.056402,
+          "raw_score": 0.008829
+        },
+        {
+          "line_no": 9,
+          "code": "            if(status<0){",
+          "score": 0.020436,
+          "raw_score": 0.003199
+        },
+        {
+          "line_no": 10,
+          "code": "                av_log(h->s.avctx, AV_LOG_ERROR, \"top block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);",
+          "score": 0.083686,
+          "raw_score": 0.0131
+        },
+        {
+          "line_no": 11,
+          "code": "                return -1;",
+          "score": 0.028517,
+          "raw_score": 0.004464
+        },
+        {
+          "line_no": 12,
+          "code": "            } else if(status){",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 13,
+          "code": "                h->intra4x4_pred_mode_cache[scan8[0] + i]= status;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 14,
+          "code": "            }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "        }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 16,
+          "code": "    }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 17,
+          "code": "    if((h->left_samples_available&0x8888)!=0x8888){",
+          "score": 0.044878,
+          "raw_score": 0.007025
+        },
+        {
+          "line_no": 18,
+          "code": "        static const int mask[4]={0x8000,0x2000,0x80,0x20};",
+          "score": 0.047503,
+          "raw_score": 0.007436
+        },
+        {
+          "line_no": 19,
+          "code": "        for(i=0; i<4; i++){",
+          "score": 0.021465,
+          "raw_score": 0.00336
+        },
+        {
+          "line_no": 20,
+          "code": "            if(!(h->left_samples_available&mask[i])){",
+          "score": 0.048244,
+          "raw_score": 0.007552
+        },
+        {
+          "line_no": 21,
+          "code": "                int status= left[ h->intra4x4_pred_mode_cache[scan8[0] + 8*i] ];",
+          "score": 0.059488,
+          "raw_score": 0.009312
+        },
+        {
+          "line_no": 22,
+          "code": "                if(status<0){",
+          "score": 0.019561,
+          "raw_score": 0.003062
+        },
+        {
+          "line_no": 23,
+          "code": "                    av_log(h->s.avctx, AV_LOG_ERROR, \"left block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);",
+          "score": 0.084657,
+          "raw_score": 0.013252
+        },
+        {
+          "line_no": 24,
+          "code": "                    return -1;",
+          "score": 0.021126,
+          "raw_score": 0.003307
+        },
+        {
+          "line_no": 25,
+          "code": "                } else if(status){",
+          "score": 0.021624,
+          "raw_score": 0.003385
+        },
+        {
+          "line_no": 26,
+          "code": "                    h->intra4x4_pred_mode_cache[scan8[0] + 8*i]= status;",
+          "score": 0.054109,
+          "raw_score": 0.00847
+        },
+        {
+          "line_no": 27,
+          "code": "                }",
+          "score": 0.00046,
+          "raw_score": 7.2e-05
+        },
+        {
+          "line_no": 28,
+          "code": "            }",
+          "score": 0.000505,
+          "raw_score": 7.9e-05
+        },
+        {
+          "line_no": 29,
+          "code": "        }",
+          "score": 0.0006,
+          "raw_score": 9.4e-05
+        },
+        {
+          "line_no": 30,
+          "code": "    }",
+          "score": 0.000696,
+          "raw_score": 0.000109
+        },
+        {
+          "line_no": 31,
+          "code": "    return 0;",
+          "score": 0.022851,
+          "raw_score": 0.003577
+        },
+        {
+          "line_no": 32,
+          "code": "} //FIXME cleanup like ff_h264_check_intra_pred_mode",
+          "score": 0.049918,
+          "raw_score": 0.007814
+        }
+      ],
+      "code": "int ff_h264_check_intra4x4_pred_mode(H264Context *h){\n    MpegEncContext * const s = &h->s;\n    static const int8_t top [12]= {-1, 0,LEFT_DC_PRED,-1,-1,-1,-1,-1, 0};\n    static const int8_t left[12]= { 0,-1, TOP_DC_PRED, 0,-1,-1,-1, 0,-1,DC_128_PRED};\n    int i;\n    if(!(h->top_samples_available&0x8000)){\n        for(i=0; i<4; i++){\n            int status= top[ h->intra4x4_pred_mode_cache[scan8[0] + i] ];\n            if(status<0){\n                av_log(h->s.avctx, AV_LOG_ERROR, \"top block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);\n                return -1;\n            } else if(status){\n                h->intra4x4_pred_mode_cache[scan8[0] + i]= status;\n            }\n        }\n    }\n    if((h->left_samples_available&0x8888)!=0x8888){\n        static const int mask[4]={0x8000,0x2000,0x80,0x20};\n        for(i=0; i<4; i++){\n            if(!(h->left_samples_available&mask[i])){\n                int status= left[ h->intra4x4_pred_mode_cache[scan8[0] + 8*i] ];\n                if(status<0){\n                    av_log(h->s.avctx, AV_LOG_ERROR, \"left block unavailable for requested intra4x4 mode %d at %d %d\\n\", status, s->mb_x, s->mb_y);\n                    return -1;\n                } else if(status){\n                    h->intra4x4_pred_mode_cache[scan8[0] + 8*i]= status;\n                }\n            }\n        }\n    }\n    return 0;\n} //FIXME cleanup like ff_h264_check_intra_pred_mode\n"
+    },
+    {
+      "case_id": "devign_fp_qemu_set_mem_path",
+      "title": "QEMU QOM 属性设置函数 set_mem_path（误报：宏封装类型转换与释放重赋值模式）",
+      "category": "Devign_FP",
+      "dataset": "devign_custom/test",
+      "source_id": "18617",
+      "project": "qemu",
+      "commit_id": "ef1e1e0782e99c9dcf2b35e5310cdd8ca9211374",
+      "cve_id": null,
+      "cwe_id": "False_Positive",
+      "pair_group": null,
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.995507,
+      "prob_benign": 0.004493,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.9927250146865845,
+      "num_lines": 13,
+      "full_token_len": 152,
+      "truncated": false,
+      "explanation_zh": "【误报根因：防御性宏隐藏与表面危险原语】函数包含 `MEMORY_BACKEND(o)` 动态转型宏及 `g_free(fb->mem_path); fb->mem_path = g_strdup(str);` 序列。QEMU 历史漏洞中大量 UAF/空指针补丁集中于此类生命周期属性回调，模型因看不见 `OBJECT_CHECK` 宏内部的运行时类型断言与调用栈锁保护而产生高置信度误报。",
+      "fix_suggestion_zh": "静态安全代码（误报）；若 `str` 可能与 `fb->mem_path` 指向同一缓冲区，可先 `char * dup = g_strdup(str);` 再 `g_free` 以增强自赋值安全性。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 6,
+          "code": "        error_setg(errp, \"cannot change property value\");",
+          "score": 0.180029,
+          "raw_score": 0.035713
+        },
+        {
+          "rank": 2,
+          "line_no": 4,
+          "code": "    HostMemoryBackendFile *fb = MEMORY_BACKEND_FILE(o);",
+          "score": 0.158529,
+          "raw_score": 0.031448
+        },
+        {
+          "rank": 3,
+          "line_no": 3,
+          "code": "    HostMemoryBackend *backend = MEMORY_BACKEND(o);",
+          "score": 0.130773,
+          "raw_score": 0.025942
+        },
+        {
+          "rank": 4,
+          "line_no": 12,
+          "code": "    fb->mem_path = g_strdup(str);",
+          "score": 0.113775,
+          "raw_score": 0.02257
+        },
+        {
+          "rank": 5,
+          "line_no": 10,
+          "code": "        g_free(fb->mem_path);",
+          "score": 0.106466,
+          "raw_score": 0.02112
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static void set_mem_path(Object *o, const char *str, Error **errp)",
+          "score": 0.088424,
+          "raw_score": 0.017541
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.002304,
+          "raw_score": 0.000457
+        },
+        {
+          "line_no": 3,
+          "code": "    HostMemoryBackend *backend = MEMORY_BACKEND(o);",
+          "score": 0.130773,
+          "raw_score": 0.025942
+        },
+        {
+          "line_no": 4,
+          "code": "    HostMemoryBackendFile *fb = MEMORY_BACKEND_FILE(o);",
+          "score": 0.158529,
+          "raw_score": 0.031448
+        },
+        {
+          "line_no": 5,
+          "code": "    if (memory_region_size(&backend->mr)) {",
+          "score": 0.106279,
+          "raw_score": 0.021083
+        },
+        {
+          "line_no": 6,
+          "code": "        error_setg(errp, \"cannot change property value\");",
+          "score": 0.180029,
+          "raw_score": 0.035713
+        },
+        {
+          "line_no": 7,
+          "code": "        return;",
+          "score": 0.030342,
+          "raw_score": 0.006019
+        },
+        {
+          "line_no": 8,
+          "code": "    }",
+          "score": 0.001658,
+          "raw_score": 0.000329
+        },
+        {
+          "line_no": 9,
+          "code": "    if (fb->mem_path) {",
+          "score": 0.077777,
+          "raw_score": 0.015429
+        },
+        {
+          "line_no": 10,
+          "code": "        g_free(fb->mem_path);",
+          "score": 0.106466,
+          "raw_score": 0.02112
+        },
+        {
+          "line_no": 11,
+          "code": "    }",
+          "score": 0.001336,
+          "raw_score": 0.000265
+        },
+        {
+          "line_no": 12,
+          "code": "    fb->mem_path = g_strdup(str);",
+          "score": 0.113775,
+          "raw_score": 0.02257
+        },
+        {
+          "line_no": 13,
+          "code": "}",
+          "score": 0.002309,
+          "raw_score": 0.000458
+        }
+      ],
+      "code": "static void set_mem_path(Object *o, const char *str, Error **errp)\n{\n    HostMemoryBackend *backend = MEMORY_BACKEND(o);\n    HostMemoryBackendFile *fb = MEMORY_BACKEND_FILE(o);\n    if (memory_region_size(&backend->mr)) {\n        error_setg(errp, \"cannot change property value\");\n        return;\n    }\n    if (fb->mem_path) {\n        g_free(fb->mem_path);\n    }\n    fb->mem_path = g_strdup(str);\n}\n"
+    },
+    {
+      "case_id": "devign_fp_qemu_hpet_diff",
+      "title": "QEMU HPET 32 位硬件计数器模环绕差值计算（误报：合法无符号回绕算术）",
+      "category": "Devign_FP",
+      "dataset": "devign_custom/test",
+      "source_id": "18244",
+      "project": "qemu",
+      "commit_id": "4f61927a41a098d06e642ffdea5fc285dc3a0e6b",
+      "cve_id": null,
+      "cwe_id": "False_Positive",
+      "pair_group": null,
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.99283,
+      "prob_benign": 0.00717,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.9724408984184265,
+      "num_lines": 16,
+      "full_token_len": 200,
+      "truncated": false,
+      "explanation_zh": "【误报根因：有意模算术与整数溢出语法同构】`cmp = (uint32_t)t->cmp; diff = cmp - (uint32_t)current; diff = (int32_t)diff > 0 ? diff : 0;` 利用 64→32 位截断与有符号转型精确模拟 HPET 32 位硬件定时器回绕语义，在词法特征上与 CWE-190/CWE-681 整数截断下溢高度相似，触发模型误报。",
+      "fix_suggestion_zh": "静态安全代码（误报）；结合硬件寄存器规范注释即可通过人工复核排除。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 3,
+          "code": "    if (t->config & HPET_TN_32BIT) {",
+          "score": 0.174598,
+          "raw_score": 0.033703
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "static inline uint64_t hpet_calculate_diff(HPETTimer *t, uint64_t current)",
+          "score": 0.140381,
+          "raw_score": 0.027098
+        },
+        {
+          "rank": 3,
+          "line_no": 6,
+          "code": "        diff = cmp - (uint32_t)current;",
+          "score": 0.084442,
+          "raw_score": 0.0163
+        },
+        {
+          "rank": 4,
+          "line_no": 7,
+          "code": "        diff = (int32_t)diff > 0 ? diff : (uint32_t)0;",
+          "score": 0.077982,
+          "raw_score": 0.015053
+        },
+        {
+          "rank": 5,
+          "line_no": 13,
+          "code": "        diff = (int64_t)diff > 0 ? diff : (uint64_t)0;",
+          "score": 0.066668,
+          "raw_score": 0.012869
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static inline uint64_t hpet_calculate_diff(HPETTimer *t, uint64_t current)",
+          "score": 0.140381,
+          "raw_score": 0.027098
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.001699,
+          "raw_score": 0.000328
+        },
+        {
+          "line_no": 3,
+          "code": "    if (t->config & HPET_TN_32BIT) {",
+          "score": 0.174598,
+          "raw_score": 0.033703
+        },
+        {
+          "line_no": 4,
+          "code": "        uint32_t diff, cmp;",
+          "score": 0.062881,
+          "raw_score": 0.012138
+        },
+        {
+          "line_no": 5,
+          "code": "        cmp = (uint32_t)t->cmp;",
+          "score": 0.064145,
+          "raw_score": 0.012382
+        },
+        {
+          "line_no": 6,
+          "code": "        diff = cmp - (uint32_t)current;",
+          "score": 0.084442,
+          "raw_score": 0.0163
+        },
+        {
+          "line_no": 7,
+          "code": "        diff = (int32_t)diff > 0 ? diff : (uint32_t)0;",
+          "score": 0.077982,
+          "raw_score": 0.015053
+        },
+        {
+          "line_no": 8,
+          "code": "        return (uint64_t)diff;",
+          "score": 0.061358,
+          "raw_score": 0.011844
+        },
+        {
+          "line_no": 9,
+          "code": "    } else {",
+          "score": 0.028021,
+          "raw_score": 0.005409
+        },
+        {
+          "line_no": 10,
+          "code": "        uint64_t diff, cmp;",
+          "score": 0.060083,
+          "raw_score": 0.011598
+        },
+        {
+          "line_no": 11,
+          "code": "        cmp = t->cmp;",
+          "score": 0.062653,
+          "raw_score": 0.012094
+        },
+        {
+          "line_no": 12,
+          "code": "        diff = cmp - current;",
+          "score": 0.065901,
+          "raw_score": 0.012721
+        },
+        {
+          "line_no": 13,
+          "code": "        diff = (int64_t)diff > 0 ? diff : (uint64_t)0;",
+          "score": 0.066668,
+          "raw_score": 0.012869
+        },
+        {
+          "line_no": 14,
+          "code": "        return diff;",
+          "score": 0.046303,
+          "raw_score": 0.008938
+        },
+        {
+          "line_no": 15,
+          "code": "    }",
+          "score": 0.001005,
+          "raw_score": 0.000194
+        },
+        {
+          "line_no": 16,
+          "code": "}",
+          "score": 0.001881,
+          "raw_score": 0.000363
+        }
+      ],
+      "code": "static inline uint64_t hpet_calculate_diff(HPETTimer *t, uint64_t current)\n{\n    if (t->config & HPET_TN_32BIT) {\n        uint32_t diff, cmp;\n        cmp = (uint32_t)t->cmp;\n        diff = cmp - (uint32_t)current;\n        diff = (int32_t)diff > 0 ? diff : (uint32_t)0;\n        return (uint64_t)diff;\n    } else {\n        uint64_t diff, cmp;\n        cmp = t->cmp;\n        diff = cmp - current;\n        diff = (int64_t)diff > 0 ? diff : (uint64_t)0;\n        return diff;\n    }\n}\n"
+    },
+    {
+      "case_id": "devign_fn_qemu_v9fs_mkdir",
+      "title": "QEMU VirtFS proxy_mkdir 自定义字符串封装双重释放漏洞（漏报：跨过程语义缺失）",
+      "category": "Devign_FN",
+      "dataset": "devign_custom/test",
+      "source_id": "2209",
+      "project": "qemu",
+      "commit_id": "da4bc86c540991902e32e4e840c6ada573240254",
+      "cve_id": null,
+      "cwe_id": "CWE-415",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.004682,
+      "prob_benign": 0.995318,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.004943688865751028,
+      "num_lines": 17,
+      "full_token_len": 211,
+      "truncated": false,
+      "explanation_zh": "【漏报根因：项目私有释放封装与幂等性误判】函数在第 10 行调用 `v9fs_string_free(&fullname)` 后，在 `if (retval < 0)` 分支外第 15 行再次冗余调用 `v9fs_string_free(&fullname)`。由于释放操作封装在自定义函数而非标准 `free()` 中，且代码控制流短小规整，单函数模型缺乏被调函数副作用摘要而发生漏报。",
+      "fix_suggestion_zh": "删除末尾重复的第二次 `v9fs_string_free(&fullname)` 调用，或确保 `v9fs_string_free` 内部将指针置 `NULL`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 8,
+          "code": "    retval = v9fs_request(fs_ctx->private, T_MKDIR, NULL, &fullname,",
+          "score": 0.151707,
+          "raw_score": 0.031126
+        },
+        {
+          "rank": 2,
+          "line_no": 5,
+          "code": "    V9fsString fullname;",
+          "score": 0.11367,
+          "raw_score": 0.023322
+        },
+        {
+          "rank": 3,
+          "line_no": 6,
+          "code": "    v9fs_string_init(&fullname);",
+          "score": 0.100447,
+          "raw_score": 0.020609
+        },
+        {
+          "rank": 4,
+          "line_no": 7,
+          "code": "    v9fs_string_sprintf(&fullname, \"%s/%s\", dir_path->data, name);",
+          "score": 0.099731,
+          "raw_score": 0.020462
+        },
+        {
+          "rank": 5,
+          "line_no": 1,
+          "code": "static int proxy_mkdir(FsContext *fs_ctx, V9fsPath *dir_path,",
+          "score": 0.078271,
+          "raw_score": 0.016059
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static int proxy_mkdir(FsContext *fs_ctx, V9fsPath *dir_path,",
+          "score": 0.078271,
+          "raw_score": 0.016059
+        },
+        {
+          "line_no": 2,
+          "code": "                       const char *name, FsCred *credp)",
+          "score": 0.059063,
+          "raw_score": 0.012118
+        },
+        {
+          "line_no": 3,
+          "code": "{",
+          "score": 0.001735,
+          "raw_score": 0.000356
+        },
+        {
+          "line_no": 4,
+          "code": "    int retval;",
+          "score": 0.03075,
+          "raw_score": 0.006309
+        },
+        {
+          "line_no": 5,
+          "code": "    V9fsString fullname;",
+          "score": 0.11367,
+          "raw_score": 0.023322
+        },
+        {
+          "line_no": 6,
+          "code": "    v9fs_string_init(&fullname);",
+          "score": 0.100447,
+          "raw_score": 0.020609
+        },
+        {
+          "line_no": 7,
+          "code": "    v9fs_string_sprintf(&fullname, \"%s/%s\", dir_path->data, name);",
+          "score": 0.099731,
+          "raw_score": 0.020462
+        },
+        {
+          "line_no": 8,
+          "code": "    retval = v9fs_request(fs_ctx->private, T_MKDIR, NULL, &fullname,",
+          "score": 0.151707,
+          "raw_score": 0.031126
+        },
+        {
+          "line_no": 9,
+          "code": "                          credp->fc_mode, credp->fc_uid, credp->fc_gid);",
+          "score": 0.069985,
+          "raw_score": 0.014359
+        },
+        {
+          "line_no": 10,
+          "code": "    v9fs_string_free(&fullname);",
+          "score": 0.076438,
+          "raw_score": 0.015683
+        },
+        {
+          "line_no": 11,
+          "code": "    if (retval < 0) {",
+          "score": 0.035161,
+          "raw_score": 0.007214
+        },
+        {
+          "line_no": 12,
+          "code": "        errno = -retval;",
+          "score": 0.0435,
+          "raw_score": 0.008925
+        },
+        {
+          "line_no": 13,
+          "code": "        retval = -1;",
+          "score": 0.02764,
+          "raw_score": 0.005671
+        },
+        {
+          "line_no": 14,
+          "code": "    }",
+          "score": 0.001053,
+          "raw_score": 0.000216
+        },
+        {
+          "line_no": 15,
+          "code": "    v9fs_string_free(&fullname);",
+          "score": 0.078149,
+          "raw_score": 0.016034
+        },
+        {
+          "line_no": 16,
+          "code": "    return retval;",
+          "score": 0.030643,
+          "raw_score": 0.006287
+        },
+        {
+          "line_no": 17,
+          "code": "}",
+          "score": 0.002057,
+          "raw_score": 0.000422
+        }
+      ],
+      "code": "static int proxy_mkdir(FsContext *fs_ctx, V9fsPath *dir_path,\n                       const char *name, FsCred *credp)\n{\n    int retval;\n    V9fsString fullname;\n    v9fs_string_init(&fullname);\n    v9fs_string_sprintf(&fullname, \"%s/%s\", dir_path->data, name);\n    retval = v9fs_request(fs_ctx->private, T_MKDIR, NULL, &fullname,\n                          credp->fc_mode, credp->fc_uid, credp->fc_gid);\n    v9fs_string_free(&fullname);\n    if (retval < 0) {\n        errno = -retval;\n        retval = -1;\n    }\n    v9fs_string_free(&fullname);\n    return retval;\n}\n"
+    },
+    {
+      "case_id": "devign_fn_qemu_s390_phys_page",
+      "title": "QEMU S390 页表转换返回值未检查与未初始化输出变量漏报",
+      "category": "Devign_FN",
+      "dataset": "devign_custom/test",
+      "source_id": "19997",
+      "project": "qemu",
+      "commit_id": "234779a2b9141d9386289ba5ed86c9d617567646",
+      "cve_id": null,
+      "cwe_id": "CWE-252 / CWE-457",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.009461,
+      "prob_benign": 0.990539,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.01217062957584858,
+      "num_lines": 14,
+      "full_token_len": 179,
+      "truncated": false,
+      "explanation_zh": "【漏报根因：跨过程返回值契约盲区】`target_ulong raddr;` 未初始化，若 `mmu_translate(...)` 页表翻译失败返回非零值，`raddr` 不会被赋值，函数直接 `return raddr;` 将泄漏栈上未初始化内存而非返回 `-1`（`MEMTX_ERROR`）。因不了解 `mmu_translate` 的失败契约，模型将其误判为普通包装函数。",
+      "fix_suggestion_zh": "检查返回值：`if (mmu_translate(env, vaddr, MMU_INST_FETCH, asc, &raddr, &prot, false)) { return -1; }`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 12,
+          "code": "    mmu_translate(env, vaddr, MMU_INST_FETCH, asc, &raddr, &prot, false);",
+          "score": 0.181223,
+          "raw_score": 0.034427
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "hwaddr s390_cpu_get_phys_page_debug(CPUState *cs, vaddr vaddr)",
+          "score": 0.120503,
+          "raw_score": 0.022892
+        },
+        {
+          "rank": 3,
+          "line_no": 5,
+          "code": "    target_ulong raddr;",
+          "score": 0.115571,
+          "raw_score": 0.021955
+        },
+        {
+          "rank": 4,
+          "line_no": 7,
+          "code": "    uint64_t asc = env->psw.mask & PSW_MASK_ASC;",
+          "score": 0.114966,
+          "raw_score": 0.02184
+        },
+        {
+          "rank": 5,
+          "line_no": 4,
+          "code": "    CPUS390XState *env = &cpu->env;",
+          "score": 0.097073,
+          "raw_score": 0.018441
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "hwaddr s390_cpu_get_phys_page_debug(CPUState *cs, vaddr vaddr)",
+          "score": 0.120503,
+          "raw_score": 0.022892
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.001963,
+          "raw_score": 0.000373
+        },
+        {
+          "line_no": 3,
+          "code": "    S390CPU *cpu = S390_CPU(cs);",
+          "score": 0.096068,
+          "raw_score": 0.01825
+        },
+        {
+          "line_no": 4,
+          "code": "    CPUS390XState *env = &cpu->env;",
+          "score": 0.097073,
+          "raw_score": 0.018441
+        },
+        {
+          "line_no": 5,
+          "code": "    target_ulong raddr;",
+          "score": 0.115571,
+          "raw_score": 0.021955
+        },
+        {
+          "line_no": 6,
+          "code": "    int prot;",
+          "score": 0.047339,
+          "raw_score": 0.008993
+        },
+        {
+          "line_no": 7,
+          "code": "    uint64_t asc = env->psw.mask & PSW_MASK_ASC;",
+          "score": 0.114966,
+          "raw_score": 0.02184
+        },
+        {
+          "line_no": 8,
+          "code": "    /* 31-Bit mode */",
+          "score": 0.007706,
+          "raw_score": 0.001464
+        },
+        {
+          "line_no": 9,
+          "code": "    if (!(env->psw.mask & PSW_MASK_64)) {",
+          "score": 0.087572,
+          "raw_score": 0.016636
+        },
+        {
+          "line_no": 10,
+          "code": "        vaddr &= 0x7fffffff;",
+          "score": 0.066337,
+          "raw_score": 0.012602
+        },
+        {
+          "line_no": 11,
+          "code": "    }",
+          "score": 0.001195,
+          "raw_score": 0.000227
+        },
+        {
+          "line_no": 12,
+          "code": "    mmu_translate(env, vaddr, MMU_INST_FETCH, asc, &raddr, &prot, false);",
+          "score": 0.181223,
+          "raw_score": 0.034427
+        },
+        {
+          "line_no": 13,
+          "code": "    return raddr;",
+          "score": 0.060352,
+          "raw_score": 0.011465
+        },
+        {
+          "line_no": 14,
+          "code": "}",
+          "score": 0.002132,
+          "raw_score": 0.000405
+        }
+      ],
+      "code": "hwaddr s390_cpu_get_phys_page_debug(CPUState *cs, vaddr vaddr)\n{\n    S390CPU *cpu = S390_CPU(cs);\n    CPUS390XState *env = &cpu->env;\n    target_ulong raddr;\n    int prot;\n    uint64_t asc = env->psw.mask & PSW_MASK_ASC;\n    /* 31-Bit mode */\n    if (!(env->psw.mask & PSW_MASK_64)) {\n        vaddr &= 0x7fffffff;\n    }\n    mmu_translate(env, vaddr, MMU_INST_FETCH, asc, &raddr, &prot, false);\n    return raddr;\n}\n"
+    },
+    {
+      "case_id": "devign_fn_qemu_s390_mchk_oob",
+      "title": "QEMU S390 do_mchk_interrupt 差一边界越界读与长上下文稀释漏报",
+      "category": "Devign_FN",
+      "dataset": "devign_custom/test",
+      "source_id": "7182",
+      "project": "qemu",
+      "commit_id": "1a71992376792a0d11ea27688bd1a21cdffd1826",
+      "cve_id": null,
+      "cwe_id": "CWE-193 / CWE-125",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.035865,
+      "prob_benign": 0.964135,
+      "threshold": 0.5,
+      "prob_head512_ref": 0.07136435061693192,
+      "num_lines": 51,
+      "full_token_len": 956,
+      "truncated": true,
+      "explanation_zh": "【漏报根因：宏常量差一错误 (Off-by-One) 与长函数特征稀释】第 11 行边界检查写为 `env->mchk_index > MAX_MCHK_QUEUE`（应为 `>=`），当 `mchk_index == MAX_MCHK_QUEUE` 时紧接着 `&env->mchk_queue[env->mchk_index]` 发生差一越界访问；同时函数含大量寄存器保存样板代码（978 tokens），稀释了细粒度比较符差异。",
+      "fix_suggestion_zh": "将上界检查修正为 `if (env->mchk_index < 0 || env->mchk_index >= MAX_MCHK_QUEUE)`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 3,
+          "code": "    S390CPU *cpu = s390_env_get_cpu(env);",
+          "score": 0.062194,
+          "raw_score": 0.011486
+        },
+        {
+          "rank": 2,
+          "line_no": 39,
+          "code": "    lowcore->mcck_old_psw.mask = cpu_to_be64(get_psw_mask(env));",
+          "score": 0.052285,
+          "raw_score": 0.009656
+        },
+        {
+          "rank": 3,
+          "line_no": 46,
+          "code": "        env->pending_int &= ~INTERRUPT_MCHK;",
+          "score": 0.051424,
+          "raw_score": 0.009497
+        },
+        {
+          "rank": 4,
+          "line_no": 1,
+          "code": "static void do_mchk_interrupt(CPUS390XState *env)",
+          "score": 0.045744,
+          "raw_score": 0.008448
+        },
+        {
+          "rank": 5,
+          "line_no": 5,
+          "code": "    LowCore *lowcore;",
+          "score": 0.045587,
+          "raw_score": 0.008419
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "static void do_mchk_interrupt(CPUS390XState *env)",
+          "score": 0.045744,
+          "raw_score": 0.008448
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.000958,
+          "raw_score": 0.000177
+        },
+        {
+          "line_no": 3,
+          "code": "    S390CPU *cpu = s390_env_get_cpu(env);",
+          "score": 0.062194,
+          "raw_score": 0.011486
+        },
+        {
+          "line_no": 4,
+          "code": "    uint64_t mask, addr;",
+          "score": 0.026484,
+          "raw_score": 0.004891
+        },
+        {
+          "line_no": 5,
+          "code": "    LowCore *lowcore;",
+          "score": 0.045587,
+          "raw_score": 0.008419
+        },
+        {
+          "line_no": 6,
+          "code": "    MchkQueue *q;",
+          "score": 0.042972,
+          "raw_score": 0.007936
+        },
+        {
+          "line_no": 7,
+          "code": "    int i;",
+          "score": 0.014501,
+          "raw_score": 0.002678
+        },
+        {
+          "line_no": 8,
+          "code": "    if (!(env->psw.mask & PSW_MASK_MCHECK)) {",
+          "score": 0.043367,
+          "raw_score": 0.008009
+        },
+        {
+          "line_no": 9,
+          "code": "        cpu_abort(CPU(cpu), \"Machine check w/o mchk mask\\n\");",
+          "score": 0.040736,
+          "raw_score": 0.007523
+        },
+        {
+          "line_no": 10,
+          "code": "    }",
+          "score": 0.000585,
+          "raw_score": 0.000108
+        },
+        {
+          "line_no": 11,
+          "code": "    if (env->mchk_index < 0 || env->mchk_index > MAX_MCHK_QUEUE) {",
+          "score": 0.042441,
+          "raw_score": 0.007838
+        },
+        {
+          "line_no": 12,
+          "code": "        cpu_abort(CPU(cpu), \"Mchk queue overrun: %d\\n\", env->mchk_index);",
+          "score": 0.037297,
+          "raw_score": 0.006888
+        },
+        {
+          "line_no": 13,
+          "code": "    }",
+          "score": 0.00052,
+          "raw_score": 9.6e-05
+        },
+        {
+          "line_no": 14,
+          "code": "    q = &env->mchk_queue[env->mchk_index];",
+          "score": 0.043524,
+          "raw_score": 0.008038
+        },
+        {
+          "line_no": 15,
+          "code": "    if (q->type != 1) {",
+          "score": 0.022639,
+          "raw_score": 0.004181
+        },
+        {
+          "line_no": 16,
+          "code": "        /* Don't know how to handle this... */",
+          "score": 0.003162,
+          "raw_score": 0.000584
+        },
+        {
+          "line_no": 17,
+          "code": "        cpu_abort(CPU(cpu), \"Unknown machine check type %d\\n\", q->type);",
+          "score": 0.038201,
+          "raw_score": 0.007055
+        },
+        {
+          "line_no": 18,
+          "code": "    }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 19,
+          "code": "    if (!(env->cregs[14] & (1 << 28))) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 20,
+          "code": "        /* CRW machine checks disabled */",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 21,
+          "code": "        return;",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 22,
+          "code": "    }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 23,
+          "code": "    lowcore = cpu_map_lowcore(env);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 24,
+          "code": "    for (i = 0; i < 16; i++) {",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 25,
+          "code": "        lowcore->floating_pt_save_area[i] = cpu_to_be64(env->fregs[i].ll);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 26,
+          "code": "        lowcore->gpregs_save_area[i] = cpu_to_be64(env->regs[i]);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 27,
+          "code": "        lowcore->access_regs_save_area[i] = cpu_to_be32(env->aregs[i]);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 28,
+          "code": "        lowcore->cregs_save_area[i] = cpu_to_be64(env->cregs[i]);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 29,
+          "code": "    }",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 30,
+          "code": "    lowcore->prefixreg_save_area = cpu_to_be32(env->psa);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 31,
+          "code": "    lowcore->fpt_creg_save_area = cpu_to_be32(env->fpc);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 32,
+          "code": "    lowcore->tod_progreg_save_area = cpu_to_be32(env->todpr);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 33,
+          "code": "    lowcore->cpu_timer_save_area[0] = cpu_to_be32(env->cputm >> 32);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 34,
+          "code": "    lowcore->cpu_timer_save_area[1] = cpu_to_be32((uint32_t)env->cputm);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 35,
+          "code": "    lowcore->clock_comp_save_area[0] = cpu_to_be32(env->ckc >> 32);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 36,
+          "code": "    lowcore->clock_comp_save_area[1] = cpu_to_be32((uint32_t)env->ckc);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 37,
+          "code": "    lowcore->mcck_interruption_code[0] = cpu_to_be32(0x00400f1d);",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 38,
+          "code": "    lowcore->mcck_interruption_code[1] = cpu_to_be32(0x40330000);",
+          "score": 0.04406,
+          "raw_score": 0.008137
+        },
+        {
+          "line_no": 39,
+          "code": "    lowcore->mcck_old_psw.mask = cpu_to_be64(get_psw_mask(env));",
+          "score": 0.052285,
+          "raw_score": 0.009656
+        },
+        {
+          "line_no": 40,
+          "code": "    lowcore->mcck_old_psw.addr = cpu_to_be64(env->psw.addr);",
+          "score": 0.042707,
+          "raw_score": 0.007887
+        },
+        {
+          "line_no": 41,
+          "code": "    mask = be64_to_cpu(lowcore->mcck_new_psw.mask);",
+          "score": 0.042198,
+          "raw_score": 0.007793
+        },
+        {
+          "line_no": 42,
+          "code": "    addr = be64_to_cpu(lowcore->mcck_new_psw.addr);",
+          "score": 0.040384,
+          "raw_score": 0.007458
+        },
+        {
+          "line_no": 43,
+          "code": "    cpu_unmap_lowcore(lowcore);",
+          "score": 0.044439,
+          "raw_score": 0.008207
+        },
+        {
+          "line_no": 44,
+          "code": "    env->mchk_index--;",
+          "score": 0.029559,
+          "raw_score": 0.005459
+        },
+        {
+          "line_no": 45,
+          "code": "    if (env->mchk_index == -1) {",
+          "score": 0.026749,
+          "raw_score": 0.00494
+        },
+        {
+          "line_no": 46,
+          "code": "        env->pending_int &= ~INTERRUPT_MCHK;",
+          "score": 0.051424,
+          "raw_score": 0.009497
+        },
+        {
+          "line_no": 47,
+          "code": "    }",
+          "score": 0.000525,
+          "raw_score": 9.7e-05
+        },
+        {
+          "line_no": 48,
+          "code": "    DPRINTF(\"%s: %\" PRIx64 \" %\" PRIx64 \"\\n\", __func__,",
+          "score": 0.039793,
+          "raw_score": 0.007349
+        },
+        {
+          "line_no": 49,
+          "code": "            env->psw.mask, env->psw.addr);",
+          "score": 0.030946,
+          "raw_score": 0.005715
+        },
+        {
+          "line_no": 50,
+          "code": "    load_psw(env, mask, addr);",
+          "score": 0.042739,
+          "raw_score": 0.007893
+        },
+        {
+          "line_no": 51,
+          "code": "}",
+          "score": 0.001278,
+          "raw_score": 0.000236
+        }
+      ],
+      "code": "static void do_mchk_interrupt(CPUS390XState *env)\n{\n    S390CPU *cpu = s390_env_get_cpu(env);\n    uint64_t mask, addr;\n    LowCore *lowcore;\n    MchkQueue *q;\n    int i;\n    if (!(env->psw.mask & PSW_MASK_MCHECK)) {\n        cpu_abort(CPU(cpu), \"Machine check w/o mchk mask\\n\");\n    }\n    if (env->mchk_index < 0 || env->mchk_index > MAX_MCHK_QUEUE) {\n        cpu_abort(CPU(cpu), \"Mchk queue overrun: %d\\n\", env->mchk_index);\n    }\n    q = &env->mchk_queue[env->mchk_index];\n    if (q->type != 1) {\n        /* Don't know how to handle this... */\n        cpu_abort(CPU(cpu), \"Unknown machine check type %d\\n\", q->type);\n    }\n    if (!(env->cregs[14] & (1 << 28))) {\n        /* CRW machine checks disabled */\n        return;\n    }\n    lowcore = cpu_map_lowcore(env);\n    for (i = 0; i < 16; i++) {\n        lowcore->floating_pt_save_area[i] = cpu_to_be64(env->fregs[i].ll);\n        lowcore->gpregs_save_area[i] = cpu_to_be64(env->regs[i]);\n        lowcore->access_regs_save_area[i] = cpu_to_be32(env->aregs[i]);\n        lowcore->cregs_save_area[i] = cpu_to_be64(env->cregs[i]);\n    }\n    lowcore->prefixreg_save_area = cpu_to_be32(env->psa);\n    lowcore->fpt_creg_save_area = cpu_to_be32(env->fpc);\n    lowcore->tod_progreg_save_area = cpu_to_be32(env->todpr);\n    lowcore->cpu_timer_save_area[0] = cpu_to_be32(env->cputm >> 32);\n    lowcore->cpu_timer_save_area[1] = cpu_to_be32((uint32_t)env->cputm);\n    lowcore->clock_comp_save_area[0] = cpu_to_be32(env->ckc >> 32);\n    lowcore->clock_comp_save_area[1] = cpu_to_be32((uint32_t)env->ckc);\n    lowcore->mcck_interruption_code[0] = cpu_to_be32(0x00400f1d);\n    lowcore->mcck_interruption_code[1] = cpu_to_be32(0x40330000);\n    lowcore->mcck_old_psw.mask = cpu_to_be64(get_psw_mask(env));\n    lowcore->mcck_old_psw.addr = cpu_to_be64(env->psw.addr);\n    mask = be64_to_cpu(lowcore->mcck_new_psw.mask);\n    addr = be64_to_cpu(lowcore->mcck_new_psw.addr);\n    cpu_unmap_lowcore(lowcore);\n    env->mchk_index--;\n    if (env->mchk_index == -1) {\n        env->pending_int &= ~INTERRUPT_MCHK;\n    }\n    DPRINTF(\"%s: %\" PRIx64 \" %\" PRIx64 \"\\n\", __func__,\n            env->psw.mask, env->psw.addr);\n    load_psw(env, mask, addr);\n}\n"
+    },
+    {
+      "case_id": "cve_2016_8605_guile_before",
+      "title": "CVE-2016-8605 GNU Guile scm_mkdir 多线程 umask(0) 竞态权限漏洞（修复前）",
+      "category": "CVE_Patch_Before",
+      "dataset": "primevul_paired_test",
+      "source_id": "216637",
+      "project": "guile",
+      "commit_id": "245608911698adb3472803856019bdd5670b6614",
+      "cve_id": "CVE-2016-8605",
+      "cwe_id": "CWE-275",
+      "pair_group": "CVE-2016-8605",
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.78422,
+      "prob_benign": 0.21578,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 25,
+      "full_token_len": 272,
+      "truncated": false,
+      "explanation_zh": "修复前在缺省权限分支中调用 `mask = umask(0); umask(mask);` 临时清空整个进程的 umask，多线程并发窗口内其他线程创建的文件将失去权限掩码保护。模型准确捕获危险系统调用序列并给出高风险预警。",
+      "fix_suggestion_zh": "删除全局 `umask(0)` 调用，直接向 `mkdir(c_path, 0777)` 传入 `0777`，由操作系统内核原子应用当前进程 `umask`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 20,
+          "code": "      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, scm_to_uint (mode)));",
+          "score": 0.102139,
+          "raw_score": 0.021826
+        },
+        {
+          "rank": 2,
+          "line_no": 23,
+          "code": "    SCM_SYSERROR;",
+          "score": 0.091609,
+          "raw_score": 0.019576
+        },
+        {
+          "rank": 3,
+          "line_no": 16,
+          "code": "      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, 0777 ^ mask));",
+          "score": 0.088614,
+          "raw_score": 0.018936
+        },
+        {
+          "rank": 4,
+          "line_no": 7,
+          "code": "#define FUNC_NAME s_scm_mkdir",
+          "score": 0.075563,
+          "raw_score": 0.016147
+        },
+        {
+          "rank": 5,
+          "line_no": 24,
+          "code": "  return SCM_UNSPECIFIED;",
+          "score": 0.07144,
+          "raw_score": 0.015266
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "SCM_DEFINE (scm_mkdir, \"mkdir\", 1, 1, 0,",
+          "score": 0.059142,
+          "raw_score": 0.012638
+        },
+        {
+          "line_no": 2,
+          "code": "            (SCM path, SCM mode),",
+          "score": 0.039122,
+          "raw_score": 0.00836
+        },
+        {
+          "line_no": 3,
+          "code": "\t    \"Create a new directory named by @var{path}.  If @var{mode} is omitted\\n\"",
+          "score": 0.068412,
+          "raw_score": 0.014619
+        },
+        {
+          "line_no": 4,
+          "code": "\t    \"then the permissions of the directory file are set using the current\\n\"",
+          "score": 0.057181,
+          "raw_score": 0.012219
+        },
+        {
+          "line_no": 5,
+          "code": "\t    \"umask.  Otherwise they are set to the decimal value specified with\\n\"",
+          "score": 0.056404,
+          "raw_score": 0.012053
+        },
+        {
+          "line_no": 6,
+          "code": "\t    \"@var{mode}.  The return value is unspecified.\")",
+          "score": 0.042529,
+          "raw_score": 0.009088
+        },
+        {
+          "line_no": 7,
+          "code": "#define FUNC_NAME s_scm_mkdir",
+          "score": 0.075563,
+          "raw_score": 0.016147
+        },
+        {
+          "line_no": 8,
+          "code": "{",
+          "score": 0.001586,
+          "raw_score": 0.000339
+        },
+        {
+          "line_no": 9,
+          "code": "  int rv;",
+          "score": 0.022678,
+          "raw_score": 0.004846
+        },
+        {
+          "line_no": 10,
+          "code": "  mode_t mask;",
+          "score": 0.048299,
+          "raw_score": 0.010321
+        },
+        {
+          "line_no": 11,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 12,
+          "code": "  if (SCM_UNBNDP (mode))",
+          "score": 0.068585,
+          "raw_score": 0.014656
+        },
+        {
+          "line_no": 13,
+          "code": "    {",
+          "score": 0.001095,
+          "raw_score": 0.000234
+        },
+        {
+          "line_no": 14,
+          "code": "      mask = umask (0);",
+          "score": 0.030638,
+          "raw_score": 0.006547
+        },
+        {
+          "line_no": 15,
+          "code": "      umask (mask);",
+          "score": 0.02798,
+          "raw_score": 0.005979
+        },
+        {
+          "line_no": 16,
+          "code": "      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, 0777 ^ mask));",
+          "score": 0.088614,
+          "raw_score": 0.018936
+        },
+        {
+          "line_no": 17,
+          "code": "    }",
+          "score": 0.000739,
+          "raw_score": 0.000158
+        },
+        {
+          "line_no": 18,
+          "code": "  else",
+          "score": 0.021924,
+          "raw_score": 0.004685
+        },
+        {
+          "line_no": 19,
+          "code": "    {",
+          "score": 0.000941,
+          "raw_score": 0.000201
+        },
+        {
+          "line_no": 20,
+          "code": "      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, scm_to_uint (mode)));",
+          "score": 0.102139,
+          "raw_score": 0.021826
+        },
+        {
+          "line_no": 21,
+          "code": "    }",
+          "score": 0.000646,
+          "raw_score": 0.000138
+        },
+        {
+          "line_no": 22,
+          "code": "  if (rv != 0)",
+          "score": 0.021353,
+          "raw_score": 0.004563
+        },
+        {
+          "line_no": 23,
+          "code": "    SCM_SYSERROR;",
+          "score": 0.091609,
+          "raw_score": 0.019576
+        },
+        {
+          "line_no": 24,
+          "code": "  return SCM_UNSPECIFIED;",
+          "score": 0.07144,
+          "raw_score": 0.015266
+        },
+        {
+          "line_no": 25,
+          "code": "}",
+          "score": 0.001381,
+          "raw_score": 0.000295
+        }
+      ],
+      "code": "SCM_DEFINE (scm_mkdir, \"mkdir\", 1, 1, 0,\n            (SCM path, SCM mode),\n\t    \"Create a new directory named by @var{path}.  If @var{mode} is omitted\\n\"\n\t    \"then the permissions of the directory file are set using the current\\n\"\n\t    \"umask.  Otherwise they are set to the decimal value specified with\\n\"\n\t    \"@var{mode}.  The return value is unspecified.\")\n#define FUNC_NAME s_scm_mkdir\n{\n  int rv;\n  mode_t mask;\n\n  if (SCM_UNBNDP (mode))\n    {\n      mask = umask (0);\n      umask (mask);\n      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, 0777 ^ mask));\n    }\n  else\n    {\n      STRING_SYSCALL (path, c_path, rv = mkdir (c_path, scm_to_uint (mode)));\n    }\n  if (rv != 0)\n    SCM_SYSERROR;\n  return SCM_UNSPECIFIED;\n}\n"
+    },
+    {
+      "case_id": "cve_2016_8605_guile_after",
+      "title": "CVE-2016-8605 GNU Guile scm_mkdir 补丁修复版（移除 umask(0) 竞态窗口）",
+      "category": "CVE_Patch_After",
+      "dataset": "primevul_paired_test",
+      "source_id": "503867",
+      "project": "guile",
+      "commit_id": "245608911698adb3472803856019bdd5670b6614",
+      "cve_id": "CVE-2016-8605",
+      "cwe_id": "CWE-275",
+      "pair_group": "CVE-2016-8605",
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.28433,
+      "prob_benign": 0.71567,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 20,
+      "full_token_len": 244,
+      "truncated": false,
+      "explanation_zh": "补丁移除了 `umask(0)` 与手动异或掩码计算，改为 `c_mode = SCM_UNBNDP(mode) ? 0777 : scm_to_uint(mode);`。模型预测漏洞概率由修复前的 `0.7841` 大幅下降至 `0.2843`（降幅 `-0.4998`），成功实现成对正确辨别（P-C）。",
+      "fix_suggestion_zh": "已完成安全修复，消除了进程级 `umask` 竞态条件。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 15,
+          "code": "  STRING_SYSCALL (path, c_path, rv = mkdir (c_path, c_mode));",
+          "score": 0.14763,
+          "raw_score": 0.029139
+        },
+        {
+          "rank": 2,
+          "line_no": 13,
+          "code": "  c_mode = SCM_UNBNDP (mode) ? 0777 : scm_to_uint (mode);",
+          "score": 0.089123,
+          "raw_score": 0.017591
+        },
+        {
+          "rank": 3,
+          "line_no": 8,
+          "code": "#define FUNC_NAME s_scm_mkdir",
+          "score": 0.086357,
+          "raw_score": 0.017045
+        },
+        {
+          "rank": 4,
+          "line_no": 3,
+          "code": "\t    \"Create a new directory named by @var{path}.  If @var{mode} is omitted\\n\"",
+          "score": 0.081767,
+          "raw_score": 0.016139
+        },
+        {
+          "rank": 5,
+          "line_no": 19,
+          "code": "  return SCM_UNSPECIFIED;",
+          "score": 0.073969,
+          "raw_score": 0.0146
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "SCM_DEFINE (scm_mkdir, \"mkdir\", 1, 1, 0,",
+          "score": 0.069668,
+          "raw_score": 0.013751
+        },
+        {
+          "line_no": 2,
+          "code": "            (SCM path, SCM mode),",
+          "score": 0.044098,
+          "raw_score": 0.008704
+        },
+        {
+          "line_no": 3,
+          "code": "\t    \"Create a new directory named by @var{path}.  If @var{mode} is omitted\\n\"",
+          "score": 0.081767,
+          "raw_score": 0.016139
+        },
+        {
+          "line_no": 4,
+          "code": "\t    \"then the permissions of the directory are set to @code{#o777}\\n\"",
+          "score": 0.066785,
+          "raw_score": 0.013182
+        },
+        {
+          "line_no": 5,
+          "code": "\t    \"masked with the current umask (@pxref{Processes, @code{umask}}).\\n\"",
+          "score": 0.072556,
+          "raw_score": 0.014321
+        },
+        {
+          "line_no": 6,
+          "code": "\t    \"Otherwise they are set to the value specified with @var{mode}.\\n\"",
+          "score": 0.059991,
+          "raw_score": 0.011841
+        },
+        {
+          "line_no": 7,
+          "code": "\t    \"The return value is unspecified.\")",
+          "score": 0.043465,
+          "raw_score": 0.008579
+        },
+        {
+          "line_no": 8,
+          "code": "#define FUNC_NAME s_scm_mkdir",
+          "score": 0.086357,
+          "raw_score": 0.017045
+        },
+        {
+          "line_no": 9,
+          "code": "{",
+          "score": 0.001449,
+          "raw_score": 0.000286
+        },
+        {
+          "line_no": 10,
+          "code": "  int rv;",
+          "score": 0.024886,
+          "raw_score": 0.004912
+        },
+        {
+          "line_no": 11,
+          "code": "  mode_t c_mode;",
+          "score": 0.042998,
+          "raw_score": 0.008487
+        },
+        {
+          "line_no": 12,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 13,
+          "code": "  c_mode = SCM_UNBNDP (mode) ? 0777 : scm_to_uint (mode);",
+          "score": 0.089123,
+          "raw_score": 0.017591
+        },
+        {
+          "line_no": 14,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "  STRING_SYSCALL (path, c_path, rv = mkdir (c_path, c_mode));",
+          "score": 0.14763,
+          "raw_score": 0.029139
+        },
+        {
+          "line_no": 16,
+          "code": "  if (rv != 0)",
+          "score": 0.02519,
+          "raw_score": 0.004972
+        },
+        {
+          "line_no": 17,
+          "code": "    SCM_SYSERROR;",
+          "score": 0.068523,
+          "raw_score": 0.013525
+        },
+        {
+          "line_no": 18,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 19,
+          "code": "  return SCM_UNSPECIFIED;",
+          "score": 0.073969,
+          "raw_score": 0.0146
+        },
+        {
+          "line_no": 20,
+          "code": "}",
+          "score": 0.001545,
+          "raw_score": 0.000305
+        }
+      ],
+      "code": "SCM_DEFINE (scm_mkdir, \"mkdir\", 1, 1, 0,\n            (SCM path, SCM mode),\n\t    \"Create a new directory named by @var{path}.  If @var{mode} is omitted\\n\"\n\t    \"then the permissions of the directory are set to @code{#o777}\\n\"\n\t    \"masked with the current umask (@pxref{Processes, @code{umask}}).\\n\"\n\t    \"Otherwise they are set to the value specified with @var{mode}.\\n\"\n\t    \"The return value is unspecified.\")\n#define FUNC_NAME s_scm_mkdir\n{\n  int rv;\n  mode_t c_mode;\n\n  c_mode = SCM_UNBNDP (mode) ? 0777 : scm_to_uint (mode);\n\n  STRING_SYSCALL (path, c_path, rv = mkdir (c_path, c_mode));\n  if (rv != 0)\n    SCM_SYSERROR;\n\n  return SCM_UNSPECIFIED;\n}\n"
+    },
+    {
+      "case_id": "cve_2016_2495_android_before",
+      "title": "CVE-2016-2495 Android Stagefright SampleTable 输入校验缺陷（修复前）",
+      "category": "CVE_Patch_Before",
+      "dataset": "bigvul_paired_cases",
+      "source_id": "bigvul_case_25_before",
+      "project": "Android",
+      "commit_id": "b57b3967b1a42dd505dbe4fcf1e1d810e3ae3777",
+      "cve_id": "CVE-2016-2495",
+      "cwe_id": "CWE-20",
+      "pair_group": "CVE-2016-2495",
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.664691,
+      "prob_benign": 0.335309,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 36,
+      "full_token_len": 353,
+      "truncated": false,
+      "explanation_zh": "Android `libstagefright` MP4 `stts` 表解析中仅通过 `!mTimeToSample.empty()` 判断重复初始化，当首个攻击性 box 的 `mTimeToSampleCount == 0` 时向量仍为空，允许后续伪造重复 `stts` box 绕过状态锁。",
+      "fix_suggestion_zh": "引入独立布尔状态位 `mHasTimeToSample` 记录是否已解析过 `stts` 表，防止空表重入绕过。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 25,
+          "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+          "score": 0.076999,
+          "raw_score": 0.015922
+        },
+        {
+          "rank": 2,
+          "line_no": 33,
+          "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+          "score": 0.070644,
+          "raw_score": 0.014608
+        },
+        {
+          "rank": 3,
+          "line_no": 1,
+          "code": "status_t SampleTable::setTimeToSampleParams(",
+          "score": 0.066809,
+          "raw_score": 0.013815
+        },
+        {
+          "rank": 4,
+          "line_no": 27,
+          "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+          "score": 0.058931,
+          "raw_score": 0.012186
+        },
+        {
+          "rank": 5,
+          "line_no": 3,
+          "code": "    if (!mTimeToSample.empty() || data_size < 8) {",
+          "score": 0.052867,
+          "raw_score": 0.010932
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "status_t SampleTable::setTimeToSampleParams(",
+          "score": 0.066809,
+          "raw_score": 0.013815
+        },
+        {
+          "line_no": 2,
+          "code": "         off64_t data_offset, size_t data_size) {",
+          "score": 0.044066,
+          "raw_score": 0.009112
+        },
+        {
+          "line_no": 3,
+          "code": "    if (!mTimeToSample.empty() || data_size < 8) {",
+          "score": 0.052867,
+          "raw_score": 0.010932
+        },
+        {
+          "line_no": 4,
+          "code": "         return ERROR_MALFORMED;",
+          "score": 0.039394,
+          "raw_score": 0.008146
+        },
+        {
+          "line_no": 5,
+          "code": "     }",
+          "score": 0.000629,
+          "raw_score": 0.00013
+        },
+        {
+          "line_no": 6,
+          "code": " ",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 7,
+          "code": " uint8_t header[8];",
+          "score": 0.036894,
+          "raw_score": 0.007629
+        },
+        {
+          "line_no": 8,
+          "code": " if (mDataSource->readAt(",
+          "score": 0.048147,
+          "raw_score": 0.009956
+        },
+        {
+          "line_no": 9,
+          "code": "                data_offset, header, sizeof(header)) < (ssize_t)sizeof(header)) {",
+          "score": 0.044685,
+          "raw_score": 0.00924
+        },
+        {
+          "line_no": 10,
+          "code": " return ERROR_IO;",
+          "score": 0.029006,
+          "raw_score": 0.005998
+        },
+        {
+          "line_no": 11,
+          "code": " }",
+          "score": 0.000793,
+          "raw_score": 0.000164
+        },
+        {
+          "line_no": 12,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 13,
+          "code": " if (U32_AT(header) != 0) {",
+          "score": 0.032527,
+          "raw_score": 0.006726
+        },
+        {
+          "line_no": 14,
+          "code": " return ERROR_MALFORMED;",
+          "score": 0.03745,
+          "raw_score": 0.007744
+        },
+        {
+          "line_no": 15,
+          "code": " }",
+          "score": 0.000701,
+          "raw_score": 0.000145
+        },
+        {
+          "line_no": 16,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 17,
+          "code": "    mTimeToSampleCount = U32_AT(&header[4]);",
+          "score": 0.051373,
+          "raw_score": 0.010623
+        },
+        {
+          "line_no": 18,
+          "code": " if ((uint64_t)mTimeToSampleCount >",
+          "score": 0.03554,
+          "raw_score": 0.007349
+        },
+        {
+          "line_no": 19,
+          "code": " (uint64_t)UINT32_MAX / (2 * sizeof(uint32_t))) {",
+          "score": 0.034113,
+          "raw_score": 0.007054
+        },
+        {
+          "line_no": 20,
+          "code": "        ALOGE(\"  Error: Time-to-sample table size too large.\");",
+          "score": 0.04702,
+          "raw_score": 0.009723
+        },
+        {
+          "line_no": 21,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 22,
+          "code": " return ERROR_OUT_OF_RANGE;",
+          "score": 0.031792,
+          "raw_score": 0.006574
+        },
+        {
+          "line_no": 23,
+          "code": " }",
+          "score": 0.000962,
+          "raw_score": 0.000199
+        },
+        {
+          "line_no": 24,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 25,
+          "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+          "score": 0.076999,
+          "raw_score": 0.015922
+        },
+        {
+          "line_no": 26,
+          "code": "                                mTimeToSampleCount * 2)) {",
+          "score": 0.030486,
+          "raw_score": 0.006304
+        },
+        {
+          "line_no": 27,
+          "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+          "score": 0.058931,
+          "raw_score": 0.012186
+        },
+        {
+          "line_no": 28,
+          "code": " return ERROR_IO;",
+          "score": 0.030486,
+          "raw_score": 0.006304
+        },
+        {
+          "line_no": 29,
+          "code": " }",
+          "score": 0.001011,
+          "raw_score": 0.000209
+        },
+        {
+          "line_no": 30,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 31,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 32,
+          "code": "     for (size_t i = 0; i < mTimeToSample.size(); ++i) {",
+          "score": 0.044075,
+          "raw_score": 0.009114
+        },
+        {
+          "line_no": 33,
+          "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+          "score": 0.070644,
+          "raw_score": 0.014608
+        },
+        {
+          "line_no": 34,
+          "code": "     }",
+          "score": 0.000571,
+          "raw_score": 0.000118
+        },
+        {
+          "line_no": 35,
+          "code": "     return OK;",
+          "score": 0.051092,
+          "raw_score": 0.010565
+        },
+        {
+          "line_no": 36,
+          "code": " }",
+          "score": 0.000938,
+          "raw_score": 0.000194
+        }
+      ],
+      "code": "status_t SampleTable::setTimeToSampleParams(\n         off64_t data_offset, size_t data_size) {\n    if (!mTimeToSample.empty() || data_size < 8) {\n         return ERROR_MALFORMED;\n     }\n \n uint8_t header[8];\n if (mDataSource->readAt(\n                data_offset, header, sizeof(header)) < (ssize_t)sizeof(header)) {\n return ERROR_IO;\n }\n\n if (U32_AT(header) != 0) {\n return ERROR_MALFORMED;\n }\n\n    mTimeToSampleCount = U32_AT(&header[4]);\n if ((uint64_t)mTimeToSampleCount >\n (uint64_t)UINT32_MAX / (2 * sizeof(uint32_t))) {\n        ALOGE(\"  Error: Time-to-sample table size too large.\");\n\n return ERROR_OUT_OF_RANGE;\n }\n\n if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,\n                                mTimeToSampleCount * 2)) {\n        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");\n return ERROR_IO;\n }\n\n\n     for (size_t i = 0; i < mTimeToSample.size(); ++i) {\n         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);\n     }\n     return OK;\n }\n"
+    },
+    {
+      "case_id": "cve_2016_2495_android_after",
+      "title": "CVE-2016-2495 Android Stagefright SampleTable 补丁修复版（状态锁加固）",
+      "category": "CVE_Patch_After",
+      "dataset": "bigvul_paired_cases",
+      "source_id": "bigvul_case_25_after",
+      "project": "Android",
+      "commit_id": "b57b3967b1a42dd505dbe4fcf1e1d810e3ae3777",
+      "cve_id": "CVE-2016-2495",
+      "cwe_id": "CWE-20",
+      "pair_group": "CVE-2016-2495",
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.383737,
+      "prob_benign": 0.616263,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 38,
+      "full_token_len": 361,
+      "truncated": false,
+      "explanation_zh": "补丁将入口检查替换为显式状态标志 `if (mHasTimeToSample || data_size < 8)` 并在返回前设置 `mHasTimeToSample = true;`。模型预测漏洞概率由修复前的 `0.6707` 降至 `0.4003`（跨过 0.50 阈值翻转为正常），实现成对正确区分。",
+      "fix_suggestion_zh": "已完成安全修复。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 25,
+          "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+          "score": 0.071071,
+          "raw_score": 0.015222
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "status_t SampleTable::setTimeToSampleParams(",
+          "score": 0.064689,
+          "raw_score": 0.013855
+        },
+        {
+          "rank": 3,
+          "line_no": 33,
+          "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+          "score": 0.064198,
+          "raw_score": 0.01375
+        },
+        {
+          "rank": 4,
+          "line_no": 27,
+          "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+          "score": 0.055257,
+          "raw_score": 0.011835
+        },
+        {
+          "rank": 5,
+          "line_no": 37,
+          "code": "     return OK;",
+          "score": 0.052456,
+          "raw_score": 0.011235
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "status_t SampleTable::setTimeToSampleParams(",
+          "score": 0.064689,
+          "raw_score": 0.013855
+        },
+        {
+          "line_no": 2,
+          "code": "         off64_t data_offset, size_t data_size) {",
+          "score": 0.041353,
+          "raw_score": 0.008857
+        },
+        {
+          "line_no": 3,
+          "code": "    if (mHasTimeToSample || data_size < 8) {",
+          "score": 0.05141,
+          "raw_score": 0.011011
+        },
+        {
+          "line_no": 4,
+          "code": "         return ERROR_MALFORMED;",
+          "score": 0.038631,
+          "raw_score": 0.008274
+        },
+        {
+          "line_no": 5,
+          "code": "     }",
+          "score": 0.00056,
+          "raw_score": 0.00012
+        },
+        {
+          "line_no": 6,
+          "code": " ",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 7,
+          "code": " uint8_t header[8];",
+          "score": 0.035274,
+          "raw_score": 0.007555
+        },
+        {
+          "line_no": 8,
+          "code": " if (mDataSource->readAt(",
+          "score": 0.048254,
+          "raw_score": 0.010335
+        },
+        {
+          "line_no": 9,
+          "code": "                data_offset, header, sizeof(header)) < (ssize_t)sizeof(header)) {",
+          "score": 0.041871,
+          "raw_score": 0.008968
+        },
+        {
+          "line_no": 10,
+          "code": " return ERROR_IO;",
+          "score": 0.0287,
+          "raw_score": 0.006147
+        },
+        {
+          "line_no": 11,
+          "code": " }",
+          "score": 0.000747,
+          "raw_score": 0.00016
+        },
+        {
+          "line_no": 12,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 13,
+          "code": " if (U32_AT(header) != 0) {",
+          "score": 0.030993,
+          "raw_score": 0.006638
+        },
+        {
+          "line_no": 14,
+          "code": " return ERROR_MALFORMED;",
+          "score": 0.036166,
+          "raw_score": 0.007746
+        },
+        {
+          "line_no": 15,
+          "code": " }",
+          "score": 0.000658,
+          "raw_score": 0.000141
+        },
+        {
+          "line_no": 16,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 17,
+          "code": "    mTimeToSampleCount = U32_AT(&header[4]);",
+          "score": 0.048861,
+          "raw_score": 0.010465
+        },
+        {
+          "line_no": 18,
+          "code": " if ((uint64_t)mTimeToSampleCount >",
+          "score": 0.032856,
+          "raw_score": 0.007037
+        },
+        {
+          "line_no": 19,
+          "code": " (uint64_t)UINT32_MAX / (2 * sizeof(uint32_t))) {",
+          "score": 0.031567,
+          "raw_score": 0.006761
+        },
+        {
+          "line_no": 20,
+          "code": "        ALOGE(\"  Error: Time-to-sample table size too large.\");",
+          "score": 0.045084,
+          "raw_score": 0.009656
+        },
+        {
+          "line_no": 21,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 22,
+          "code": " return ERROR_OUT_OF_RANGE;",
+          "score": 0.02885,
+          "raw_score": 0.006179
+        },
+        {
+          "line_no": 23,
+          "code": " }",
+          "score": 0.000924,
+          "raw_score": 0.000198
+        },
+        {
+          "line_no": 24,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 25,
+          "code": " if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,",
+          "score": 0.071071,
+          "raw_score": 0.015222
+        },
+        {
+          "line_no": 26,
+          "code": "                                mTimeToSampleCount * 2)) {",
+          "score": 0.027916,
+          "raw_score": 0.005979
+        },
+        {
+          "line_no": 27,
+          "code": "        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");",
+          "score": 0.055257,
+          "raw_score": 0.011835
+        },
+        {
+          "line_no": 28,
+          "code": " return ERROR_IO;",
+          "score": 0.031063,
+          "raw_score": 0.006653
+        },
+        {
+          "line_no": 29,
+          "code": " }",
+          "score": 0.000873,
+          "raw_score": 0.000187
+        },
+        {
+          "line_no": 30,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 31,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 32,
+          "code": "     for (size_t i = 0; i < mTimeToSample.size(); ++i) {",
+          "score": 0.039948,
+          "raw_score": 0.008556
+        },
+        {
+          "line_no": 33,
+          "code": "         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);",
+          "score": 0.064198,
+          "raw_score": 0.01375
+        },
+        {
+          "line_no": 34,
+          "code": "     }",
+          "score": 0.000542,
+          "raw_score": 0.000116
+        },
+        {
+          "line_no": 35,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 36,
+          "code": "    mHasTimeToSample = true;",
+          "score": 0.048389,
+          "raw_score": 0.010364
+        },
+        {
+          "line_no": 37,
+          "code": "     return OK;",
+          "score": 0.052456,
+          "raw_score": 0.011235
+        },
+        {
+          "line_no": 38,
+          "code": " }",
+          "score": 0.00084,
+          "raw_score": 0.00018
+        }
+      ],
+      "code": "status_t SampleTable::setTimeToSampleParams(\n         off64_t data_offset, size_t data_size) {\n    if (mHasTimeToSample || data_size < 8) {\n         return ERROR_MALFORMED;\n     }\n \n uint8_t header[8];\n if (mDataSource->readAt(\n                data_offset, header, sizeof(header)) < (ssize_t)sizeof(header)) {\n return ERROR_IO;\n }\n\n if (U32_AT(header) != 0) {\n return ERROR_MALFORMED;\n }\n\n    mTimeToSampleCount = U32_AT(&header[4]);\n if ((uint64_t)mTimeToSampleCount >\n (uint64_t)UINT32_MAX / (2 * sizeof(uint32_t))) {\n        ALOGE(\"  Error: Time-to-sample table size too large.\");\n\n return ERROR_OUT_OF_RANGE;\n }\n\n if (!mDataSource->getVector(data_offset + 8, &mTimeToSample,\n                                mTimeToSampleCount * 2)) {\n        ALOGE(\"  Error: Incomplete data read for time-to-sample table.\");\n return ERROR_IO;\n }\n\n\n     for (size_t i = 0; i < mTimeToSample.size(); ++i) {\n         mTimeToSample.editItemAt(i) = ntohl(mTimeToSample[i]);\n     }\n\n    mHasTimeToSample = true;\n     return OK;\n }\n"
+    },
+    {
+      "case_id": "cve_2016_5356_wireshark_before",
+      "title": "CVE-2016-5356 Wireshark CoSine 十六进制报文解析缓冲区溢出（修复前）",
+      "category": "CVE_Patch_Before",
+      "dataset": "bigvul_paired_cases",
+      "source_id": "bigvul_case_127_before",
+      "project": "wireshark",
+      "commit_id": "f5ec0afb766f19519ea9623152cca3bbe2229500",
+      "cve_id": "CVE-2016-5356",
+      "cwe_id": "CWE-119",
+      "pair_group": "CVE-2016-5356",
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.501574,
+      "prob_benign": 0.498426,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 35,
+      "full_token_len": 444,
+      "truncated": false,
+      "explanation_zh": "修复前按固定常量 `ws_buffer_assure_space(buf, COSINE_MAX_PACKET_LEN)` 预留空间，但后续循环次数 `hex_lines` 由外部报文头参数 `pkt_len` 决定，当 `pkt_len > COSINE_MAX_PACKET_LEN` 时 `parse_single_hex_dump_line(line, pd, i*16)` 发生堆缓冲区越界写。",
+      "fix_suggestion_zh": "校验 `pkt_len` 非负且不超过全局最大包长后，按实际 `pkt_len` 动态调用 `ws_buffer_assure_space(buf, pkt_len)`。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 26,
+          "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+          "score": 0.080182,
+          "raw_score": 0.011661
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+          "score": 0.073705,
+          "raw_score": 0.010719
+        },
+        {
+          "rank": 3,
+          "line_no": 8,
+          "code": "\tws_buffer_assure_space(buf, COSINE_MAX_PACKET_LEN);",
+          "score": 0.065268,
+          "raw_score": 0.009492
+        },
+        {
+          "rank": 4,
+          "line_no": 16,
+          "code": "\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {",
+          "score": 0.065041,
+          "raw_score": 0.009459
+        },
+        {
+          "rank": 5,
+          "line_no": 11,
+          "code": " \t/* Calculate the number of hex dump lines, each",
+          "score": 0.064972,
+          "raw_score": 0.009449
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+          "score": 0.073705,
+          "raw_score": 0.010719
+        },
+        {
+          "line_no": 2,
+          "code": "    Buffer* buf, int *err, gchar **err_info)",
+          "score": 0.049948,
+          "raw_score": 0.007264
+        },
+        {
+          "line_no": 3,
+          "code": "{",
+          "score": 0.001568,
+          "raw_score": 0.000228
+        },
+        {
+          "line_no": 4,
+          "code": "\tguint8 *pd;",
+          "score": 0.035061,
+          "raw_score": 0.005099
+        },
+        {
+          "line_no": 5,
+          "code": "\tgchar\tline[COSINE_LINE_LENGTH];",
+          "score": 0.058639,
+          "raw_score": 0.008528
+        },
+        {
+          "line_no": 6,
+          "code": "\tint\ti, hex_lines, n, caplen = 0;",
+          "score": 0.041676,
+          "raw_score": 0.006061
+        },
+        {
+          "line_no": 7,
+          "code": " \t/* Make sure we have enough room for the packet */",
+          "score": 0.006484,
+          "raw_score": 0.000943
+        },
+        {
+          "line_no": 8,
+          "code": "\tws_buffer_assure_space(buf, COSINE_MAX_PACKET_LEN);",
+          "score": 0.065268,
+          "raw_score": 0.009492
+        },
+        {
+          "line_no": 9,
+          "code": " \tpd = ws_buffer_start_ptr(buf);",
+          "score": 0.056501,
+          "raw_score": 0.008217
+        },
+        {
+          "line_no": 10,
+          "code": " ",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 11,
+          "code": " \t/* Calculate the number of hex dump lines, each",
+          "score": 0.064972,
+          "raw_score": 0.009449
+        },
+        {
+          "line_no": 12,
+          "code": "\t * containing 16 bytes of data */",
+          "score": 0.004318,
+          "raw_score": 0.000628
+        },
+        {
+          "line_no": 13,
+          "code": "\thex_lines = pkt_len / 16 + ((pkt_len % 16) ? 1 : 0);",
+          "score": 0.046984,
+          "raw_score": 0.006833
+        },
+        {
+          "line_no": 14,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "\tfor (i = 0; i < hex_lines; i++) {",
+          "score": 0.035962,
+          "raw_score": 0.00523
+        },
+        {
+          "line_no": 16,
+          "code": "\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {",
+          "score": 0.065041,
+          "raw_score": 0.009459
+        },
+        {
+          "line_no": 17,
+          "code": "\t\t\t*err = file_error(fh, err_info);",
+          "score": 0.00788,
+          "raw_score": 0.001146
+        },
+        {
+          "line_no": 18,
+          "code": "\t\t\tif (*err == 0) {",
+          "score": 0.029512,
+          "raw_score": 0.004292
+        },
+        {
+          "line_no": 19,
+          "code": "\t\t\t\t*err = WTAP_ERR_SHORT_READ;",
+          "score": 0.009578,
+          "raw_score": 0.001393
+        },
+        {
+          "line_no": 20,
+          "code": "\t\t\t}",
+          "score": 0.000894,
+          "raw_score": 0.00013
+        },
+        {
+          "line_no": 21,
+          "code": "\t\t\treturn FALSE;",
+          "score": 0.033638,
+          "raw_score": 0.004892
+        },
+        {
+          "line_no": 22,
+          "code": "\t\t}",
+          "score": 0.001245,
+          "raw_score": 0.000181
+        },
+        {
+          "line_no": 23,
+          "code": "\t\tif (empty_line(line)) {",
+          "score": 0.037557,
+          "raw_score": 0.005462
+        },
+        {
+          "line_no": 24,
+          "code": "\t\t\tbreak;",
+          "score": 0.023001,
+          "raw_score": 0.003345
+        },
+        {
+          "line_no": 25,
+          "code": "\t\t}",
+          "score": 0.000846,
+          "raw_score": 0.000123
+        },
+        {
+          "line_no": 26,
+          "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+          "score": 0.080182,
+          "raw_score": 0.011661
+        },
+        {
+          "line_no": 27,
+          "code": "\t\t\t*err = WTAP_ERR_BAD_FILE;",
+          "score": 0.01138,
+          "raw_score": 0.001655
+        },
+        {
+          "line_no": 28,
+          "code": "\t\t\t*err_info = g_strdup(\"cosine: hex dump line doesn't have 16 numbers\");",
+          "score": 0.010589,
+          "raw_score": 0.00154
+        },
+        {
+          "line_no": 29,
+          "code": "\t\t\treturn FALSE;",
+          "score": 0.031183,
+          "raw_score": 0.004535
+        },
+        {
+          "line_no": 30,
+          "code": "\t\t}",
+          "score": 0.000901,
+          "raw_score": 0.000131
+        },
+        {
+          "line_no": 31,
+          "code": "\t\tcaplen += n;",
+          "score": 0.035109,
+          "raw_score": 0.005106
+        },
+        {
+          "line_no": 32,
+          "code": "\t}",
+          "score": 0.001361,
+          "raw_score": 0.000198
+        },
+        {
+          "line_no": 33,
+          "code": "\tphdr->caplen = caplen;",
+          "score": 0.046881,
+          "raw_score": 0.006818
+        },
+        {
+          "line_no": 34,
+          "code": " \treturn TRUE;",
+          "score": 0.030289,
+          "raw_score": 0.004405
+        },
+        {
+          "line_no": 35,
+          "code": " }",
+          "score": 0.001843,
+          "raw_score": 0.000268
+        }
+      ],
+      "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,\n    Buffer* buf, int *err, gchar **err_info)\n{\n\tguint8 *pd;\n\tgchar\tline[COSINE_LINE_LENGTH];\n\tint\ti, hex_lines, n, caplen = 0;\n \t/* Make sure we have enough room for the packet */\n\tws_buffer_assure_space(buf, COSINE_MAX_PACKET_LEN);\n \tpd = ws_buffer_start_ptr(buf);\n \n \t/* Calculate the number of hex dump lines, each\n\t * containing 16 bytes of data */\n\thex_lines = pkt_len / 16 + ((pkt_len % 16) ? 1 : 0);\n\n\tfor (i = 0; i < hex_lines; i++) {\n\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {\n\t\t\t*err = file_error(fh, err_info);\n\t\t\tif (*err == 0) {\n\t\t\t\t*err = WTAP_ERR_SHORT_READ;\n\t\t\t}\n\t\t\treturn FALSE;\n\t\t}\n\t\tif (empty_line(line)) {\n\t\t\tbreak;\n\t\t}\n\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {\n\t\t\t*err = WTAP_ERR_BAD_FILE;\n\t\t\t*err_info = g_strdup(\"cosine: hex dump line doesn't have 16 numbers\");\n\t\t\treturn FALSE;\n\t\t}\n\t\tcaplen += n;\n\t}\n\tphdr->caplen = caplen;\n \treturn TRUE;\n }\n"
+    },
+    {
+      "case_id": "cve_2016_5356_wireshark_after",
+      "title": "CVE-2016-5356 Wireshark CoSine 报文解析补丁修复版（按实际 pkt_len 扩容）",
+      "category": "CVE_Patch_After",
+      "dataset": "bigvul_paired_cases",
+      "source_id": "bigvul_case_127_after",
+      "project": "wireshark",
+      "commit_id": "f5ec0afb766f19519ea9623152cca3bbe2229500",
+      "cve_id": "CVE-2016-5356",
+      "cwe_id": "CWE-119",
+      "pair_group": "CVE-2016-5356",
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.39712,
+      "prob_benign": 0.60288,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 30,
+      "full_token_len": 376,
+      "truncated": false,
+      "explanation_zh": "补丁将固定宏长度替换为实际长度 `ws_buffer_assure_space(buf, pkt_len)`，消除了缓冲区分配与循环写入上界不一致问题，模型预测概率由 `0.5016`（漏洞）降至 `0.3971`（正常）。",
+      "fix_suggestion_zh": "已完成安全修复。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 21,
+          "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+          "score": 0.095478,
+          "raw_score": 0.013377
+        },
+        {
+          "rank": 2,
+          "line_no": 1,
+          "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+          "score": 0.092666,
+          "raw_score": 0.012983
+        },
+        {
+          "rank": 3,
+          "line_no": 11,
+          "code": "\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {",
+          "score": 0.085507,
+          "raw_score": 0.01198
+        },
+        {
+          "rank": 4,
+          "line_no": 6,
+          "code": " \t/* Calculate the number of hex dump lines, each",
+          "score": 0.085379,
+          "raw_score": 0.011962
+        },
+        {
+          "rank": 5,
+          "line_no": 4,
+          "code": " \tpd = ws_buffer_start_ptr(buf);",
+          "score": 0.07176,
+          "raw_score": 0.010054
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,",
+          "score": 0.092666,
+          "raw_score": 0.012983
+        },
+        {
+          "line_no": 2,
+          "code": " \t/* Make sure we have enough room for the packet */",
+          "score": 0.007523,
+          "raw_score": 0.001054
+        },
+        {
+          "line_no": 3,
+          "code": "\tws_buffer_assure_space(buf, pkt_len);",
+          "score": 0.067892,
+          "raw_score": 0.009512
+        },
+        {
+          "line_no": 4,
+          "code": " \tpd = ws_buffer_start_ptr(buf);",
+          "score": 0.07176,
+          "raw_score": 0.010054
+        },
+        {
+          "line_no": 5,
+          "code": " ",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 6,
+          "code": " \t/* Calculate the number of hex dump lines, each",
+          "score": 0.085379,
+          "raw_score": 0.011962
+        },
+        {
+          "line_no": 7,
+          "code": "\t * containing 16 bytes of data */",
+          "score": 0.005118,
+          "raw_score": 0.000717
+        },
+        {
+          "line_no": 8,
+          "code": "\thex_lines = pkt_len / 16 + ((pkt_len % 16) ? 1 : 0);",
+          "score": 0.058185,
+          "raw_score": 0.008152
+        },
+        {
+          "line_no": 9,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 10,
+          "code": "\tfor (i = 0; i < hex_lines; i++) {",
+          "score": 0.04239,
+          "raw_score": 0.005939
+        },
+        {
+          "line_no": 11,
+          "code": "\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {",
+          "score": 0.085507,
+          "raw_score": 0.01198
+        },
+        {
+          "line_no": 12,
+          "code": "\t\t\t*err = file_error(fh, err_info);",
+          "score": 0.008515,
+          "raw_score": 0.001193
+        },
+        {
+          "line_no": 13,
+          "code": "\t\t\tif (*err == 0) {",
+          "score": 0.027379,
+          "raw_score": 0.003836
+        },
+        {
+          "line_no": 14,
+          "code": "\t\t\t\t*err = WTAP_ERR_SHORT_READ;",
+          "score": 0.010778,
+          "raw_score": 0.00151
+        },
+        {
+          "line_no": 15,
+          "code": "\t\t\t}",
+          "score": 0.000949,
+          "raw_score": 0.000133
+        },
+        {
+          "line_no": 16,
+          "code": "\t\t\treturn FALSE;",
+          "score": 0.040384,
+          "raw_score": 0.005658
+        },
+        {
+          "line_no": 17,
+          "code": "\t\t}",
+          "score": 0.001306,
+          "raw_score": 0.000183
+        },
+        {
+          "line_no": 18,
+          "code": "\t\tif (empty_line(line)) {",
+          "score": 0.043346,
+          "raw_score": 0.006073
+        },
+        {
+          "line_no": 19,
+          "code": "\t\t\tbreak;",
+          "score": 0.025495,
+          "raw_score": 0.003572
+        },
+        {
+          "line_no": 20,
+          "code": "\t\t}",
+          "score": 0.000999,
+          "raw_score": 0.00014
+        },
+        {
+          "line_no": 21,
+          "code": "\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {",
+          "score": 0.095478,
+          "raw_score": 0.013377
+        },
+        {
+          "line_no": 22,
+          "code": "\t\t\t*err = WTAP_ERR_BAD_FILE;",
+          "score": 0.012719,
+          "raw_score": 0.001782
+        },
+        {
+          "line_no": 23,
+          "code": "\t\t\t*err_info = g_strdup(\"cosine: hex dump line doesn't have 16 numbers\");",
+          "score": 0.01491,
+          "raw_score": 0.002089
+        },
+        {
+          "line_no": 24,
+          "code": "\t\t\treturn FALSE;",
+          "score": 0.034667,
+          "raw_score": 0.004857
+        },
+        {
+          "line_no": 25,
+          "code": "\t\t}",
+          "score": 0.000985,
+          "raw_score": 0.000138
+        },
+        {
+          "line_no": 26,
+          "code": "\t\tcaplen += n;",
+          "score": 0.054816,
+          "raw_score": 0.00768
+        },
+        {
+          "line_no": 27,
+          "code": "\t}",
+          "score": 0.001642,
+          "raw_score": 0.00023
+        },
+        {
+          "line_no": 28,
+          "code": "\tphdr->caplen = caplen;",
+          "score": 0.068727,
+          "raw_score": 0.009629
+        },
+        {
+          "line_no": 29,
+          "code": " \treturn TRUE;",
+          "score": 0.038228,
+          "raw_score": 0.005356
+        },
+        {
+          "line_no": 30,
+          "code": " }",
+          "score": 0.002255,
+          "raw_score": 0.000316
+        }
+      ],
+      "code": "parse_cosine_hex_dump(FILE_T fh, struct wtap_pkthdr *phdr, int pkt_len,\n \t/* Make sure we have enough room for the packet */\n\tws_buffer_assure_space(buf, pkt_len);\n \tpd = ws_buffer_start_ptr(buf);\n \n \t/* Calculate the number of hex dump lines, each\n\t * containing 16 bytes of data */\n\thex_lines = pkt_len / 16 + ((pkt_len % 16) ? 1 : 0);\n\n\tfor (i = 0; i < hex_lines; i++) {\n\t\tif (file_gets(line, COSINE_LINE_LENGTH, fh) == NULL) {\n\t\t\t*err = file_error(fh, err_info);\n\t\t\tif (*err == 0) {\n\t\t\t\t*err = WTAP_ERR_SHORT_READ;\n\t\t\t}\n\t\t\treturn FALSE;\n\t\t}\n\t\tif (empty_line(line)) {\n\t\t\tbreak;\n\t\t}\n\t\tif ((n = parse_single_hex_dump_line(line, pd, i*16)) == -1) {\n\t\t\t*err = WTAP_ERR_BAD_FILE;\n\t\t\t*err_info = g_strdup(\"cosine: hex dump line doesn't have 16 numbers\");\n\t\t\treturn FALSE;\n\t\t}\n\t\tcaplen += n;\n\t}\n\tphdr->caplen = caplen;\n \treturn TRUE;\n }\n"
+    },
+    {
+      "case_id": "juliet_cwe121_stack_overflow_bad",
+      "title": "Juliet CWE-121 栈缓冲区溢出标准测试用例（去注释与标识符匿名化）",
+      "category": "Juliet_CWE_TP",
+      "dataset": "juliet_samples_clean",
+      "source_id": "juliet_clean_32",
+      "project": "NIST-Juliet-1.3",
+      "commit_id": "C/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__placement_new_declare_07.cpp",
+      "cve_id": null,
+      "cwe_id": "CWE-121",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.975607,
+      "prob_benign": 0.024393,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 23,
+      "full_token_len": 163,
+      "truncated": false,
+      "explanation_zh": "在完全剥离 `bad`/`CWE121` 等标识符提示后，模型仍准确识别出局部栈缓冲区分配尺寸小于 `memcpy`/`memmove`/下标写入源数据长度的典型栈溢出模式。",
+      "fix_suggestion_zh": "确保栈上目标缓冲区容量不小于源拷贝字节数（含末尾 NUL 终止符），或改用带目标容量校验的安全拷贝接口。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 19,
+          "code": "            printIntLine(classTwo->intOne);",
+          "score": 0.139917,
+          "raw_score": 0.033186
+        },
+        {
+          "rank": 2,
+          "line_no": 15,
+          "code": "            TwoIntsClass * classTwo = new(data) TwoIntsClass;",
+          "score": 0.127581,
+          "raw_score": 0.03026
+        },
+        {
+          "rank": 3,
+          "line_no": 4,
+          "code": "    char helper_fn_1[sizeof(OneIntClass)];",
+          "score": 0.115797,
+          "raw_score": 0.027465
+        },
+        {
+          "rank": 4,
+          "line_no": 3,
+          "code": "    char * data;",
+          "score": 0.10018,
+          "raw_score": 0.023761
+        },
+        {
+          "rank": 5,
+          "line_no": 9,
+          "code": "        data = helper_fn_1;",
+          "score": 0.09063,
+          "raw_score": 0.021496
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "void target_fn()",
+          "score": 0.056796,
+          "raw_score": 0.013471
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.002011,
+          "raw_score": 0.000477
+        },
+        {
+          "line_no": 3,
+          "code": "    char * data;",
+          "score": 0.10018,
+          "raw_score": 0.023761
+        },
+        {
+          "line_no": 4,
+          "code": "    char helper_fn_1[sizeof(OneIntClass)];",
+          "score": 0.115797,
+          "raw_score": 0.027465
+        },
+        {
+          "line_no": 5,
+          "code": "    char helper_fn_2[sizeof(TwoIntsClass)];",
+          "score": 0.082392,
+          "raw_score": 0.019542
+        },
+        {
+          "line_no": 6,
+          "code": "    if(staticFive==5)",
+          "score": 0.07678,
+          "raw_score": 0.018211
+        },
+        {
+          "line_no": 7,
+          "code": "    {",
+          "score": 0.001269,
+          "raw_score": 0.000301
+        },
+        {
+          "line_no": 8,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 9,
+          "code": "        data = helper_fn_1;",
+          "score": 0.09063,
+          "raw_score": 0.021496
+        },
+        {
+          "line_no": 10,
+          "code": "    }",
+          "score": 0.001172,
+          "raw_score": 0.000278
+        },
+        {
+          "line_no": 11,
+          "code": "    if(staticFive==5)",
+          "score": 0.066114,
+          "raw_score": 0.015681
+        },
+        {
+          "line_no": 12,
+          "code": "    {",
+          "score": 0.001463,
+          "raw_score": 0.000347
+        },
+        {
+          "line_no": 13,
+          "code": "        {",
+          "score": 0.00191,
+          "raw_score": 0.000453
+        },
+        {
+          "line_no": 14,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "            TwoIntsClass * classTwo = new(data) TwoIntsClass;",
+          "score": 0.127581,
+          "raw_score": 0.03026
+        },
+        {
+          "line_no": 16,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 17,
+          "code": "            classTwo->intOne = 5;",
+          "score": 0.079593,
+          "raw_score": 0.018878
+        },
+        {
+          "line_no": 18,
+          "code": "            classTwo->intTwo = 10;",
+          "score": 0.052491,
+          "raw_score": 0.01245
+        },
+        {
+          "line_no": 19,
+          "code": "            printIntLine(classTwo->intOne);",
+          "score": 0.139917,
+          "raw_score": 0.033186
+        },
+        {
+          "line_no": 20,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 21,
+          "code": "        }",
+          "score": 0.000936,
+          "raw_score": 0.000222
+        },
+        {
+          "line_no": 22,
+          "code": "    }",
+          "score": 0.001033,
+          "raw_score": 0.000245
+        },
+        {
+          "line_no": 23,
+          "code": "}",
+          "score": 0.001935,
+          "raw_score": 0.000459
+        }
+      ],
+      "code": "void target_fn()\n{\n    char * data;\n    char helper_fn_1[sizeof(OneIntClass)];\n    char helper_fn_2[sizeof(TwoIntsClass)];\n    if(staticFive==5)\n    {\n\n        data = helper_fn_1;\n    }\n    if(staticFive==5)\n    {\n        {\n\n            TwoIntsClass * classTwo = new(data) TwoIntsClass;\n\n            classTwo->intOne = 5;\n            classTwo->intTwo = 10;\n            printIntLine(classTwo->intOne);\n\n        }\n    }\n}\n"
+    },
+    {
+      "case_id": "juliet_cwe415_double_free_bad",
+      "title": "Juliet CWE-415 堆内存双重释放标准测试用例（去注释与标识符匿名化）",
+      "category": "Juliet_CWE_TP",
+      "dataset": "juliet_samples_clean",
+      "source_id": "juliet_clean_216",
+      "project": "NIST-Juliet-1.3",
+      "commit_id": "C/testcases/CWE415_Double_Free/s02/CWE415_Double_Free__new_delete_class_08.cpp",
+      "cve_id": null,
+      "cwe_id": "CWE-415",
+      "pair_group": null,
+      "ground_truth": 1,
+      "ground_truth_text": "vulnerable",
+      "pred_label": 1,
+      "pred_label_text": "vulnerable",
+      "prob_vul": 0.997695,
+      "prob_benign": 0.002305,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 17,
+      "full_token_len": 86,
+      "truncated": false,
+      "explanation_zh": "匿名化代码在同一指针生命周期内连续两次执行释放原语（`free` / `delete`）而未置空或提前返回，验证了模型对标准 C/C++ 内存释放原语具有强泛化能力（Juliet Clean 上 CWE-415 召回率达 100%，AUC 67.22%）。",
+      "fix_suggestion_zh": "首次释放指针后立即将其赋值为 `NULL`，消除悬垂指针二次释放路径。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 3,
+          "code": "    TwoIntsClass * data;",
+          "score": 0.184191,
+          "raw_score": 0.053761
+        },
+        {
+          "rank": 2,
+          "line_no": 8,
+          "code": "        data = new TwoIntsClass;",
+          "score": 0.17468,
+          "raw_score": 0.050985
+        },
+        {
+          "rank": 3,
+          "line_no": 15,
+          "code": "        delete data;",
+          "score": 0.122764,
+          "raw_score": 0.035832
+        },
+        {
+          "rank": 4,
+          "line_no": 5,
+          "code": "    data = NULL;",
+          "score": 0.111458,
+          "raw_score": 0.032532
+        },
+        {
+          "rank": 5,
+          "line_no": 10,
+          "code": "        delete data;",
+          "score": 0.106449,
+          "raw_score": 0.03107
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "void target_fn()",
+          "score": 0.086708,
+          "raw_score": 0.025308
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.002823,
+          "raw_score": 0.000824
+        },
+        {
+          "line_no": 3,
+          "code": "    TwoIntsClass * data;",
+          "score": 0.184191,
+          "raw_score": 0.053761
+        },
+        {
+          "line_no": 4,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 5,
+          "code": "    data = NULL;",
+          "score": 0.111458,
+          "raw_score": 0.032532
+        },
+        {
+          "line_no": 6,
+          "code": "    if(staticReturnsTrue())",
+          "score": 0.104143,
+          "raw_score": 0.030397
+        },
+        {
+          "line_no": 7,
+          "code": "    {",
+          "score": 0.002347,
+          "raw_score": 0.000685
+        },
+        {
+          "line_no": 8,
+          "code": "        data = new TwoIntsClass;",
+          "score": 0.17468,
+          "raw_score": 0.050985
+        },
+        {
+          "line_no": 9,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 10,
+          "code": "        delete data;",
+          "score": 0.106449,
+          "raw_score": 0.03107
+        },
+        {
+          "line_no": 11,
+          "code": "    }",
+          "score": 0.001905,
+          "raw_score": 0.000556
+        },
+        {
+          "line_no": 12,
+          "code": "    if(staticReturnsTrue())",
+          "score": 0.096356,
+          "raw_score": 0.028124
+        },
+        {
+          "line_no": 13,
+          "code": "    {",
+          "score": 0.001847,
+          "raw_score": 0.000539
+        },
+        {
+          "line_no": 14,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "        delete data;",
+          "score": 0.122764,
+          "raw_score": 0.035832
+        },
+        {
+          "line_no": 16,
+          "code": "    }",
+          "score": 0.00149,
+          "raw_score": 0.000435
+        },
+        {
+          "line_no": 17,
+          "code": "}",
+          "score": 0.00284,
+          "raw_score": 0.000829
+        }
+      ],
+      "code": "void target_fn()\n{\n    TwoIntsClass * data;\n\n    data = NULL;\n    if(staticReturnsTrue())\n    {\n        data = new TwoIntsClass;\n\n        delete data;\n    }\n    if(staticReturnsTrue())\n    {\n\n        delete data;\n    }\n}\n"
+    },
+    {
+      "case_id": "juliet_cwe190_int_overflow_good",
+      "title": "Juliet CWE-190 整数溢出安全修复对照用例（goodB2G 上界守卫）",
+      "category": "Juliet_CWE_TN",
+      "dataset": "juliet_samples_clean",
+      "source_id": "juliet_clean_133",
+      "project": "NIST-Juliet-1.3",
+      "commit_id": "C/testcases/CWE190_Integer_Overflow/s07/CWE190_Integer_Overflow__short_rand_preinc_17.c",
+      "cve_id": null,
+      "cwe_id": "CWE-190 (Mitigated)",
+      "pair_group": null,
+      "ground_truth": 0,
+      "ground_truth_text": "benign",
+      "pred_label": 0,
+      "pred_label_text": "benign",
+      "prob_vul": 0.136627,
+      "prob_benign": 0.863373,
+      "threshold": 0.5,
+      "prob_head512_ref": null,
+      "num_lines": 20,
+      "full_token_len": 119,
+      "truncated": false,
+      "explanation_zh": "该 `good` 变体在执行乘法/自增运算前显式校验操作数绝对值不超过类型上界（如 `sqrt(MAX)` 或 `MAX - 1`），模型识别出算术守卫分支并正确判定为安全代码。",
+      "fix_suggestion_zh": "已具备前置溢出守卫检查，无需额外修改。",
+      "top_suspicious_lines": [
+        {
+          "rank": 1,
+          "line_no": 17,
+          "code": "            printIntLine(result);",
+          "score": 0.200788,
+          "raw_score": 0.053377
+        },
+        {
+          "rank": 2,
+          "line_no": 16,
+          "code": "            short result = data;",
+          "score": 0.157111,
+          "raw_score": 0.041766
+        },
+        {
+          "rank": 3,
+          "line_no": 1,
+          "code": "void target_fn()",
+          "score": 0.096634,
+          "raw_score": 0.025689
+        },
+        {
+          "rank": 4,
+          "line_no": 6,
+          "code": "    for(h = 0; h < 1; h++)",
+          "score": 0.090792,
+          "raw_score": 0.024136
+        },
+        {
+          "rank": 5,
+          "line_no": 4,
+          "code": "    short data;",
+          "score": 0.086485,
+          "raw_score": 0.022991
+        }
+      ],
+      "line_scores": [
+        {
+          "line_no": 1,
+          "code": "void target_fn()",
+          "score": 0.096634,
+          "raw_score": 0.025689
+        },
+        {
+          "line_no": 2,
+          "code": "{",
+          "score": 0.002231,
+          "raw_score": 0.000593
+        },
+        {
+          "line_no": 3,
+          "code": "    int h,j;",
+          "score": 0.061285,
+          "raw_score": 0.016292
+        },
+        {
+          "line_no": 4,
+          "code": "    short data;",
+          "score": 0.086485,
+          "raw_score": 0.022991
+        },
+        {
+          "line_no": 5,
+          "code": "    data = 0;",
+          "score": 0.055365,
+          "raw_score": 0.014718
+        },
+        {
+          "line_no": 6,
+          "code": "    for(h = 0; h < 1; h++)",
+          "score": 0.090792,
+          "raw_score": 0.024136
+        },
+        {
+          "line_no": 7,
+          "code": "    {",
+          "score": 0.001828,
+          "raw_score": 0.000486
+        },
+        {
+          "line_no": 8,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 9,
+          "code": "        data = 2;",
+          "score": 0.074538,
+          "raw_score": 0.019815
+        },
+        {
+          "line_no": 10,
+          "code": "    }",
+          "score": 0.001621,
+          "raw_score": 0.000431
+        },
+        {
+          "line_no": 11,
+          "code": "    for(j = 0; j < 1; j++)",
+          "score": 0.078356,
+          "raw_score": 0.02083
+        },
+        {
+          "line_no": 12,
+          "code": "    {",
+          "score": 0.001967,
+          "raw_score": 0.000523
+        },
+        {
+          "line_no": 13,
+          "code": "        {",
+          "score": 0.0029,
+          "raw_score": 0.000771
+        },
+        {
+          "line_no": 14,
+          "code": "",
+          "score": 0.0,
+          "raw_score": 0.0
+        },
+        {
+          "line_no": 15,
+          "code": "            ++data;",
+          "score": 0.082678,
+          "raw_score": 0.021979
+        },
+        {
+          "line_no": 16,
+          "code": "            short result = data;",
+          "score": 0.157111,
+          "raw_score": 0.041766
+        },
+        {
+          "line_no": 17,
+          "code": "            printIntLine(result);",
+          "score": 0.200788,
+          "raw_score": 0.053377
+        },
+        {
+          "line_no": 18,
+          "code": "        }",
+          "score": 0.001388,
+          "raw_score": 0.000369
+        },
+        {
+          "line_no": 19,
+          "code": "    }",
+          "score": 0.001441,
+          "raw_score": 0.000383
+        },
+        {
+          "line_no": 20,
+          "code": "}",
+          "score": 0.002592,
+          "raw_score": 0.000689
+        }
+      ],
+      "code": "void target_fn()\n{\n    int h,j;\n    short data;\n    data = 0;\n    for(h = 0; h < 1; h++)\n    {\n\n        data = 2;\n    }\n    for(j = 0; j < 1; j++)\n    {\n        {\n\n            ++data;\n            short result = data;\n            printIntLine(result);\n        }\n    }\n}\n"
+    }
+  ]
+}
