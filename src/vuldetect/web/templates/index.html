@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* FOUC guard only: apply a pinned theme override; no value = follow the OS. */
+  try {
+    var t = localStorage.getItem("vuldetect.theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<title>VulDetect · C/C++ 代码漏洞审计工作台</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/app.css">
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="#detect" aria-label="VulDetect 首页">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11M4 9h7M4 13h13M4 17h6" /><rect x="15.5" y="12" width="5.5" height="7" rx="1" class="brand-mark-hl" /></svg>
+      <span class="brand-name">VulDetect</span>
+      <span class="brand-sub">C/C++ 漏洞审计工作台</span>
+    </a>
+    <div class="topbar-status" id="health" role="button" tabindex="0" aria-live="polite" title="查看推理后端与 Colab 远端状态">
+      <span class="dot" data-state="pending"></span><span class="health-text">正在连接检测服务…</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" type="button" id="open-cases" title="打开 20 例案例库">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></svg>
+        <span>案例库</span>
+      </button>
+      <button class="btn btn-ghost btn-icon" type="button" id="open-settings" title="推理后端与接口设置" aria-label="推理后端与接口设置">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-icon" type="button" id="theme-toggle" title="切换明暗主题" aria-label="切换明暗主题">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ Sidebar ============ -->
+  <nav class="sidebar" aria-label="主导航">
+    <a class="nav-item" href="#detect" data-view="detect">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg><span>单函数检测</span>
+    </a>
+    <a class="nav-item" href="#scan" data-view="scan">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg><span>文件 / Diff 扫描</span>
+    </a>
+    <a class="nav-item" href="#compare" data-view="compare">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M6 9h3M15 9h3M6 13h3M15 14h3"/></svg><span>补丁对比</span>
+    </a>
+    <a class="nav-item" href="#history" data-view="history">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>历史中心</span>
+    </a>
+
+    <div class="sidebar-section">
+      <h2 class="sidebar-label">判定阈值</h2>
+      <div class="side-threshold">
+        <output class="side-thr-value tnum" id="side-thr-value">0.50</output>
+        <span class="side-thr-preset" id="side-thr-preset">均衡</span>
+      </div>
+      <p class="sidebar-note">全局生效：检测、扫描、对比与案例库的判定都会按此阈值实时重算。</p>
+    </div>
+
+    <div class="sidebar-section sidebar-model" id="model-card">
+      <h2 class="sidebar-label">检测模型</h2>
+      <dl class="kv" id="model-kv">
+        <dt>推理后端</dt><dd>—</dd>
+        <dt>骨干网络</dt><dd>—</dd>
+        <dt>截断策略</dt><dd>—</dd>
+        <dt>测试 F1</dt><dd class="tnum">—</dd>
+        <dt>测试 AUC</dt><dd class="tnum">—</dd>
+      </dl>
+    </div>
+
+    <div class="sidebar-foot">
+      <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 运行当前视图</span>
+    </div>
+  </nav>
+
+  <!-- ============ Main ============ -->
+  <main class="main" id="main">
+
+    <!-- ===== View: detect ===== -->
+    <section class="view" id="view-detect" data-view="detect" aria-labelledby="h-detect">
+      <div class="view-head">
+        <div>
+          <h1 id="h-detect">单函数检测</h1>
+          <p class="view-desc">粘贴一个 C/C++ 函数，获取漏洞概率与逐行注意力热度，Top-5 可疑行在代码旁直接定位。</p>
+        </div>
+        <div class="view-head-actions">
+          <input class="input input-title" id="detect-title" type="text" placeholder="任务标题（可选）" aria-label="任务标题" maxlength="120">
+          <button class="btn" type="button" id="detect-clear">清空</button>
+          <button class="btn btn-primary" type="button" id="detect-run">
+            <span class="btn-label">开始检测</span><kbd class="kbd-in-btn">Ctrl ↵</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="detect-grid">
+        <div class="panel editor-panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="editor-caption">function.c</span>
+            <span class="panel-meta tnum" id="editor-meta">0 行</span>
+            <span class="stale-flag" id="stale-flag" hidden>代码已修改，热度为上次结果</span>
+            <span class="spacer"></span>
+            <label class="toggle-inline"><input type="checkbox" id="heat-toggle" checked> 注意力热度</label>
+          </div>
+          <div class="code-editor" id="detect-editor"></div>
+        </div>
+
+        <aside class="panel result-panel" id="result-panel" aria-live="polite">
+          <div class="result-empty" id="result-empty">
+            <svg viewBox="0 0 120 60" class="empty-art" aria-hidden="true"><path d="M10 52A50 50 0 0 1 110 52" /><path d="M60 52 82 22" class="needle"/></svg>
+            <p class="empty-title">尚未检测</p>
+            <p class="empty-desc">在左侧输入函数后按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>，或从右上角案例库载入真实漏洞样本。</p>
+          </div>
+          <div class="result-body" id="result-body" hidden>
+            <div class="gauge-wrap">
+              <svg class="gauge" id="gauge" viewBox="0 0 240 140" role="img" aria-label="漏洞概率仪表">
+                <path class="gauge-track" d="M20 120A100 100 0 0 1 220 120"/>
+                <path class="gauge-fill" id="gauge-fill" d="M20 120A100 100 0 0 1 220 120" pathLength="100"/>
+                <line class="gauge-thr" id="gauge-thr" x1="0" y1="0" x2="0" y2="0"/>
+                <text class="gauge-num tnum" id="gauge-num" x="120" y="104" text-anchor="middle">0.000</text>
+                <text class="gauge-cap" x="120" y="128" text-anchor="middle">漏洞概率 prob_vul</text>
+              </svg>
+              <div class="verdict" id="verdict" data-v="benign">
+                <span class="verdict-label" id="verdict-label">安全</span>
+                <span class="verdict-sub tnum" id="verdict-sub">低于阈值 0.50</span>
+              </div>
+              <div class="result-source" id="result-source"></div>
+            </div>
+
+            <div id="result-notice" hidden></div>
+
+            <div class="thr-block">
+              <div class="thr-head">
+                <label for="thr-slider" class="thr-label">判定阈值</label>
+                <output class="thr-value tnum" id="thr-value" for="thr-slider">0.50</output>
+              </div>
+              <div class="thr-slider-wrap">
+                <input type="range" id="thr-slider" min="0.10" max="0.90" step="0.01" value="0.50" aria-describedby="thr-hint">
+                <div class="thr-prob-mark" id="thr-prob-mark" title="当前样本概率"></div>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="阈值预设" id="thr-presets">
+                <label><input type="radio" name="thr-preset" value="0.30"><span>高召回审计 <em class="tnum">0.30</em></span></label>
+                <label><input type="radio" name="thr-preset" value="0.50" checked><span>均衡 <em class="tnum">0.50</em></span></label>
+                <label><input type="radio" name="thr-preset" value="0.70"><span>低误报门禁 <em class="tnum">0.70</em></span></label>
+              </div>
+              <p class="thr-hint" id="thr-hint">拖动即时重算判定，无需重新推理。</p>
+            </div>
+
+            <div class="top-lines">
+              <h3 class="block-title">Top-5 可疑行</h3>
+              <ol class="top-list" id="top-list"></ol>
+            </div>
+
+            <dl class="kv kv-result" id="result-kv"></dl>
+            <div class="result-actions" id="result-actions" hidden></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- AI explanation panel -->
+      <section class="panel explain-panel" id="explain-panel" aria-labelledby="h-explain">
+        <div class="explain-head">
+          <div class="explain-title-wrap">
+            <h2 id="h-explain">AI 解释与修复</h2>
+            <span class="mode-badge" id="explain-mode" hidden></span>
+            <span class="panel-meta" id="explain-model"></span>
+          </div>
+          <div class="explain-actions">
+            <div class="segmented segmented-sm" role="radiogroup" aria-label="解释引擎" id="explain-mode-select">
+              <label><input type="radio" name="explain-mode" value="auto" checked><span>自动</span></label>
+              <label><input type="radio" name="explain-mode" value="llm"><span>大模型</span></label>
+              <label><input type="radio" name="explain-mode" value="fallback"><span>内置规则</span></label>
+            </div>
+            <button class="btn btn-accent" type="button" id="explain-run">生成漏洞原因与修复建议</button>
+          </div>
+        </div>
+        <div class="explain-body" id="explain-body">
+          <p class="explain-placeholder" id="explain-placeholder">检测完成后，可由大模型（需在设置中配置 API Key）或离线内置规则引擎生成中文根因分析、CWE 归类与修复代码。</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== View: scan ===== -->
+    <section class="view" id="view-scan" data-view="scan" aria-labelledby="h-scan" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-scan">文件 / Diff 扫描</h1>
+          <p class="view-desc">上传整个源文件逐函数扫描，或粘贴 unified diff 比较改动前后每个函数的风险变化。</p>
+        </div>
+        <div class="view-head-actions">
+          <div class="segmented" role="radiogroup" aria-label="扫描类型" id="scan-kind">
+            <label><input type="radio" name="scan-kind" value="file" checked><span>源文件</span></label>
+            <label><input type="radio" name="scan-kind" value="diff"><span>Unified Diff</span></label>
+          </div>
+          <button class="btn btn-primary" type="button" id="scan-run"><span class="btn-label">开始扫描</span><kbd class="kbd-in-btn">Ctrl ↵</kbd></button>
+        </div>
+      </div>
+
+      <div class="scan-grid">
+        <div class="panel scan-input">
+          <div class="panel-bar">
+            <input class="input input-filename" id="scan-filename" type="text" value="input.c" aria-label="文件名">
+            <span class="spacer"></span>
+            <button class="btn btn-sm" type="button" id="scan-sample">示例</button>
+            <label class="btn btn-sm file-btn">
+              <input type="file" id="scan-file" accept=".c,.cc,.cpp,.cxx,.h,.hpp,.diff,.patch,.txt">
+              选择文件
+            </label>
+          </div>
+          <div class="dropzone" id="scan-drop">
+            <textarea class="plain-code" id="scan-text" spellcheck="false" placeholder="粘贴 .c / .cpp 源文件内容，或把文件拖到这里" aria-label="扫描输入"></textarea>
+            <div class="drop-hint" aria-hidden="true">松开以载入文件</div>
+          </div>
+        </div>
+
+        <div class="panel scan-results">
+          <div class="panel-bar">
+            <span class="panel-title">扫描结果</span>
+            <span class="panel-meta tnum" id="scan-summary">尚未扫描</span>
+            <span id="scan-source"></span>
+            <span class="spacer"></span>
+            <div class="progress" id="scan-progress" hidden><div class="progress-bar" id="scan-progress-bar"></div></div>
+          </div>
+          <div class="table-wrap" id="scan-table-wrap">
+            <div class="empty-block" id="scan-empty">
+              <p class="empty-title">等待输入</p>
+              <p class="empty-desc">源文件模式下结果按函数逐条流式返回；Diff 模式会列出每个被修改函数的修改前后概率。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View: compare ===== -->
+    <section class="view" id="view-compare" data-view="compare" aria-labelledby="h-compare" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-compare">补丁对比</h1>
+          <p class="view-desc">修复前后两个版本并排对照，逐行标出改动，并度量补丁带来的漏洞概率下降。</p>
+        </div>
+        <div class="view-head-actions">
+          <select class="select" id="pair-select" aria-label="选择真实 CVE 补丁对">
+            <option value="">自定义输入</option>
+          </select>
+          <button class="btn btn-primary" type="button" id="compare-run"><span class="btn-label">对比检测</span><kbd class="kbd-in-btn">Ctrl ↵</kbd></button>
+        </div>
+      </div>
+
+      <div id="compare-notice" hidden></div>
+
+      <div class="panel prob-drop" id="prob-drop" hidden>
+        <div class="drop-side" id="drop-before">
+          <span class="drop-label">修复前</span>
+          <span class="drop-num tnum" id="drop-before-num">—</span>
+          <span class="vbadge" id="drop-before-v"></span>
+        </div>
+        <div class="drop-track-wrap">
+          <div class="drop-track" id="drop-track">
+            <div class="drop-span" id="drop-span"></div>
+            <div class="drop-pt drop-pt-before" id="drop-pt-before"></div>
+            <div class="drop-pt drop-pt-after" id="drop-pt-after"></div>
+            <div class="drop-thr" id="drop-thr"></div>
+          </div>
+          <div class="drop-axis tnum"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1</span></div>
+        </div>
+        <div class="drop-side" id="drop-after">
+          <span class="drop-label">修复后</span>
+          <span class="drop-num tnum" id="drop-after-num">—</span>
+          <span class="vbadge" id="drop-after-v"></span>
+        </div>
+        <div class="drop-delta">
+          <span class="drop-label">变化 Δ</span>
+          <span class="drop-delta-num tnum" id="drop-delta">—</span>
+          <span class="drop-change" id="drop-change"></span>
+          <div class="compare-source" id="compare-source"></div>
+        </div>
+      </div>
+
+      <div class="compare-grid" id="compare-edit">
+        <div class="panel">
+          <div class="panel-bar"><span class="panel-title">修复前 before</span><span class="panel-meta" id="cmp-before-meta"></span></div>
+          <textarea class="plain-code" id="cmp-before" spellcheck="false" placeholder="粘贴修复前的函数" aria-label="修复前代码"></textarea>
+        </div>
+        <div class="panel">
+          <div class="panel-bar"><span class="panel-title">修复后 after</span><span class="panel-meta" id="cmp-after-meta"></span></div>
+          <textarea class="plain-code" id="cmp-after" spellcheck="false" placeholder="粘贴修复后的函数" aria-label="修复后代码"></textarea>
+        </div>
+      </div>
+
+      <div class="panel diff-panel" id="diff-panel" hidden>
+        <div class="panel-bar">
+          <span class="panel-title">逐行差异</span>
+          <span class="panel-meta tnum" id="diff-stats"></span>
+          <span class="spacer"></span>
+          <label class="toggle-inline"><input type="checkbox" id="diff-heat" checked> 注意力热度</label>
+          <button class="btn btn-sm" type="button" id="compare-edit-btn">编辑代码</button>
+        </div>
+        <div class="sbs" id="sbs"></div>
+      </div>
+    </section>
+
+    <!-- ===== View: history ===== -->
+    <section class="view" id="view-history" data-view="history" aria-labelledby="h-history" hidden>
+      <div class="view-head">
+        <div>
+          <h1 id="h-history">历史中心</h1>
+          <p class="view-desc">所有检测、扫描与对比都会留档，可检索、回放、导出 Markdown 审计报告。</p>
+        </div>
+        <div class="view-head-actions">
+          <button class="btn btn-danger-ghost" type="button" id="hist-clear">清空全部</button>
+        </div>
+      </div>
+      <form class="filter-bar" id="hist-filter" role="search">
+        <input class="input" type="search" id="hist-q" placeholder="搜索标题或代码" aria-label="关键词">
+        <select class="select" id="hist-verdict" aria-label="判定">
+          <option value="">全部判定</option>
+          <option value="vulnerable">漏洞</option>
+          <option value="benign">安全</option>
+        </select>
+        <select class="select" id="hist-kind" aria-label="类型">
+          <option value="">全部类型</option>
+          <option value="detect">单函数</option>
+          <option value="file">文件</option>
+          <option value="diff">Diff</option>
+          <option value="compare">补丁对比</option>
+        </select>
+        <span class="panel-meta tnum" id="hist-total"></span>
+      </form>
+      <div class="history-grid">
+        <div class="panel hist-list-panel">
+          <div class="table-wrap" id="hist-list"></div>
+          <div class="pager" id="hist-pager"></div>
+        </div>
+        <aside class="panel hist-detail" id="hist-detail">
+          <div class="empty-block">
+            <p class="empty-title">选择一条记录</p>
+            <p class="empty-desc">查看当时的代码、判定和 AI 解释，或一键回放到对应视图。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ Cases drawer ============ -->
+<dialog class="drawer" id="cases-drawer" aria-labelledby="h-cases">
+  <div class="drawer-head">
+    <div>
+      <h2 id="h-cases">案例库</h2>
+      <p class="drawer-desc">20 个来自 Devign、真实 CVE 补丁与 Juliet 的真实 UniXcoder 推理样本，标注真值与模型预测。</p>
+    </div>
+    <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="关闭">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-filter">
+    <input class="input" type="search" id="cases-q" placeholder="筛选标题 / 项目 / CVE / CWE" aria-label="筛选案例">
+    <div class="case-cats" id="cases-cats" role="tablist" aria-label="案例分类筛选"></div>
+  </div>
+  <div class="drawer-body" id="cases-body">
+    <p class="loading-line">正在载入案例…</p>
+  </div>
+</dialog>
+
+<!-- ============ Settings modal ============ -->
+<dialog class="modal" id="settings-modal" aria-labelledby="h-settings">
+  <form method="dialog" class="modal-form" id="settings-form">
+    <div class="modal-head">
+      <h2 id="h-settings">推理后端与接口设置</h2>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="关闭">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <section class="settings-sec" id="colab-runtime-card" aria-labelledby="h-colab-runtime">
+      <div class="settings-sec-head">
+        <h3 id="h-colab-runtime">推理后端与 Colab 远端状态</h3>
+        <button class="btn btn-sm" type="button" id="colab-refresh">刷新状态</button>
+      </div>
+      <dl class="kv kv-runtime" id="colab-runtime-kv">
+        <dt>推理后端</dt><dd>正在读取…</dd>
+        <dt>运行模式</dt><dd>—</dd>
+        <dt>Colab 会话</dt><dd>—</dd>
+        <dt>真实案例缓存</dt><dd class="tnum">20 例</dd>
+      </dl>
+      <div class="cmd-wrap">
+        <span class="field-label">挂载远程 Colab GPU 会话启动命令</span>
+        <div class="cmd-row">
+          <code class="cmd-code" id="colab-attach-cmd">VULDETECT_COLAB_SESSION=&lt;name&gt; uv run python scripts/run_web.py</code>
+          <button class="btn btn-sm" type="button" id="colab-copy-cmd">复制命令</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="modal-sep">
+
+    <section class="settings-sec" aria-labelledby="h-llm-settings">
+      <h3 id="h-llm-settings">AI 解释大模型接口（OpenAI 兼容）</h3>
+      <p class="modal-desc">兼容 OpenAI Chat Completions 协议的任意服务。密钥只保存在本浏览器，随每次解释请求发送给本服务，服务端不落盘、不记录日志。</p>
+      <p class="env-note" id="env-note" hidden></p>
+      <label class="field">
+        <span class="field-label">API Key</span>
+        <span class="field-row">
+          <input class="input" type="password" id="llm-key" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <button class="btn btn-sm" type="button" id="llm-key-show">显示</button>
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">Base URL</span>
+        <input class="input" type="url" id="llm-base" spellcheck="false" placeholder="https://api.openai.com/v1">
+      </label>
+      <label class="field">
+        <span class="field-label">模型</span>
+        <input class="input" type="text" id="llm-model" spellcheck="false" placeholder="gpt-4o-mini">
+      </label>
+      <fieldset class="field">
+        <legend class="field-label">保存方式</legend>
+        <label class="radio-line"><input type="radio" name="llm-store" value="local" checked> 保存在本机浏览器（localStorage，刷新后仍在）</label>
+        <label class="radio-line"><input type="radio" name="llm-store" value="session"> 仅本次会话（只在内存中，刷新即清除）</label>
+      </fieldset>
+      <p class="test-result" id="llm-test-result" role="status" aria-live="polite"></p>
+      <div class="modal-foot">
+        <button class="btn btn-danger-ghost" type="button" id="llm-clear">清除</button>
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="llm-test">测试连接</button>
+        <button class="btn btn-primary" type="button" id="llm-save">保存</button>
+      </div>
+    </section>
+  </form>
+</dialog>
+
+<!-- ============ Confirm modal ============ -->
+<dialog class="modal modal-sm" id="confirm-modal" aria-labelledby="h-confirm">
+  <form method="dialog" class="modal-form">
+    <h2 id="h-confirm" class="confirm-title">确认操作</h2>
+    <p class="modal-desc" id="confirm-text"></p>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" type="submit">取消</button>
+      <button class="btn btn-danger" value="ok" type="submit" id="confirm-ok">确认</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

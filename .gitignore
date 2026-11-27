@@ -12,8 +12,11 @@ models/
 checkpoints/
 *.pt
 *.bin
+*.db
 refs/papers/
 refs/code/
 docs/*.zip
 docs/exported_docs/
 docs/task_book.md
+docs/opening_report/
+docs/thesis_draft/
